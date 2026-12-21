@@ -3,7 +3,7 @@
     python3 tools/art.py <folder with the drawings> public/img
 
 car.webp      the inside of the car with the hedgehog at the window, the window keyed out (magenta -> transparent)
-y0..y3, yt    the fish reading on the seat by the door, five drawings of one pose
+y0..y3, yt    the fish reading on the seat by the door, five drawings of one pose (rest, a page turning, a foot tapping)
 pigeon, mouse, fig_dog, fig_cat   animals and platform people, cut out
 roller.webp   the ad box, kiosk.webp the screen totem: cut out, their green window keyed out too (its place is printed, for the styles)
 bench.webp, bin.webp, laptop1..3.webp   single things cut out of sheets
@@ -14,7 +14,7 @@ tunnel.webp   the tunnel wall, the same way
 train.webp    the other train's car, everything magenta keyed out: we look through its windows
 """
 import sys
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 INK = (22, 27, 46)
@@ -214,19 +214,74 @@ def near(mask, px):
     return mask.filter(ImageFilter.MaxFilter(px * 2 + 1))
 
 
+def lies_on(base, other, boxes, reach=12):
+    """How far `other` must be moved to lie on `base`, judged by the parts in `boxes` (things that should not have changed)."""
+    def score(dx, dy, scale):
+        total = 0
+        for box in boxes:
+            size = ((box[2] - box[0]) // scale, (box[3] - box[1]) // scale)
+            a = base.crop(box).convert('L').resize(size, Image.BOX)
+            b = other.crop((box[0] - dx, box[1] - dy, box[2] - dx, box[3] - dy)).convert('L').resize(size, Image.BOX)
+            total += ImageStat.Stat(ImageChops.difference(a, b)).sum[0]
+        return total
+    _, dx, dy = min((score(x, y, 4), x, y) for x in range(-reach, reach + 1, 4) for y in range(-reach, reach + 1, 4))
+    _, dx, dy = min((score(x, y, 1), x, y) for x in range(dx - 3, dx + 4) for y in range(dy - 3, dy + 4))
+    return dx, dy
+
+
+def toe_up(im, heel=(700, 1975), still=1760, full=1850, slope=0.14, left=262, bottom=2120):
+    """The foot taps: the shoe is tipped up at the toe, the heel stays down. Every point left of the heel is lifted by
+    `slope` x its distance from the heel; the lift fades out towards the ankle (rows `full` to `still`), so the leg holds."""
+    box = (left, still, heel[0], bottom)
+    piece = im.crop(box)
+    lift = lambda x, y: slope * (heel[0] - x) * min(1, max(0, (y - still) / (full - still)))
+    mesh, step = [], 16
+    for gx in range(0, piece.width, step):
+        for gy in range(0, piece.height, step):
+            x1, y1 = min(gx + step, piece.width), min(gy + step, piece.height)
+            quad = []
+            for cx, cy in ((gx, gy), (gx, y1), (x1, y1), (x1, gy)):            # NW, SW, SE, NE: where each corner is taken from
+                quad += [cx, cy + lift(box[0] + cx, box[1] + cy)]
+            mesh.append(((gx, gy, x1, y1), quad))
+    out = im.copy()
+    out.paste(piece.transform(piece.size, Image.MESH, mesh, Image.BICUBIC), box[:2])
+    return out
+
+
 def reader():
-    """The fish with a comic book on the seat by the door: five drawings of one pose (rest, three of a page turning,
-    a foot tapping). They share one canvas; they are cut with one box, so they lie exactly on each other."""
-    frames = {n: cut(f'v2/fish_{n}.png') for n in ('y0', 'y1', 'y2', 'y3', 'yt')}
+    """The fish with a comic book on the seat by the door, sitting as people sit: thighs on the cushion, feet on the floor
+    (Tan: the cross-legged drawing, v2/fish_y*.png, read as standing on its feet; it is kept, not used).
+    v2/fish2_y0.png is the drawing. The three frames of a page turning were drawn again from it (v2/raw/fish2_g1..3.png):
+    the whole figure came back redrawn, a little off. So each is laid exactly on the first drawing, and only what really
+    changed, around the book, is taken from it. The foot tap is the first drawing with one shoe tipped up."""
+    rest = cut('v2/fish2_y0.png', hair=3, depth=0)
+    frames = {'y0': rest}
+    book = (220, 680, 1020, 1210)                                         # where the book and the hands are
+    for n in (1, 2, 3):
+        other = cut(f'v2/raw/fish2_g{n}.png', hair=3, depth=0)
+        dx, dy = lies_on(rest, other, [(600, 220, 1000, 620), (1050, 620, 1330, 1300)])     # by the head and the far sleeve
+        moved = Image.new('RGBA', rest.size, (0, 0, 0, 0))
+        moved.paste(other, (dx, dy))
+        flat = lambda im: Image.alpha_composite(Image.new('RGBA', im.size, (128, 128, 128, 255)), im).convert('L')
+        changed = ImageChops.difference(flat(rest), flat(moved)).point(lambda v: 255 if v > 44 else 0)
+        only = Image.new('L', rest.size, 0)
+        only.paste(changed.crop(book), book[:2])
+        only = only.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.GaussianBlur(5))
+        frames[f'y{n}'] = Image.composite(moved, rest, only)
+        print(f'y{n}: moved by {dx},{dy}; changed box {only.point(lambda v: 255 if v > 128 else 0).getbbox()}')
+    frames['yt'] = toe_up(rest)
     seen = None
     for im in frames.values():
         a = im.getchannel('A').point(lambda v: 255 if v > 40 else 0)
         seen = a if seen is None else ImageChops.lighter(seen, a)
     box = seen.getbbox()
     for n, im in frames.items():
-        save(im.crop(box), n, 640, 92)
+        save(im.crop(box), n, 560, 92)
     w, h = box[2] - box[0], box[3] - box[1]
+    eye = (818, 513, 48, 51)                                              # the eye in the drawing: middle, half width, half height
     print(f'reader frames: y0 y1 y2 y3 yt, box {box}, aspect {w / h:.4f}')
+    print(f'eyelid: left {(eye[0] - eye[2] - box[0]) / w * 100:.2f}% top {(eye[1] - eye[3] - box[1]) / h * 100:.2f}% '
+          f'width {eye[2] * 2 / w * 100:.2f}% height {eye[3] * 2 / h * 100:.2f}%')
 
 
 def animal(name, source, width):

@@ -26,7 +26,7 @@
 .dark{position:absolute;inset:0;background:#05070F;opacity:calc(1 - var(--lamp));pointer-events:none}
 
 /* The moving parts of the car. Each is a piece cut out of the drawing and laid back on its own place.
-   Straps sway when the train stands and swing when it rides. The pigeon and the mouse move in held steps, like cut paper. */
+   Straps sway when the train stands and swing when it rides. The pigeon moves in held steps, like cut paper. */
 .part{position:absolute;height:auto;max-width:none;pointer-events:none}
 .strap{transform-origin:50% 12%;animation:sway 3.2s ease-in-out infinite alternate}
 .scene.riding .strap{animation-name:swing;animation-duration:.85s}
@@ -34,16 +34,16 @@
 @keyframes swing{from{rotate:-6deg}to{rotate:5deg}}
 
 /* the passengers: the fish reading on the seat by the door (five drawings of one pose, swapped by life.ts).
-   It sits on the cushion: its shoes rest on the cushion's top, not over its front, and it throws a flat shadow on the seat.
+   It sits as people sit: thighs on the cushion, shins down the front of the bench, shoes on the floor. So the drawing
+   reaches from the wall to the floor, and where it stands follows from the bench: knees at the cushion's front edge.
    The small hedgehog at the window is part of the car drawing: it kneels on a seat, and the seats are where they are. */
-.reader{left:71.9%;bottom:19.6%;width:16.6%}
+.reader{left:73.97%;bottom:3.1%;width:12.16%}
 .reader img{display:block;width:100%;height:auto;max-width:none}
-.seat-shadow{position:absolute;left:73.4%;top:76.6%;width:14%;height:4%;border-radius:50%;background:#0C1024;opacity:.5;mix-blend-mode:multiply;pointer-events:none}
 /* the eyelids: a patch in the face's colour over the eye, with the line of a closed eye. Shown only for the moment of a blink. */
 .eyelid{position:absolute;pointer-events:none;visibility:hidden;border-radius:50%;box-sizing:border-box}
 .eyelid.shut{visibility:visible}
 .eyelid::after{content:"";position:absolute;left:10%;right:10%;top:34%;height:30%;border-bottom:max(1.5px,.24cqh) solid #17120F;border-radius:0 0 50% 50%}
-.reader .eyelid{left:51.2%;top:15.55%;width:6.2%;height:6.2%;rotate:-8deg;background:#A9C4BC;border:max(1.5px,.24cqh) solid #17120F}
+.reader .eyelid{left:41.59%;top:12.18%;width:7.95%;height:5.18%;background:#AAC3BE;border:max(1.5px,.26cqh) solid #17120F}
 .eyelid.hog{left:30.5%;top:62.16%;width:.5%;height:.8%;background:#8E6845}
 .eyelid.hog::after{left:6%;right:6%;top:26%;border-bottom-width:max(1px,.2cqh)}
 
@@ -64,15 +64,16 @@
   84%{translate:1.4cqw -2.8cqh;rotate:-8deg;scale:-1 .86}   85.5%{translate:0 0;rotate:0deg;scale:-1 1}
   92%{translate:0 0;rotate:0deg;scale:1 1}
 }
+/* the mouse sits by the door, nibbles, then runs out past the edge of the screen and comes back */
 .mouse{transform-origin:50% 100%;animation:mouse 13s linear infinite}
 @keyframes mouse{
-  0%,46%{translate:0;rotate:0deg;scale:1 1}
-  52%{translate:-5cqw 0;rotate:0deg;scale:1 1}
-  56%{translate:-5cqw 0;rotate:-8deg;scale:1 1}  59%{translate:-5cqw 0;rotate:0deg;scale:1 1}
-  62%{translate:-5cqw 0;rotate:-8deg;scale:1 1}  65%,69.9%{translate:-5cqw 0;rotate:0deg;scale:1 1}
-  70%{translate:-5cqw 0;rotate:0deg;scale:-1 1}
-  76%,81.9%{translate:0;rotate:0deg;scale:-1 1}
-  82%,100%{translate:0;rotate:0deg;scale:1 1}
+  0%,10%{translate:0;rotate:0deg;scale:1 1}
+  12%{translate:0;rotate:-8deg;scale:1 1}  15%{translate:0;rotate:0deg;scale:1 1}
+  18%{translate:0;rotate:-8deg;scale:1 1}  21%,45.9%{translate:0;rotate:0deg;scale:1 1}
+  46%{translate:0;rotate:0deg;scale:-1 1}
+  53%,69.9%{translate:8cqw 0;rotate:0deg;scale:-1 1}
+  70%{translate:8cqw 0;rotate:0deg;scale:1 1}
+  77%,100%{translate:0;rotate:0deg;scale:1 1}
 }
 
 /* the butterfly: two wings that fold in steps, carried on two slow loops of different length so its path never quite repeats */
