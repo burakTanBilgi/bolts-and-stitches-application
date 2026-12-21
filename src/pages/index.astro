@@ -1,18 +1,38 @@
 ---
-// A short notice while the page is being built. The real page replaces this file.
+// The page. A street seen from above, a manhole, and then a ride in a metro car: the window is the screen,
+// tunnels are dark, stations are lit, and every text is a thing that could really be there.
+// The line is the list of sections inside <Car>: add a section there and the ride gets longer by it.
+import '../styles/base.css';
+import '../styles/car.css';
+import '../styles/street.css';
+import '../styles/line.css';
+import '../styles/things.css';
+import '../styles/bigview.css';
+import Street from '../components/Street.astro';
+import Car from '../components/Car.astro';
+import Start from '../components/line/Start.astro';
+import Game from '../components/line/Game.astro';
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Burak Tan Bilgi, application page</title>
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1D4B97; color: #F3EBDD; font: 18px/1.5 system-ui, sans-serif; }
-      p { max-width: 28em; padding: 24px; }
-    </style>
+    <link rel="preload" href="/fonts/Figtree.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/img/car.webp" as="image" />
   </head>
   <body>
-    <p>This page is being built today, 21 December 2026. It will be here soon.</p>
+    <div class="ride" id="ride">
+      <div class="stage">
+        <Car>
+          <Start />
+          <Game />
+        </Car>
+        <Street />
+      </div>
+    </div>
+    <div class="small"><div class="postit"><p><b>Hello.</b> I made this page for a <mark class="g">large screen</mark>.</p><p>I would be glad if you opened it on a computer, in a wide window. <i>Thank you.</i></p></div></div>
+    <script>import '../scripts/main.ts';</script>
   </body>
 </html>

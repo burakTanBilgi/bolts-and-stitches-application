@@ -1,0 +1,13 @@
+---
+// A station: a lit, tiled far wall, the second track with the other train, the platform floor.
+// accent: the station's own colour (a band along the wall, the ring on its name plate, the dots of its lists).
+// stop:   where the other train stands, in window widths from the station's start.
+interface Props { accent: string; stop: number; name: string }
+const { accent, stop, name } = Astro.props;
+---
+<section class="station" style={`--accent:${accent}`} aria-label={name}>
+  <div class="back layer" aria-hidden="true"></div>
+  <div class="rail layer" style={`--stop:${stop}`} aria-hidden="true"><div class="train"></div></div>
+  <div class="deck layer" aria-hidden="true"></div>
+  <slot />
+</section>

@@ -1,0 +1,6 @@
+.bigview{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,11,24,.88);cursor:zoom-out}
+.bigview[hidden]{display:none}
+.bigview img,.bigview video{max-width:92vw;max-height:92vh;border:5px solid var(--ink);outline:4px solid var(--paper)}
+.bigview video{height:min(88vh,885px)}                           /* the clip is 590 px tall: shown up to one and a half times its size */
+.bigview .film{width:400px;height:640px;border:5px solid var(--ink);outline:4px solid var(--paper)}
+.bigview iframe{display:block;width:400px;height:640px;border:0}

@@ -1,0 +1,44 @@
+/* ---------- the street above ---------- */
+.top{position:absolute;inset:0;transform:scale(calc(1 + var(--z) * var(--k)));transform-origin:var(--mx) var(--my);--mx:50%;--my:80%;--r:min(104px,12vh)}
+.top.gone{visibility:hidden}
+.top.deep{pointer-events:none}
+.street{position:absolute;inset:0;background:linear-gradient(rgba(24,26,64,.42),rgba(16,18,48,.56)),#2a2630 url(/img/pavement.svg) 50% 0/448px 448px;-webkit-mask:radial-gradient(circle at var(--mx) var(--my),transparent calc(var(--r) - 1px),#000 var(--r));mask:radial-gradient(circle at var(--mx) var(--my),transparent calc(var(--r) - 1px),#000 var(--r))}
+.pd{position:absolute;background:rgba(40,52,100,.72);border-radius:58% 42% 55% 45%/52% 60% 40% 48%;box-shadow:inset 0 0 0 4px rgba(20,28,62,.6),inset 14px 10px 0 4px rgba(150,175,230,.18)}
+.pd.a{left:3%;top:60%;width:210px;height:96px}.pd.b{right:5%;top:66%;width:250px;height:112px;rotate:-8deg}.pd.c{left:38%;top:3%;width:150px;height:60px;rotate:5deg}
+.papers{position:absolute;inset:0;padding:26px 22px 0;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:20px 36px;align-content:start}
+.hello{position:relative;background:var(--red);border-radius:20px;padding:16px 16px 24px;rotate:-3deg;box-shadow:var(--sh-lift)}
+.hello-top{text-align:center;color:#FFF8E8;padding:0 0 10px}
+.hello-top b{display:block;font:700 clamp(34px,6.4vw,66px)/.95 var(--font);letter-spacing:.07em}
+.hello-top span{display:block;font:700 clamp(15px,2.2vw,22px)/1.2 var(--font);letter-spacing:.14em}
+.hello-field{background:var(--paper);border-radius:6px;min-height:clamp(110px,18vw,190px);display:grid;place-items:center}
+.tagname{font:400 clamp(42px,8.2vw,92px)/.86 Tag,cursive;margin:0 -10px;padding:8px 0 12px;rotate:-5deg;white-space:nowrap;text-shadow:3px 3px 0 rgba(217,69,69,.9)}
+.postit{position:relative;background:var(--postit);padding:24px 24px 26px;rotate:2deg;box-shadow:var(--sh-lift);border-bottom-right-radius:18px 6px;margin-top:20px;font-weight:500;font-size:clamp(15px,1.7vw,19px);text-align:justify}
+.postit::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:24px;background:rgba(240,226,190,.78);transform:translateX(-50%) rotate(-3deg);clip-path:polygon(3% 0,97% 4%,100% 100%,0 92%)}
+.postit p{margin:0;text-indent:1.6em}
+.hello::after,.postit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse 44% 38% at 0 100%,rgba(70,86,140,.55) 0 62%,rgba(70,86,140,.26) 63% 80%,transparent 81%),radial-gradient(ellipse 32% 28% at 100% 0,rgba(70,86,140,.48) 0 60%,rgba(70,86,140,.22) 61% 82%,transparent 83%),radial-gradient(circle 11px at 24% 26%,rgba(70,86,140,.5) 0 70%,transparent 72%),radial-gradient(circle 8px at 83% 60%,rgba(70,86,140,.5) 0 70%,transparent 72%)}
+mark{color:inherit;padding:0 .18em;border-radius:.35em .12em;background:rgba(255,236,70,.9)}
+mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}
+.dg{display:inline-block;vertical-align:-.28em;background:var(--paper);padding:.2em .42em .26em;border-radius:5px;rotate:-2deg;box-shadow:var(--sh-flat);text-indent:0}
+.dg img{height:1.05em;width:auto}
+.fineprint{grid-column:1/-1;margin:0;font-size:12px;line-height:1.4}
+.fineprint span{display:inline-block;background:var(--paper);padding:5px 10px;rotate:-.6deg;box-shadow:var(--sh-flat)}
+.manhole{position:absolute;left:var(--mx);top:var(--my);width:0;height:0}
+.rim{position:absolute;left:0;top:0;width:calc(var(--r) * 2.42);max-width:none;translate:-50% -50%;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.4))}
+.lid{position:absolute;left:0;top:0;width:calc(var(--r) * 2.16);max-width:none;translate:calc(-50% + var(--open) * 132%) calc(-50% - var(--open) * 18%);rotate:calc(var(--open) * 42deg);filter:drop-shadow(calc(4px + var(--open) * 8px) calc(5px + var(--open) * 9px) 0 rgba(0,0,0,.45))}
+.rain{position:absolute;inset:0;pointer-events:none}
+.rain i{position:absolute;width:44px;height:44px;margin:-22px}
+.rain i::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#eaf3ff 0 16%,#a9c8ee 17% 100%);box-shadow:4px 5px 0 rgba(0,0,0,.35);animation:dropfall 2.4s steps(12) infinite;animation-delay:inherit}
+.rain i::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(201,220,250,.75);animation:ripple 2.4s steps(12) infinite;animation-delay:inherit}
+/* ---------- the note for small screens ---------- */
+.small{display:none;min-height:100vh;place-items:center;padding:28px;background:linear-gradient(rgba(24,26,64,.42),rgba(16,18,48,.56)),#2a2630 url(/img/pavement.svg) 50% 0/448px 448px}
+.small .postit{max-width:340px;margin:0;font-size:17px;text-align:left}
+.small .postit p{text-indent:0}
+.small .postit p + p{margin-top:.7em}
+html.tight .ride{height:0 !important;overflow:hidden}          /* not display:none: proto.js still measures the car to know when the window is large enough again */
+html.tight .plain{display:none}
+html.tight .small{display:grid}
+
+/* ---------- motion: everything stepped ---------- */
+@keyframes rattle{0%{translate:0 0}50%{translate:1px 2px}}
+@keyframes dropfall{0%{scale:1.7;opacity:0}8%{scale:1.5;opacity:1}58%{scale:.3;opacity:1}60%,100%{scale:.1;opacity:0}}
+@keyframes ripple{0%,58%{scale:.1;opacity:0}60%{scale:.3;opacity:1}90%{scale:1;opacity:.5}100%{scale:1.1;opacity:0}}

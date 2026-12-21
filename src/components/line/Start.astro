@@ -1,0 +1,16 @@
+---
+// The first stretch: we have just come down the manhole. It is dark, the car's lamp comes up slowly, and before any
+// station the tunnel wall carries one plate that says what the ride is about.
+import Tunnel from '../Tunnel.astro';
+import Spot from '../Spot.astro';
+---
+<Tunnel>
+  <Spot span={1.2} />
+  <Spot span={1.4} id="start">
+    <Fragment slot="near">
+      <figure class="bb one plate" style="--w:58cqw;--at:-29;--top:17" data-light="lamp" data-power="0.95" data-tint="#FFE2B0">
+        <div class="face"><p><i>What I did for your application</i></p></div>
+      </figure>
+    </Fragment>
+  </Spot>
+</Tunnel>

@@ -1,0 +1,162 @@
+/* The things outside the window. Every text on the page sits on one of these, each a thing that could really be there:
+     .bb       a board on a wall, with lamps above it
+     .kiosk    a floor-standing screen that plays a film or shows a slide (dark, glowing)
+     .roller   a floor-standing ad box whose paper posters slide upward (pale, dim)
+     .sign     a station's name plate
+     .ticket   one line of the job post, stamped where its proof is
+     .graf     words sprayed on a wall
+     .stencil  a line stencilled on a tunnel wall (the courses)
+     .note     a post-it; .letter a letter with a stamp; .warn a warning triangle
+   All sizes are parts of the window (cqw, cqh). Ink outlines are --line wide. */
+
+/* ---------- a board on a wall ---------- */
+.bb{flex:none;width:var(--w,46cqw);margin:0;font-size:var(--t-m);line-height:1.32;color:var(--ink)}
+.bb::before{content:"";position:absolute;left:8%;right:8%;bottom:calc(100% + .9cqh);height:8.4cqh;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 42'%3E%3Cg stroke='%23161B2E' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M38 42V24Q38 10 24 10' fill='none'/%3E%3Cpath d='M9 8h26l-5 12H14z' fill='%23566284'/%3E%3Cpath d='M15 20h14l-2 5H17z' fill='%23FFE9A8'/%3E%3C/g%3E%3C/svg%3E") 50% 100%/auto 100% space}
+.bb.one::before{left:38%;right:38%}
+.bb.bare::before{display:none}
+.face{position:relative;background:var(--paper);padding:3.2cqh 3.6cqh 3.4cqh;border:var(--line) solid var(--ink);
+  border-radius:1.1cqh 1.5cqh 1.2cqh 1.4cqh/1.4cqh 1.1cqh 1.5cqh 1.2cqh;
+  box-shadow:0 0 0 .8cqh #4A5470,0 0 0 calc(.8cqh + var(--line)) var(--ink),0 2.4cqh 0 .4cqh rgba(10,14,30,.26),1.4cqh 4.6cqh 5cqh rgba(0,0,0,.34)}
+.face::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(rgba(255,238,196,.5),transparent 46%)}   /* the lamps' light on the top of the board */
+.face > *{position:relative}
+.face h3{margin:0 0 1.5cqh;font:800 var(--t-l)/1.1 var(--font);letter-spacing:-.01em}
+.face h3.big{font-size:var(--t-xl);line-height:1.02}
+.face p{margin:0 0 1.3cqh}
+.face p:last-child,.face ul:last-child{margin-bottom:0}
+.face ul{margin:0 0 1.3cqh;padding:0;list-style:none}
+.face li{position:relative;padding-left:2.6cqh;margin-bottom:.7cqh}
+.face li::before{content:"";position:absolute;left:.3cqh;top:.55em;width:1.2cqh;height:1.2cqh;background:var(--accent,var(--red));border-radius:50%;outline:max(1.5px,.3cqh) solid var(--ink)}
+.face small,.fine{font-size:var(--t-s);line-height:1.3}
+.face a{text-decoration-thickness:max(1.5px,.3cqh);text-underline-offset:.2em;font-weight:600}
+.face a:hover{background:var(--yellow)}
+.face code,.mono{font:.9em/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}
+.cols{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:3cqh}
+.lead{font:600 var(--t-l)/1.18 var(--font)}
+mark{color:inherit;padding:0 .18em;border-radius:.35em .12em;background:rgba(255,236,70,.9)}
+mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}mark.r{background:#FF8D83}
+
+/* ---------- a station's name plate ---------- */
+.sign{flex:none;background:var(--ink);color:#F7F1E3;padding:2.4cqh 4.4cqh 2.6cqh 12.6cqh;border-radius:.8cqh;
+  box-shadow:0 0 0 .7cqh #F7F1E3,0 0 0 calc(.7cqh + var(--line)) var(--ink),0 2.2cqh 0 .4cqh rgba(10,14,30,.26),1.2cqh 4cqh 4.4cqh rgba(0,0,0,.3);white-space:nowrap}
+.sign::before{content:"";position:absolute;left:2.4cqh;top:50%;width:5cqh;height:5cqh;translate:0 -50%;border-radius:50%;border:1.3cqh solid var(--accent,var(--red));box-shadow:0 0 0 max(1.5px,.3cqh) #F7F1E3}
+.sign b{display:block;font:800 max(calc(20 * var(--u)),6.6cqh)/1.05 var(--font);letter-spacing:.01em}
+.sign span{display:block;margin-top:.6cqh;font:500 var(--t-s)/1.2 var(--font);color:#C6CFE4}
+
+/* ---------- a line of the job post, stamped ---------- */
+.ticket{flex:none;width:var(--w,34cqw);background:#FBF6EA;color:var(--ink);padding:1.8cqh 11cqh 2cqh 4.4cqh;rotate:var(--tilt,-2deg);
+  border:var(--line) solid var(--ink);border-radius:.9cqh;box-shadow:.6cqh 1.4cqh 0 rgba(10,14,30,.3),1cqh 3cqh 3.4cqh rgba(0,0,0,.28);
+  background-image:radial-gradient(circle at 0 50%,var(--ink) 0 .55cqh,transparent .6cqh);background-size:2.2cqh 2.6cqh;background-repeat:repeat-y;background-position:1.1cqh 0}
+.ticket small{display:block;font:600 var(--t-s)/1.2 var(--font);color:#5A6480;margin-bottom:.5cqh}
+.ticket p{margin:0;font:700 var(--t-m)/1.2 var(--font)}
+.ticket i{position:absolute;right:1.6cqh;top:50%;width:8cqh;height:8cqh;translate:0 -50%;rotate:-14deg;border-radius:50%;border:.8cqh solid var(--green);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M10 21l7 7 14-17' fill='none' stroke='%233FB56B' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/78% no-repeat;opacity:.92}
+
+.bb > .ticket{position:absolute;left:-3.4cqh;top:calc(100% - 1.6cqh);z-index:1}   /* stuck to the board's lower corner */
+
+/* ---------- a floor-standing screen ---------- */
+/* The totem is an ink drawing (kiosk.webp, tools/art.py) with its screen cut out; what it shows lies under it.
+   It is nearly as tall as the car window: the screen reaches down almost to the floor (Tan: more room on the screens). */
+.kiosk{--h:82cqh;flex:none;height:var(--h);width:calc(var(--h) * .6443);margin-bottom:-1.4cqh}
+.kiosk::before{content:"";position:absolute;z-index:-1;left:-14%;right:-14%;bottom:-2.2cqh;height:6cqh;background:radial-gradient(closest-side,rgba(8,11,24,.6),transparent)}   /* its shadow on the floor */
+.kiosk::after{content:"";position:absolute;inset:0;background:url(/img/kiosk.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.scr{position:absolute;left:10.3%;top:3.2%;right:11.1%;bottom:12.6%;overflow:hidden;background:#0C1122;cursor:zoom-in;color:#EAF3FF}
+.scr video,.scr > img{display:block;width:100%;height:100%;object-fit:contain}
+.scr iframe{display:block;position:absolute;left:50%;top:0;width:400px;height:640px;border:0;transform-origin:0 0;pointer-events:none}   /* life.ts scales and centres it */
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.1) 0 18%,transparent 18% 100%)}   /* the glass in front */
+.cap{position:absolute;z-index:1;left:10.3%;right:11.1%;bottom:7.4%;margin:0;text-align:center;color:#DCE6FA;font:700 var(--t-s)/1.1 var(--font);white-space:nowrap}
+/* a slide on a screen: a few large words */
+.scr.slide{cursor:default;display:flex;flex-direction:column;justify-content:center;gap:2cqh;padding:3cqh 2.6cqh;font-size:var(--t-m);line-height:1.25;
+  background:radial-gradient(120% 80% at 50% 0,#1F3B7C,#0C1122 70%)}
+.scr.slide p{margin:0}
+.scr.slide b{color:var(--yellow)}
+.num{display:block;font:800 max(calc(26 * var(--u)),10cqh)/1 var(--font);color:#fff}
+.scr pre{margin:0;font:max(calc(9.5 * var(--u)),2.5cqh)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9FE08C;white-space:pre-wrap;word-break:break-word}
+
+/* ---------- a floor-standing ad box: paper posters behind glass, sliding upward ---------- */
+/* The box is an ink drawing (roller.webp, tools/art.py) with its window cut out; the posters lie under it, in the window.
+   It is taller than the car window shows: near things are cut by the window frame, like in a real train. */
+.roller{--h:80cqh;flex:none;height:var(--h);width:calc(var(--h) * .5977);margin-bottom:-1.6cqh}
+.roller::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:-2cqh;height:6cqh;background:radial-gradient(closest-side,rgba(8,11,24,.55),transparent)}
+.roller::after{content:"";position:absolute;inset:0;background:url(/img/roller.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.win{position:absolute;left:7%;top:9.3%;right:11.7%;bottom:18.1%;overflow:hidden;background:#F3EBDD;cursor:zoom-in}
+.win::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(rgba(22,27,46,.5) 0 1.6%,transparent 4% 96%,rgba(22,27,46,.5) 98.4%),linear-gradient(115deg,rgba(255,255,255,.2) 0 14%,transparent 14%)}
+.reel{display:flex;flex-direction:column;height:calc(var(--n,1) * 100%);transform:translateY(calc(var(--turn,0) * -100% / var(--n,1)));transition:transform 1.2s cubic-bezier(.55,0,.2,1)}
+.reel.jump{transition:none}
+.reel > *{flex:1 1 0;min-height:0;width:100%;object-fit:contain}
+/* a reel that never stops: long papers run upward fast (the privacy notices) */
+.reel.run{height:auto;transform:none;transition:none;animation:run var(--secs,40s) linear infinite}
+.reel.run > *{flex:none}
+@keyframes run{to{transform:translateY(-50%)}}
+
+/* ---------- sprayed words ---------- */
+.graf{flex:none;margin:0;max-width:var(--w,60cqw);font:400 var(--size,7cqh)/1.04 Tag,var(--font);color:var(--paint,#F7F1E3);rotate:var(--tilt,-2deg);
+  text-shadow:.28cqh .28cqh 0 rgba(10,14,30,.55);letter-spacing:.01em}
+.graf small{display:block;font-size:.66em;line-height:1.14;margin-top:.5em;color:var(--paint2,var(--cyan))}
+.graf em{font-style:normal;color:var(--paint2,var(--yellow))}
+
+/* ---------- stencilled on the tunnel wall ---------- */
+.stencil{flex:none;margin:0;padding:0;list-style:none;font:700 var(--t-m)/1.2 var(--font);color:#E6EAF6;width:var(--w,46cqw)}
+.stencil li{display:grid;grid-template-columns:11.5cqh 5.2cqh 1fr;align-items:baseline;gap:1.2cqh;margin-bottom:1.5cqh}
+.stencil code{font:700 1em/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--yellow);white-space:nowrap}
+.stencil i{height:.55cqh;background:currentColor;position:relative;align-self:center;opacity:.9}
+.stencil i::after{content:"";position:absolute;right:-.2cqh;top:50%;width:1.6cqh;height:1.6cqh;border:solid currentColor;border-width:.55cqh .55cqh 0 0;translate:0 -50%;rotate:45deg}
+.stencil a{text-decoration:none}
+.stencil a:hover{color:var(--yellow)}
+.stencil small{display:block;font:500 var(--t-s)/1.25 var(--font);color:#AEB8D2}
+
+/* ---------- paper ---------- */
+.note{flex:none;width:var(--w,22cqw);margin:0;background:var(--postit);color:var(--ink);padding:2.2cqh 2.4cqh 2.4cqh;rotate:var(--tilt,2deg);font:500 var(--t-m)/1.25 var(--font);
+  box-shadow:.3cqh .5cqh 0 rgba(20,16,10,.35),.8cqh 1.8cqh 2.4cqh rgba(0,0,0,.28)}
+.note::before{content:"";position:absolute;top:-1.5cqh;left:50%;width:9cqh;height:3cqh;translate:-50% 0;rotate:-3deg;background:rgba(240,236,220,.72);box-shadow:0 0 0 1px rgba(0,0,0,.06)}   /* tape */
+.note p{margin:0}
+.note.s{width:var(--w,15cqw);padding:1.5cqh 1.6cqh 1.7cqh;font-size:var(--t-s)}
+.note.c2{background:#BFE6A8}.note.c3{background:#A9D8F2}.note.c4{background:#FFB8C0}
+.pin{display:flex;flex-wrap:wrap;gap:1.6cqh 1.4cqh;align-content:flex-start;justify-content:center;width:var(--w,60cqw);flex:none}
+.pin .note{width:auto;max-width:17cqw;rotate:var(--tilt,0deg)}
+.pin .note::before{display:none}
+.pin .note:nth-child(3n+1){--tilt:-2.5deg}.pin .note:nth-child(3n+2){--tilt:1.6deg}.pin .note:nth-child(4n){--tilt:-1deg;background:#BFE6A8}.pin .note:nth-child(5n+3){background:#A9D8F2}
+
+.letter{flex:none;width:var(--w,24cqw);margin:0;background:#FBF6EA;color:var(--ink);padding:2.4cqh 2.6cqh 2.8cqh;rotate:var(--tilt,-3deg);font:500 var(--t-s)/1.3 var(--font);
+  border:var(--line) solid var(--ink);box-shadow:.5cqh 1.2cqh 0 rgba(10,14,30,.3),1cqh 3cqh 3.4cqh rgba(0,0,0,.3)}
+.letter h3{margin:0 0 .8cqh;font:800 var(--t-m)/1.15 var(--font)}
+.letter p{margin:0 0 .8cqh}
+.letter .ref{font:500 .92em/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5A6480;margin:0}
+.stamp{position:absolute;right:-2.4cqh;bottom:-2cqh;rotate:-11deg;padding:.7cqh 1.6cqh;border:.6cqh solid var(--red);border-radius:.8cqh;color:var(--red);font:800 var(--t-s)/1 var(--font);letter-spacing:.06em;background:rgba(251,246,234,.78)}
+.stamp.go{border-color:var(--green);color:#2B8D50}
+
+.warn{flex:none;width:var(--w,26cqw);text-align:center;color:var(--ink);font:700 var(--t-s)/1.25 var(--font);filter:drop-shadow(0 1.4cqh 0 rgba(10,14,30,.3))}
+.warn .tri{position:relative;width:19cqh;height:16.6cqh;margin:0 auto 1cqh;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.warn .tri::before{content:"";position:absolute;inset:0;background:#FBF6EA;clip-path:polygon(50% 17%,86% 91%,14% 91%)}
+.warn .tri b{position:absolute;left:0;right:0;top:36%;font:900 9cqh/1 var(--font)}
+.warn p{margin:0;background:#FBF6EA;border:var(--line) solid var(--ink);padding:1.2cqh 1.6cqh;border-radius:.6cqh}
+.warn p b{display:block;font:800 var(--t-m)/1.2 var(--font);color:var(--red)}
+
+/* a place still to be filled: plainly marked, never dressed up as content */
+.todo{outline:max(2px,.6cqh) dashed var(--yellow);outline-offset:.6cqh}
+.todo-tag{display:inline-block;background:var(--yellow);color:var(--ink);font:800 var(--t-s)/1 var(--font);padding:.6cqh 1.1cqh;border-radius:.5cqh}
+
+/* ---------- things on the platform that say nothing: a bench, a bin (ink drawings) ---------- */
+.bench,.bin{flex:none;background:0 0/100% 100% no-repeat;margin-bottom:-.6cqh}
+.bench{height:30cqh;width:calc(30cqh * 2.393);background-image:url(/img/bench.webp)}
+.bin{height:31cqh;width:calc(31cqh * .588);background-image:url(/img/bin.webp)}
+.bench::after,.bin::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-2.4cqh;height:5cqh;z-index:-1;background:radial-gradient(closest-side,rgba(8,11,24,.5),transparent)}
+
+/* ---------- the plate on the tunnel wall at the start: one line, large, in italics ---------- */
+.plate .face{padding:4.4cqh 5cqh 5cqh;text-align:center}
+.plate .face p{font:italic 600 max(calc(24 * var(--u)),9.4cqh)/1.1 var(--font);letter-spacing:-.01em}
+
+/* ---------- a board that lists departures: the releases ---------- */
+.departures .face{background:#141A2E;color:#F3EBDD}
+.departures .face::before{background:linear-gradient(rgba(255,238,196,.16),transparent 40%)}
+.departures h3{color:var(--yellow)}
+.runs{margin:0 0 1.4cqh;padding:0;list-style:none;font-size:var(--t-s);line-height:1.25}
+.runs li{display:grid;grid-template-columns:auto 1fr auto;gap:1.6cqh;align-items:baseline;padding:.75cqh 0;border-top:max(1px,.25cqh) solid rgba(243,235,221,.2)}
+.runs li::before{display:none}
+.runs li{padding-left:0;margin:0}
+.runs code{color:var(--yellow);font:700 1em/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.runs b{font:800 .86em/1 var(--font);padding:.45cqh 1cqh;border-radius:1cqh;color:#10162B;background:#9FE08C}
+.runs b.ready{background:var(--yellow)}
+.departures .fine{color:#AEB8D2}
+.departures .fine b{color:#F3EBDD}

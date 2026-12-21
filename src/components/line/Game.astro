@@ -1,0 +1,68 @@
+---
+// Station 1: the game. What it is, how it is built, and why it is built that way.
+import Station from '../Station.astro';
+import Spot from '../Spot.astro';
+import Board from '../Board.astro';
+import Kiosk from '../Kiosk.astro';
+import Roller from '../Roller.astro';
+import Sign from '../Sign.astro';
+import Ticket from '../Ticket.astro';
+import { facts, releases } from '../../content/facts';
+
+const screens = [
+  { src: '/img/bb_clinic.webp', alt: 'The clinic: the list of lessons' },
+  { src: '/img/bb_belt.webp', alt: 'The tool belt' },
+  { src: '/img/bb_shop.webp', alt: 'The shop' },
+  { src: '/img/bb_mail.webp', alt: 'The mailbox' },
+  { src: '/img/bb_scores.webp', alt: 'The score boards' },
+];
+---
+<Station name="Station 1: Bolts & Stitches, the game" accent="#D94545" stop={11.9}>
+
+  <Spot span={2.1} id="game">
+    <Fragment slot="far">
+      <Board w="46cqw" at={-68} top={21}>
+        <h3 class="big">Bolts &amp; Stitches</h3>
+        <p class="lead">A phone and web game where you repair robot patients.</p>
+        <p>Before applying I made three things: <b>a game</b>, <b>a lab</b> that reads how it is played, and <b>changes</b> that came from what players said.</p>
+        <Ticket slot="on" text="Passion for games and game development" />
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <Kiosk at={-8} kind="film" src="/film/art/opening/index.html?name=Burak&lang=en" title="The game's opening film" cap="The opening" tint="#FFD9A8" />
+      <Roller at={22} posters={screens} />
+    </Fragment>
+  </Spot>
+
+  <Spot span={2.1} id="shipped">
+    <Fragment slot="far">
+      <Board w="50cqw" at={-70} top={19} look="departures">
+        <h3>What shipped</h3>
+        <ol class="runs">
+          {releases.map(r => <li><code>{r.tag}</code><span>{r.what}</span><b class={r.state}>{r.state}</b></li>)}
+        </ol>
+        <p class="fine">2 to 19 December. <b>ready</b>: built, waiting to be tried on a phone, not live.</p>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <Kiosk at={-6} kind="video" src="/vid/play.mp4" title="A recording of the game being played, at double speed" cap="Played, twice as fast" />
+      <Kiosk at={24} kind="slide" cap="Since 17 November">
+        <p><span class="num">{facts.commits}</span>commits</p>
+        <p><span class="num">{facts.tags}</span>tagged releases</p>
+      </Kiosk>
+    </Fragment>
+  </Spot>
+
+  <Spot span={2} id="hooked">
+    <Fragment slot="far">
+      <Sign at={-64} top={24} name="Bolts & Stitches" sub="the game I made before applying" />
+      <p class="graf" style="--at:-26;--top:20;--w:46cqw;--size:5.6cqh;--paint:#161B2E;--paint2:#D94545;--tilt:-1.5deg">In my plan I was going to be done with this application, and the work I put into it, in a week. But I got hooked and it took me a month to get it ready.
+        <small>(Even this page was supposed to be a generic page, 30 min of work.) (As you can see, I got a bit more hooked than I expected.)</small></p>
+    </Fragment>
+    <Fragment slot="mid">
+      <div class="bench" style="--at:-22" aria-hidden="true"></div>
+      <div class="bin" style="--at:12" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+</Station>

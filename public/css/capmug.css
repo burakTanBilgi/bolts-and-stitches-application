@@ -1,0 +1,32 @@
+/* The cap mug widget (js/capmug.js). Paper and post-it look; Figtree comes from the page. */
+.capmug{--ink:#1E212E;--paper:#F4EBDD;--red:#D94545;--yellow:#FFD34D;--night:#0E1430;
+  width:100%;max-width:340px;font-family:Figtree,Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.3}
+.capmug *{box-sizing:border-box}
+.capmug-stage{position:relative;background:var(--paper);border-radius:4px 4px 0 0;padding:10px 10px 4px;
+  background-image:linear-gradient(rgba(30,33,46,.06) 1px,transparent 1px);background-size:100% 22px;
+  box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.capmug-stage canvas{display:block;width:100%}
+.capmug-slip{position:absolute;right:10px;bottom:10px;background:var(--yellow);padding:4px 10px 5px;
+  transform:rotate(-4deg);box-shadow:2px 3px 0 rgba(0,0,0,.3);font-size:13px;font-weight:600}
+.capmug-total{font-size:24px;font-weight:800;margin-right:5px;font-variant-numeric:tabular-nums}
+.capmug-panel{background:var(--yellow);padding:12px 10px 10px;border-radius:0 0 4px 4px;
+  box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.capmug-seed{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:10px}
+.capmug-seed span{flex:1}
+.capmug-seed input{width:92px;min-height:40px;padding:0 8px;font:700 17px Figtree,Arial,sans-serif;color:var(--ink);
+  background:var(--paper);border:2px solid var(--ink);border-radius:3px;font-variant-numeric:tabular-nums}
+.capmug-btn{min-height:40px;padding:6px 10px;font:700 14px Figtree,Arial,sans-serif;color:var(--ink);
+  background:var(--paper);border:2px solid var(--ink);border-radius:3px;box-shadow:2px 2px 0 var(--ink);cursor:pointer;
+  touch-action:manipulation}
+.capmug-btn:active{transform:translate(2px,2px);box-shadow:none}
+.capmug-btn:disabled{opacity:.45;cursor:default}
+.capmug-btn:focus-visible,.capmug-seed input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.capmug-adds{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.capmug-add{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 4px;min-height:58px}
+.capmug-add i{width:16px;height:16px;border-radius:50%;background:var(--cap);border:2px solid var(--ink)}
+.capmug-add b{font-size:16px;font-weight:800;line-height:1.1}
+.capmug-add span{font-size:11px;font-weight:600}
+.capmug-acts{display:flex;gap:7px;margin-top:9px}
+.capmug-acts .capmug-btn{flex:1}
+.capmug-red{background:var(--red);color:#fff}
+.capmug-note{margin:9px 0 0;font-size:12px;font-weight:500}

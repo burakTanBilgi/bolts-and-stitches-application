@@ -1,0 +1,31 @@
+---
+// Inside the metro car, flat from the side. The window is the screen: whatever is given to this component is what
+// is outside. Over the window lie the light map (light.ts) and the pane; over the drawing lie its moving parts.
+---
+<div class="car" id="car">
+  <div class="scene" id="scene">
+    <div class="glass" id="glass">
+      <div class="world" id="world"><slot /></div>
+      <canvas id="light" aria-hidden="true"></canvas>
+      <div class="pane" aria-hidden="true"></div>
+    </div>
+    <img class="wall" src="/img/car.webp" alt="A metro car seen from the side. A kid in a hoodie kneels on the yellow bench and looks out of the window, hands joined on the ledge." />
+    <div class="tube" aria-hidden="true"></div>
+    <!-- the parts of the drawing that move, cut out of it: straps swing, the pigeon pecks and flies a little, the mouse runs off and back -->
+    <img class="part strap" style="left:11.76%;top:3.52%;width:2.76%" src="/img/strap1.webp" alt="" aria-hidden="true" />
+    <img class="part strap" style="left:50.55%;top:3.19%;width:2.72%;animation-delay:-.4s" src="/img/strap2.webp" alt="" aria-hidden="true" />
+    <img class="part strap" style="left:78.05%;top:3.32%;width:3.31%;animation-delay:-.7s" src="/img/strap3.webp" alt="" aria-hidden="true" />
+    <img class="part pigeon" style="left:33.6%;top:82.4%;width:6.65%" src="/img/pigeon.webp" alt="" aria-hidden="true" />
+    <img class="part mouse" style="left:68.09%;top:87.76%;width:5.22%" src="/img/mouse.webp" alt="" aria-hidden="true" />
+    <div class="shade" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="fly" aria-hidden="true"><i><svg viewBox="0 0 40 40">
+      <g class="w" stroke="#161B2E" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M20 20C12 4 2 6 4 16c1 6 9 6 16 4z" fill="#FF9B3D" /><path d="M20 20C28 4 38 6 36 16c-1 6-9 6-16 4z" fill="#FF9B3D" />
+        <path d="M20 21c-7 2-12 8-8 12 4 3 7-4 8-12z" fill="#FFD23C" /><path d="M20 21c7 2 12 8 8 12-4 3-7-4-8-12z" fill="#FFD23C" />
+      </g>
+      <path d="M20 13v16" stroke="#161B2E" stroke-width="3.4" stroke-linecap="round" />
+    </svg></i></div>
+  </div>
+  <div class="dark" aria-hidden="true"></div>
+</div>

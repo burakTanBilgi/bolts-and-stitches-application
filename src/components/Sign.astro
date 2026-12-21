@@ -1,0 +1,6 @@
+---
+// A station's name plate, on the far wall in the middle of the station.
+interface Props { name: string; sub?: string; at?: number; top?: number }
+const { name, sub, at = 0, top = 24 } = Astro.props;
+---
+<div class="sign" style={`--at:${at};--top:${top}`}><b>{name}</b>{sub && <span>{sub}</span>}</div>

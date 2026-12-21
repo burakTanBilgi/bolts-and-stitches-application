@@ -1,0 +1,81 @@
+/* Outside the window. Back to front:
+     .back   a station's far wall, behind the second track            (slides at .78 of our speed)
+     .far    what hangs on that wall: boards, the name sign, graffiti (.78)
+     .rail   the other train, standing on the second track            (.86)
+     .deck   the platform floor                                        (.93)
+     .mid    what stands on the platform: screens, ad boxes, benches   (.93)
+     .rock   a tunnel's wall, right at our window                      (1)
+     .near   what is on that wall: big boards, sprayed words           (1)
+     #light  the light map, multiplied over all of it (light.ts)
+   The line is a row of sections (.tunnel, .station), each a row of spots (.spot, --span window widths long).
+   Sections and spots draw no box of their own (display: contents): their layers all lie in the one window, so a
+   near thing of one spot covers a far thing of the next. ride.ts sets --from on each (where it starts on the line)
+   and --x on .world (how far we have ridden); a layer's place follows from those two and its own factor --f.
+   Sizes are in cqw/cqh of the window glass. --u is the pixel that the smallest text sizes are counted in: 1px, and
+   less when the window is under 363 px tall, so a small window shows the same layout smaller. */
+.world{position:absolute;inset:0;--x:0;--pv:0px;--u:1px;background:#070A14;
+  --t-s:max(calc(10.5 * var(--u)),2.75cqh);--t-m:max(calc(12.5 * var(--u)),3.4cqh);--t-l:max(calc(16 * var(--u)),4.7cqh);--t-xl:max(calc(22 * var(--u)),7.2cqh);
+  --line:max(2px,.75cqh)}                                         /* the width of an ink outline */
+.tunnel,.station,.spot{display:contents}
+.tunnel.off,.station.off,.spot.off{display:none}
+.layer{position:absolute;top:0;bottom:0;left:0;width:calc(var(--span,1) * var(--f) * 100cqw);
+  transform:translateX(calc(var(--pv) * (1 - var(--f)) + (var(--from) - var(--x)) * var(--f) * 100cqw));will-change:transform}
+.far{--f:.78;z-index:1}
+.rail{--f:.86;z-index:2}
+.mid{--f:.93;z-index:4;pointer-events:none}
+.mid > *{pointer-events:auto}
+.near{--f:1;z-index:6}
+
+/* ---- a station ---- */
+/* The wall and the floor are one drawing cut in two (tools/art.py), each a strip that repeats. They reach a little
+   past the station's ends, behind the tunnel walls, because they slide slower than those. */
+.back,.deck{--from0:calc(var(--from) - .7);
+  transform:translateX(calc(var(--pv) * (1 - var(--f)) + (var(--from0) - var(--x)) * var(--f) * 100cqw));width:calc((var(--len) + 1.4) * var(--f) * 100cqw)}
+.back{--f:.78;z-index:0;bottom:14.4cqh;background:#D9D2C0 url(/img/wall.webp) 0 0/auto 100% repeat-x}
+.deck{--f:.93;z-index:3;top:85.5cqh;background:#A3AAB8 url(/img/floor.webp) 0 0/auto 100% repeat-x;box-shadow:0 -.6cqh 1.2cqh rgba(10,14,30,.35)}
+/* the wall's band of small tiles takes the station's own colour: each station is told apart by it */
+.back::after{content:"";position:absolute;left:0;right:0;top:36.2%;height:4.6%;background:var(--accent,var(--red));mix-blend-mode:multiply;opacity:.9}   /* lies on the drawing's own band of grey tiles and colours it */
+
+/* The other train (Tan: it stops at the station, slows down and speeds up gently, its windows are see-through and
+   its inside is like ours). One car drawing, repeated. It arrives when its part of the platform comes into view,
+   stands, leaves, and comes again. --stop is where it stands, in window widths from the station's start. */
+.rail{pointer-events:none;width:0;transform:translateX(calc(var(--pv) * (1 - var(--f)) + (var(--from) + var(--stop,1) - var(--x)) * var(--f) * 100cqw))}
+.train{position:absolute;left:0;top:22.5cqh;height:66cqh;width:calc(66cqh * 3.663 * 3);background:url(/img/train.webp) 0 0/calc(100% / 3) 100% repeat-x;
+  filter:drop-shadow(0 1.2cqh 0 rgba(10,14,30,.5));animation:train 46s linear infinite}
+@keyframes train{
+  0%{translate:360cqw 0;animation-timing-function:cubic-bezier(.12,.62,.3,1)}      /* comes in fast, brakes for a long time */
+  19%{translate:0 0;animation-timing-function:linear}
+  58%{translate:0 0;animation-timing-function:cubic-bezier(.6,0,.9,.4)}            /* stands, then pulls away slowly at first */
+  76%,100%{translate:-420cqw 0}
+}
+
+/* ---- a tunnel ---- */
+.rock{--f:1;z-index:5;width:calc(var(--len) * 100cqw);background:#1B2238 url(/img/tunnel.webp) 0 0/auto 100% repeat-x}
+/* where a tunnel wall ends at a station: a concrete rib in ink, and the wall's edge softened so the cut between
+   the two drawings is not a hard line (Tan: smooth the edges from one picture to the next) */
+.rock::before,.rock::after{content:"";position:absolute;top:0;bottom:0;width:5.2cqh;background:linear-gradient(90deg,#3A4563,#566284 45%,#2A3350);border-inline:var(--line) solid var(--ink);
+  box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.rock::before{left:calc(-2.6cqh)}
+.rock::after{right:calc(-2.6cqh)}
+.tunnel:first-child > .rock::before,.tunnel:last-child > .rock::after{display:none}
+/* the shadow the tunnel mouth throws on the first metres of the station */
+.mouth{--f:1;z-index:5;width:26cqw;pointer-events:none}
+.mouth.in{transform:translateX(calc((var(--from) - var(--x)) * 100cqw - 26cqw));background:linear-gradient(270deg,rgba(8,11,24,.72),rgba(8,11,24,.3) 35%,transparent)}
+.mouth.out{transform:translateX(calc((var(--from) + var(--len) - var(--x)) * 100cqw));background:linear-gradient(90deg,rgba(8,11,24,.72),rgba(8,11,24,.3) 35%,transparent)}
+
+#light{position:absolute;inset:0;width:100%;height:100%;z-index:8;mix-blend-mode:multiply;pointer-events:none}
+/* the glass itself: a little dirt and the car's lamp mirrored faintly when it is dark outside */
+.pane{position:absolute;inset:0;z-index:9;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0 38%,rgba(255,255,255,.05) 38% 44%,transparent 44% 52%,rgba(255,255,255,.035) 52% 55%,transparent 55%),
+    radial-gradient(60% 26% at 42% 0%,rgba(255,232,180,calc((1 - var(--out,0)) * var(--lamp,1) * .16)),transparent)}
+
+/* How things are set in a spot. Each thing says where it is: --at, the place of its left edge in cqw from the spot's
+   middle (minus: to the left), and for things on a wall --top in cqh. When the spot is in the middle of the part of the
+   window that can be seen, all its layers have their middles there, so --at reads the same for a far and a near thing.
+   Things on the platform stand on the floor. A thing in front is set to the left of the thing behind it: it moves
+   faster, so it leads and the gap between them only grows.
+   These rules give a thing its position, so the things themselves (things.css) set none. */
+.far > *,.mid > *,.near > *{position:absolute;left:calc(50% + var(--at,0) * 1cqw)}
+.far > *{top:calc(var(--top,25) * 1cqh)}
+.near > *{top:calc(var(--top,16) * 1cqh)}
+.mid > *{bottom:4.4cqh}

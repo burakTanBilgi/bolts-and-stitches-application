@@ -1,0 +1,27 @@
+/* The page: fonts, colours, and the one pinned stage that the scroll drives.
+   Look: between an ink-and-hatching illustration and cut paper. Cobalt car, cream paper, dark ink outlines. */
+@font-face{font-family:Figtree;src:url(/fonts/Figtree.ttf);font-weight:300 900;font-display:swap}
+@font-face{font-family:Tag;src:url(/fonts/SedgwickAveDisplay-Regular.ttf);font-display:swap}
+:root{
+  --cobalt:#1D4B97; --cobalt-deep:#153A7A; --ink:#161B2E; --paper:#F3EBDD; --tile:#E9E2D0; --slate:#2B3552;
+  --postit:#F6D86B; --red:#D94545; --pink:#FF4E9A; --cyan:#35D6FF; --yellow:#FFD23C; --green:#3FB56B;
+  --sh-flat:1px 1px 0 rgba(20,16,10,.35),2px 4px 6px rgba(0,0,0,.25);
+  --sh-lift:1px 2px 0 rgba(20,16,10,.4),4px 8px 12px rgba(0,0,0,.3),10px 20px 30px rgba(0,0,0,.2);
+  --font:Figtree,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{overflow-anchor:none}                 /* the picture is drawn from the scroll position: the browser must not shift it on its own */
+body{background:#05070F;color:var(--ink);font:400 17px/1.5 var(--font);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* the ride: a tall strip of scroll (ride.ts sets its height from the length of the line), one stage pinned to the screen */
+.ride{position:relative;height:400vh;--open:0;--z:0;--k:12}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage img{-webkit-user-drag:none}
+.stage p,.stage li,.stage code,.stage h2,.stage h3,.stage dd,.stage dt{user-select:text;-webkit-user-select:text}   /* a drag marks texts only, never pictures */
+
+/* read by machines and screen readers, not drawn: the same facts as the ride, as plain text (see TextVersion.astro) */
+.unseen{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

@@ -1,0 +1,11 @@
+---
+// A board on a wall with lamps above it. The lamps give light (light.ts reads data-light).
+// w: its width (a CSS length, for example "46cqw"). look: extra class names for a board with its own look.
+// at, top: where it hangs (line.css: cqw from the spot's middle, cqh from the top of the window).
+interface Props { w?: string; look?: string; power?: number; tint?: string; at?: number; top?: number }
+const { w = '46cqw', look = '', power = 0.85, tint = '#FFE2B0', at = 0, top = 22 } = Astro.props;
+---
+<figure class={`bb ${look}`} style={`--w:${w};--at:${at};--top:${top}`} data-light="lamp" data-power={power} data-tint={tint}>
+  <div class="face"><slot /></div>
+  <slot name="on" />
+</figure>
