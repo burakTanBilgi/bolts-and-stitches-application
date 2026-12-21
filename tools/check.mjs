@@ -142,6 +142,19 @@ try {
   say(life.blinks.length >= 6 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
     'the two passengers and the two on the benches blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
 
+  // 6b2. the two on the benches breathe: at their bench the drawn height of each changes by itself, a little
+  //      (more than a fifth of a pixel, less than 3 %), and both are fully inside the window when the train rests there
+  for (const [who, x] of [['dog', 17.598], ['cat', 37.098]]) {
+    await goto('#x=' + x, 3200);
+    const b = JSON.parse(await run(`(async()=>{const e=document.querySelector('.sitter.${who}'),g=document.querySelector('.glass');if(!e||!g)return 'null';
+      const hs=[];for(let i=0;i<40;i++){hs.push(e.getBoundingClientRect().height);await new Promise(r=>setTimeout(r,150))}
+      const r=e.getBoundingClientRect(),w=g.getBoundingClientRect();
+      return JSON.stringify({min:Math.min(...hs),max:Math.max(...hs),inside:r.left>=w.left&&r.right<=w.right&&r.top>=w.top,shown:r.width>0})})()`));
+    const d = b ? b.max - b.min : 0;
+    say(!!b && b.shown && b.inside && d > 0.2 && d < b.max * 0.03, `the ${who} on the bench breathes and is whole in the window`,
+      b ? `height ${b.min.toFixed(1)} to ${b.max.toFixed(1)} px over 6 s${b.inside ? '' : ', NOT inside the window'}` : 'not found');
+  }
+
   // 6c. every word on a panel is on its panel. A panel is a board, an ad or a poster (.face). A word that hangs out of
   //     it, or that a clipping panel has cut away, is a fault: on 21 Dec a class name used twice pushed the three ads'
   //     text out of sight, and nothing else noticed. Rects are compared with each other, so no scrolling is needed.

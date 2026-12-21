@@ -64,7 +64,7 @@ tools/
   shots.mjs                takes stills of any place on the line (headless Chromium), for checking by eye
   firefox.mjs              the same stills in headless Firefox (WebDriver BiDi), for a second browser engine
   check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, clicks, the
-                           passengers' blinking, links, a small window. Prints PASS or FAIL for each
+                           passengers' blinking and breathing, links, a small window. Prints PASS or FAIL for each
 ```
 
 ### The line
@@ -108,7 +108,7 @@ Fonts: Figtree and Sedgwick Ave Display, both under the SIL Open Font License.
 
 ```sh
 npm run build
-node tools/check.mjs              # 17 checks in headless Chromium at 1440 x 900; W and H change the window
+node tools/check.mjs              # 19 checks in headless Chromium at 1440 x 900; W and H change the window
 node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
 node tools/firefox.mjs name 2.5 7 # the same in Firefox; prints script errors
 ```
