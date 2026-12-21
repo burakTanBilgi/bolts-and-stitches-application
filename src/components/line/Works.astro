@@ -1,6 +1,7 @@
 ---
-// Station 3: other work, hung like an exhibition. Each frame holds a small drawing of the idea (not a screenshot) and a
-// label: what it is, how far it got, and where to read it. Private work has no link, and the label says why.
+// Station 3: other work, hung like an exhibition. Each frame holds a drawing of the idea (not a screenshot; made by
+// tools/art.py from the art folder) and a label: what it is, how far it got, and where to read it. Private work has no
+// link, and the label says why.
 import Station from '../Station.astro';
 import Spot from '../Spot.astro';
 import Sign from '../Sign.astro';
@@ -12,15 +13,15 @@ const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
     <Fragment slot="far">
       <Sign at={-84} top={24} name="Other Work" sub="built outside the game" />
       <figure class="work" style="--at:-44;--top:13;--bg:#16284F">
-        <div class="art"><svg viewBox="0 0 100 80"><g fill="none" stroke="#9FD0FF" stroke-width="1.6" stroke-dasharray="4 3"><rect x="14" y="14" width="72" height="52" rx="4"/><rect x="24" y="24" width="22" height="14"/><rect x="54" y="24" width="22" height="14"/><rect x="24" y="44" width="52" height="12"/></g><circle cx="50" cy="50" r="4" fill="#FFD23C"/></svg></div>
+        <div class="art" style="--pic:url(/img/work_uruk.webp)"></div>
         <figcaption><b>Uruk</b>A plan to rebuild Aiden, Kimera and Prefrontal as one package: a small security core in Rust and a written rulebook. <span class="tag">plan only, nothing built</span></figcaption>
       </figure>
       <figure class="work" style="--at:-14;--top:13;--bg:#3A2A5E">
-        <div class="art"><svg viewBox="0 0 100 80"><g stroke="#F7F1E3" stroke-width="1.8"><path d="M50 40L24 20M50 40L78 22M50 40L26 62M50 40L76 60"/></g><g fill="#FF9B3D" stroke="#161B2E" stroke-width="2"><circle cx="24" cy="20" r="7"/><circle cx="78" cy="22" r="7"/><circle cx="26" cy="62" r="7"/><circle cx="76" cy="60" r="7"/></g><circle cx="50" cy="40" r="11" fill="#F7F1E3" stroke="#161B2E" stroke-width="2"/><path d="M45 40v-4a5 5 0 0 1 10 0v4m-12 0h14v9H43z" fill="none" stroke="#161B2E" stroke-width="2"/></svg></div>
+        <div class="art" style="--pic:url(/img/work_aiden.webp)"></div>
         <figcaption><b>Aiden</b>My assistant system: AI agents that work together across my laptops. 3,015 + 3,102 tests pass. <span class="tag">private: it holds my own hardware, account and network details</span></figcaption>
       </figure>
       <figure class="work" style="--at:16;--top:13;--bg:#1F5A4E">
-        <div class="art"><svg viewBox="0 0 100 80"><g fill="none" stroke="#161B2E" stroke-width="2.2"><rect x="10" y="26" width="26" height="18" rx="2" fill="#F7F1E3"/><rect x="64" y="12" width="26" height="18" rx="2" fill="#F7F1E3"/><rect x="64" y="50" width="26" height="18" rx="2" fill="#F7F1E3"/><path d="M36 35h14m0-14v28m0-28h14m-14 28h14"/></g><rect x="44" y="29" width="12" height="12" fill="#FFD23C" stroke="#161B2E" stroke-width="2.2"/></svg></div>
+        <div class="art" style="--pic:url(/img/work_kimera.webp)"></div>
         <figcaption><b>Kimera</b>A narrow, audited door that lets AI coding agents use idle low-end machines. It ran this game's bot tests on the old MacBook. <a href={gh('Kimera')}>On GitHub</a> <span class="tag open">public</span></figcaption>
       </figure>
     </Fragment>
@@ -32,19 +33,19 @@ const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
   <Spot span={2.4} id="works-more">
     <Fragment slot="far">
       <figure class="work" style="--at:-90;--top:13;--bg:#0F3550">
-        <div class="art"><svg viewBox="0 0 100 80"><g stroke="#F7F1E3" stroke-width="1.8" fill="none"><path d="M50 70L34 52L26 34M50 70L44 44L42 20M50 70L54 44L56 16M50 70L64 46L70 24M50 70L74 58L84 46"/></g><g fill="#35D6FF" stroke="#161B2E" stroke-width="1.6"><circle cx="50" cy="70" r="4"/><circle cx="34" cy="52" r="3.4"/><circle cx="26" cy="34" r="3.4"/><circle cx="44" cy="44" r="3.4"/><circle cx="42" cy="20" r="3.4"/><circle cx="54" cy="44" r="3.4"/><circle cx="56" cy="16" r="3.4"/><circle cx="64" cy="46" r="3.4"/><circle cx="70" cy="24" r="3.4"/><circle cx="74" cy="58" r="3.4"/><circle cx="84" cy="46" r="3.4"/></g></svg></div>
+        <div class="art" style="--pic:url(/img/work_gesturecore.webp)"></div>
         <figcaption><b>gesturecore</b>Turns hand-tracking points into clean gesture events: pinches, poses, movements. Gestures are declared as data. <a href={gh('gesturecore')}>On GitHub</a> <span class="tag open">public</span></figcaption>
       </figure>
       <figure class="work" style="--at:-60;--top:13;--bg:#2B1B3F">
-        <div class="art"><svg viewBox="0 0 100 80"><g fill="none" stroke="#F7F1E3" stroke-width="1.2" opacity=".7"><path d="M50 8l30 17v30L50 72 20 55V25z"/><path d="M50 24l16 9v14l-16 9-16-9V33z"/><path d="M50 8v64M20 25l60 30M80 25L20 55"/></g><path d="M50 14l22 16-8 22-18 12-18-14 2-22z" fill="rgba(255,78,154,.55)" stroke="#FF4E9A" stroke-width="2.4"/></svg></div>
+        <div class="art" style="--pic:url(/img/work_doxa.webp)"></div>
         <figcaption><b>Doxa</b>A character profiler: radar and scatter charts of a person's traits. React and Recharts. <a href={gh('Doxa')}>On GitHub</a> <span class="tag open">public</span></figcaption>
       </figure>
       <figure class="work" style="--at:-30;--top:13;--bg:#284B63">
-        <div class="art"><svg viewBox="0 0 100 80"><g fill="#F7F1E3" stroke="#161B2E" stroke-width="2"><path d="M14 14h30v10a5 5 0 0 0 0 10v10H14z"/><path d="M48 14h38v30H74a5 5 0 0 0-10 0H48V34a5 5 0 0 1 0-10z" fill="#9FE08C"/><path d="M14 48h30v18H14z" fill="#FFD23C"/><path d="M48 48h16a5 5 0 0 1 10 0h12v18H48z"/></g></svg></div>
+        <div class="art" style="--pic:url(/img/work_hakoniwa.webp)"></div>
         <figcaption><b>Hakoniwa</b>A visual tool for grid layouts with puzzle-tab connectors. Exports JSON or React. <a href={gh('Hakoniwa')}>On GitHub</a> <span class="tag open">public</span></figcaption>
       </figure>
       <figure class="work" style="--at:0;--top:13;--bg:#0E1430">
-        <div class="art"><svg viewBox="0 0 100 80"><g stroke="#F7F1E3" stroke-width="1" fill="none" opacity=".8"><path d="M16 58L32 40L50 46L62 26L84 18M50 46L70 60"/></g><g fill="#FFD23C"><circle cx="16" cy="58" r="2.6"/><circle cx="32" cy="40" r="3.4"/><circle cx="50" cy="46" r="2.6"/><circle cx="62" cy="26" r="3.8"/><circle cx="84" cy="18" r="2.6"/><circle cx="70" cy="60" r="2.2"/></g><g fill="#F7F1E3"><circle cx="24" cy="18" r="1"/><circle cx="44" cy="12" r="1.2"/><circle cx="88" cy="48" r="1"/><circle cx="36" cy="66" r="1"/><circle cx="76" cy="38" r="1"/></g></svg></div>
+        <div class="art" style="--pic:url(/img/work_yildizlar.webp)"></div>
         <figcaption><b>Yıldızlar Projesi</b>A star-map and poster studio in p5.js, made because a friend wanted a star map. <a href={gh('yildizlarProjesi')}>On GitHub</a> <span class="tag open">public</span></figcaption>
       </figure>
     </Fragment>

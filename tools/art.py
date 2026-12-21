@@ -447,3 +447,42 @@ ad('ad_team', 'ad_team1')        # five hands, one tower, a cup on top: CustomER
 # The rat on the film poster is the game's own sprite, as it is in the game.
 rat = Image.open(f'{SRC}/../../../assets/sprites/rat_reach.png').convert('RGBA')
 save(rat, 'rat_reach', 640, 92)
+
+
+# ---- the framed works at station 3 ------------------------------------------------------------------------------------
+# One drawing for each project, of its idea (not a screenshot), in the line's own ink look. They were flat icons before;
+# Tan asked (21 Dec, 19:49) whether every board had been made with care, and these seven had not. Each fills its frame.
+for name in ('uruk', 'aiden', 'kimera', 'gesturecore', 'doxa', 'hakoniwa', 'yildizlar'):
+    save(Image.open(f'{SRC}/works/{name}.png').convert('RGB'), f'work_{name}', 960, 84)
+
+
+# ---- the street at the start ------------------------------------------------------------------------------------------
+# The pavement was drawn at a slight angle: its rows get lower towards the top. The page looks straight down at it (the
+# manhole is a circle, the papers lie flat), so the drawing is straightened: its upper corners are pulled outwards until
+# the rows are equally high (measured on the drawing: a fifth of the width on each side does it).
+def solved(rows, right):
+    """Solves the linear equations rows * x = right (Gauss-Jordan; eight unknowns here)."""
+    n = len(right)
+    m = [row[:] + [r] for row, r in zip(rows, right)]
+    for i in range(n):
+        p = max(range(i, n), key=lambda r: abs(m[r][i]))
+        m[i], m[p] = m[p], m[i]
+        m[i] = [v / m[i][i] for v in m[i]]
+        for r in range(n):
+            if r != i and m[r][i]:
+                m[r] = [a - m[r][i] * b for a, b in zip(m[r], m[i])]
+    return [m[i][n] for i in range(n)]
+
+
+def straightened(im, inset=0.20):
+    w, h = im.size
+    to = [(0, 0), (w, 0), (w, h), (0, h)]                                   # where the corners go
+    of = [(inset * w, 0), (w - inset * w, 0), (w, h), (0, h)]               # what part of the drawing they are taken from
+    rows, right = [], []
+    for (x, y), (u, v) in zip(to, of):
+        rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
+        right += [u, v]
+    return im.transform((w, h), Image.PERSPECTIVE, solved(rows, right), Image.BICUBIC)
+
+
+save(straightened(Image.open(f'{SRC}/street/pavement.png').convert('RGB')), 'street', 1920, 80)

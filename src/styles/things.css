@@ -331,9 +331,8 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 
 /* ---------- an exhibition: framed works on a wall, each with its label ---------- */
 .work{width:var(--w,24cqw);margin:0;color:var(--ink)}
-.work .art{position:relative;aspect-ratio:16/9;background:var(--bg,#1D2A4D);border:var(--line) solid var(--ink);
+.work .art{position:relative;aspect-ratio:16/9;background:var(--bg,#1D2A4D) var(--pic,none) 50% 50%/cover no-repeat;border:var(--line) solid var(--ink);
   box-shadow:0 0 0 1.4cqh #F7F1E3,0 0 0 calc(1.4cqh + var(--line)) var(--ink),.8cqh 3cqh 0 1.2cqh rgba(10,14,30,.22),1.6cqh 6cqh 5cqh rgba(0,0,0,.3)}
-.work .art svg{position:absolute;inset:0;width:100%;height:100%}
 .work figcaption{margin:3.4cqh 0 0;padding:1.6cqh 2cqh 1.8cqh;background:#FBF6EA;border:var(--line) solid var(--ink);border-radius:.6cqh;font:500 var(--t-s)/1.3 var(--font);box-shadow:.4cqh 1.2cqh 0 rgba(10,14,30,.25)}
 .work figcaption b{display:block;font:800 var(--t-m)/1.15 var(--font);margin-bottom:.4cqh}
 .work figcaption a{font-weight:700}
