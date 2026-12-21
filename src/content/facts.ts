@@ -1,7 +1,7 @@
 /* The numbers and lists the page shows, in one place, each with where it comes from.
    Recount before sending: `git rev-list --count HEAD` and `git tag | wc -l` in the game's repository. */
 export const facts = {
-  commits: 870,          // on the game's working branch since its first commit, 17 Nov 2026 (counted 21 Dec)
+  commits: 874,          // on the game's working branch since its first commit, 17 Nov 2026 (counted 21 Dec, 14:40)
   tags: 92,              // tagged releases (counted 21 Dec)
   since: '17 November 2026',
 };
