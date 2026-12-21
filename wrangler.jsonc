@@ -1,0 +1,6 @@
+// Cloudflare serves the built pages as plain files. There is no server code.
+{
+  "name": "bolts-and-stitches-application",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
