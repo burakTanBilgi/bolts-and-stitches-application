@@ -11,7 +11,7 @@ windsurf.webp the graffiti: its near-black wall pushed to black, so "screen" ble
 wall.webp     the station's far wall, as a strip that repeats (the drawing followed by its mirror image, so the seam never shows)
 floor.webp    the platform floor, the same way
 tunnel.webp   the tunnel wall, the same way
-train.webp    the other train's car, everything magenta keyed out: we look through its windows
+train_a1.webp … train_b4.webp   the other train's car (passengers a or b, line 1 to 4), the paper keyed out: we look through its windows
 """
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
@@ -121,11 +121,46 @@ save(mirrored(station.crop((0, edge, station.width, station.height))), 'floor', 
 
 save(mirrored(Image.open(f'{SRC}/tunnel1.png').convert('RGB')), 'tunnel', 3120, 84)
 
-# the other train: one car. What is left of the paper around it is cleared, so only the car and what is inside it stay.
-train = red_kept(key_magenta(Image.open(f'{SRC}/train1.png'), shadows=False), Image.open(f'{SRC}/train1.png'))
-box = body_box(train.getchannel('A'))
-print('train box', box, 'aspect', round((box[2] - box[0]) / (box[3] - box[1]), 3))
-save(train.crop(box), 'train', 2000, 88)
+# The other train: one car drawing, with two sets of passengers (a: a fox, a rabbit, a badger; b: an owl, a raccoon,
+# a goat. train1.png, the first drawing, had people in it and is kept as a source only). What is left of the paper
+# around the car is cleared. Tan, 19:49: the train that passes may differ from station to station, so each line's
+# train carries its stripe in the line's own colour (the colour of the band on that station's wall).
+LINES = {'1': None, '2': (31, 163, 154), '3': (123, 92, 214), '4': (224, 160, 33)}      # None: the red it was drawn in
+STRIPE = (0.765, 0.875)                                                                 # the stripe's rows, as parts of the car's height
+
+
+def striped(car, colour):
+    """The red stripe in another colour: every red grain of it keeps how light or dark it was."""
+    r, g, b, a = car.split()
+    red = ImageChops.subtract(r, ImageChops.lighter(g, b)).point(lambda v: 255 if v > 55 else 0)      # also the stripe's shaded end on the cab
+    rows = Image.new('L', car.size, 0)
+    rows.paste(255, (0, round(STRIPE[0] * car.height), car.width, round(STRIPE[1] * car.height)))
+    red = ImageChops.multiply(red, rows)
+    light = r.point(lambda v: min(255, round(v * 255 / 207)))                           # 207: the stripe's own red, on average
+    new = Image.merge('RGB', [ImageChops.multiply(light, Image.new('L', car.size, c)) for c in colour])
+    out = Image.composite(new, car.convert('RGB'), red).convert('RGBA')
+    out.putalpha(a)
+    return out
+
+
+def unpinked(car):
+    """What the key left of the pink paper inside the car (thin lines along the window frames, the loops of the hand
+    straps) loses its colour: it becomes the grey of its own lightness, which is what a frame or a strap is."""
+    r, g, b, a = car.split()
+    pink = ImageChops.subtract(ImageChops.darker(r, b), g).point(lambda v: 255 if v > 38 else 0)
+    grey = Image.merge('RGB', [car.convert('L').point(lambda v: round(v * 0.82))] * 3)
+    out = Image.composite(grey, car.convert('RGB'), pink).convert('RGBA')
+    out.putalpha(a)
+    return out
+
+
+for who in 'ab':
+    drawing = Image.open(f'{SRC}/train_{who}.png')
+    train = unpinked(red_kept(key_magenta(drawing, shadows=False), drawing))
+    box = body_box(train.getchannel('A'))
+    print(f'train {who} box', box, 'aspect', round((box[2] - box[0]) / (box[3] - box[1]), 3))
+    for line, colour in LINES.items():
+        save(striped(train.crop(box), colour) if colour else train.crop(box), f'train_{who}{line}', 2000, 88)
 
 
 def key_green(im):

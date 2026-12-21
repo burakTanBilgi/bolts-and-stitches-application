@@ -39,10 +39,12 @@
 .back::after{content:"";position:absolute;left:0;right:0;top:36.2%;height:4.6%;background:var(--accent,var(--red));mix-blend-mode:multiply;opacity:.9}   /* lies on the drawing's own band of grey tiles and colours it */
 
 /* The other train (Tan: it stops at the station, slows down and speeds up gently, its windows are see-through and
-   its inside is like ours). One car drawing, repeated. It arrives when its part of the platform comes into view,
+   its inside is like ours). Three cars: one car drawing with two sets of passengers, in the order the station gives
+   (--c1 to --c3), its stripe in the line's colour. It arrives when its part of the platform comes into view,
    stands, leaves, and comes again. --stop is where it stands, in window widths from the station's start. */
 .rail{pointer-events:none;width:0;transform:translateX(calc(var(--pv) * (1 - var(--f)) + (var(--from) + var(--stop,1) - var(--x)) * var(--f) * 100cqw))}
-.train{position:absolute;left:0;top:22.5cqh;height:66cqh;width:calc(66cqh * 3.663 * 3);background:url(/img/train.webp) 0 0/calc(100% / 3) 100% repeat-x;
+.train{position:absolute;left:0;top:22.5cqh;height:66cqh;width:calc(66cqh * 3.663 * 3);
+  background:var(--c1) 0 0/calc(100% / 3) 100% no-repeat,var(--c2) 50% 0/calc(100% / 3) 100% no-repeat,var(--c3) 100% 0/calc(100% / 3) 100% no-repeat;
   filter:drop-shadow(0 1.2cqh 0 rgba(10,14,30,.5));animation:train 46s linear infinite}
 @keyframes train{
   0%{translate:360cqw 0;animation-timing-function:cubic-bezier(.12,.62,.3,1)}      /* comes in fast, brakes for a long time */
