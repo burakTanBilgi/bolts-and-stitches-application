@@ -62,6 +62,7 @@ src/
 tools/
   art.py                   cuts the drawings into the files in public/img
   shots.mjs                takes stills of any place on the line (headless Chromium), for checking by eye
+  firefox.mjs              the same stills in headless Firefox (WebDriver BiDi), for a second browser engine
   check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, clicks, the
                            passengers' blinking, links, a small window. Prints PASS or FAIL for each
 ```
@@ -109,9 +110,12 @@ Fonts: Figtree and Sedgwick Ave Display, both under the SIL Open Font License.
 npm run build
 node tools/check.mjs              # 17 checks in headless Chromium at 1440 x 900; W and H change the window
 node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
+node tools/firefox.mjs name 2.5 7 # the same in Firefox; prints script errors
 ```
 
 ## Not tested
 
-- Browsers other than Chromium.
+- Safari. The checks run in Chromium; in Firefox 162 the page was only looked at in stills (twelve places, no script
+  errors), not clicked through.
+- A real phone (the page is made for large screens; a phone gets a note).
 - Screen readers (the plain-text version is there, but I have not listened to it).
