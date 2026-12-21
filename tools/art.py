@@ -47,6 +47,18 @@ def key_magenta(im, at=(0.02, 0.02), shadows=True, lo=70, gain=4):
     return out
 
 
+def red_kept(out, source):
+    """Red that is not the backdrop is put back. The key measures how far a colour is from the pink paper; the other
+    train's red stripe is near it in two channels of three, so the key took grains of the stripe for paper edge and
+    painted them ink-dark and half see-through (black specks along the stripe, seen on 21 Dec). The backdrop has much
+    more blue in it than the stripe, which is how the two are told apart here."""
+    src = source.convert('RGB')
+    r, g, b = src.split()
+    red = ImageChops.multiply(ImageChops.multiply(r.point(lambda v: 255 if v > 150 else 0), g.point(lambda v: 255 if v < 120 else 0)),
+                              b.point(lambda v: 255 if v < 105 else 0))
+    return Image.composite(src.convert('RGBA'), out, red)
+
+
 def mirrored(im):
     """The picture followed by its mirror image: a strip that repeats without a seam."""
     out = Image.new(im.mode, (im.width * 2, im.height))
@@ -110,7 +122,7 @@ save(mirrored(station.crop((0, edge, station.width, station.height))), 'floor', 
 save(mirrored(Image.open(f'{SRC}/tunnel1.png').convert('RGB')), 'tunnel', 3120, 84)
 
 # the other train: one car. What is left of the paper around it is cleared, so only the car and what is inside it stay.
-train = key_magenta(Image.open(f'{SRC}/train1.png'), shadows=False)
+train = red_kept(key_magenta(Image.open(f'{SRC}/train1.png'), shadows=False), Image.open(f'{SRC}/train1.png'))
 box = body_box(train.getchannel('A'))
 print('train box', box, 'aspect', round((box[2] - box[0]) / (box[3] - box[1]), 3))
 save(train.crop(box), 'train', 2000, 88)
