@@ -307,7 +307,21 @@ def dyed(im, lo, hi, to, sat, val, where):
     return out
 
 
-def sitter(name, source, width, top=1.06, bottom=0.8, dye=None):
+def opened(im, boxes, dark=70, rim=10):
+    """Inside the boxes (fractions of the drawing), large black areas become see-through; a rim of ink stays at their edge.
+    The seated dog came with a black block between its legs, what was left of the bench it was drawn on. On the page's own
+    bench the seat and the space under it show there instead."""
+    w, h = im.size
+    black = im.convert('L').point(lambda v: 255 if v < dark else 0).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7))
+    where = Image.new('L', (w, h), 0)
+    for x0, y0, x1, y1 in boxes:
+        where.paste(255, (round(x0 * w), round(y0 * h), round(x1 * w), round(y1 * h)))
+    hole = ImageChops.multiply(black, where).filter(ImageFilter.MinFilter(2 * rim + 1))
+    im.putalpha(ImageChops.subtract(im.getchannel('A'), hole.filter(ImageFilter.GaussianBlur(1.2))))
+    return im
+
+
+def sitter(name, source, width, top=1.06, bottom=0.8, dye=None, see=None):
     """Someone who sits on a platform bench (Tan: standing they looked out of place; they could sit on a bench). The tubes
     hang overhead, so the figure is lit from above: full light on the head and shoulders, less and less down to the shoes,
     and a little of the station's warm light over all of it."""
@@ -316,6 +330,8 @@ def sitter(name, source, width, top=1.06, bottom=0.8, dye=None):
     im = im.crop(box)
     if dye:
         im = dyed(im, *dye)
+    if see:
+        im = opened(im, see)
     w, h = im.size
     ramp = Image.new('L', (1, h))
     ramp.putdata([round(255 * min(1, (top + (bottom - top) * (y / h) ** 1.25) / top)) for y in range(h)])
@@ -332,7 +348,7 @@ animal('pigeon', 'v2/pigeon2.png', 420)
 animal('mouse', 'v2/mouse2.png', 320)
 # people waiting on the platforms (Tan: small figures in the stations). They sit on the benches. The standing drawings
 # (figure_1 to figure_4) are kept in the art folder, not used.
-sitter('sit_dog', 'v2/sit_dog.png', 560)
+sitter('sit_dog', 'v2/sit_dog.png', 560, see=[(0.31, 0.545, 0.51, 0.80)])
 sitter('sit_cat', 'v2/sit_cat.png', 520, dye=(18, 42, 148, 0.5, 0.8, [(0, 0.2, 1, 1), (0.55, 0.14, 1, 0.2)]))     # the hoodie: steel blue, not the seats' yellow; the eyes stay yellow
 
 
