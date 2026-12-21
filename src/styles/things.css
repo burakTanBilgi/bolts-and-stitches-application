@@ -217,7 +217,7 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 
 /* ---------- the cap mug, playable (public/js/capmug.js): a board with the toy on it ---------- */
 /* The toy is made in px (494 x about 300). It is scaled with the window: --ghn is the window's height as a plain number (ride.ts). */
-.capbox{width:calc(var(--ghn,400) * .82px);margin:0}
+.capbox{width:max-content;margin:0}                 /* as wide as the toy and the board's own edge: a fixed width let the toy hang out on the right */
 .capbox .face{padding:2.4cqh 2.6cqh 2.6cqh}
 #capmug{display:grid;grid-template-columns:232px 262px;width:494px;max-width:none;zoom:calc(var(--ghn,400) * .5 / 300)}
 #capmug .capmug-stage,#capmug .capmug-panel{box-shadow:none}

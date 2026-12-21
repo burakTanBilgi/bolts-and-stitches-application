@@ -164,7 +164,7 @@
   note.appendChild(noteN);
   note.appendChild(el('span', '',
     ' kapak. Oyundaki gibi en yeni ' + MAX_CAPS + ' tanesi çizilir. Aynı tohum, aynı dizilim.',
-    ' caps. As in the game, the newest ' + MAX_CAPS + ' are drawn. Same seed, same layout.'));
+    ' caps in the mug (the tag shows what they are worth). As in the game, the newest ' + MAX_CAPS + ' are drawn. Same seed, same layout.'));
   panel.appendChild(note);
   root.appendChild(panel);
 

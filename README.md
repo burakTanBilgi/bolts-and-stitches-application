@@ -107,7 +107,7 @@ Fonts: Figtree and Sedgwick Ave Display, both under the SIL Open Font License.
 
 ```sh
 npm run build
-node tools/check.mjs              # 16 checks in headless Chromium at 1440 x 900; W and H change the window
+node tools/check.mjs              # 17 checks in headless Chromium at 1440 x 900; W and H change the window
 node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
 ```
 

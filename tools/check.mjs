@@ -142,6 +142,24 @@ try {
   say(life.blinks.length === 2 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
     'both passengers blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
 
+  // 6c. every word on a panel is on its panel. A panel is a board, an ad or a poster (.face). A word that hangs out of
+  //     it, or that a clipping panel has cut away, is a fault: on 21 Dec a class name used twice pushed the three ads'
+  //     text out of sight, and nothing else noticed. Rects are compared with each other, so no scrolling is needed.
+  const stray = JSON.parse(await run(`(()=>{const bad=[];let panels=0,words=0;
+    const off=[...document.querySelectorAll('.off')]; off.forEach(e=>e.classList.remove('off'));   // far parts of the line are switched off: on for the measuring, in this one step
+    for(const face of document.querySelectorAll('.face')){
+      const f=face.getBoundingClientRect(); if(f.width<2||f.height<2) continue; panels++;
+      for(const el of face.querySelectorAll('*')){
+        if(![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) continue;
+        if(el.closest('.unseen,[aria-hidden="true"]')) continue;
+        const r=el.getBoundingClientRect(); if(r.width*r.height===0) continue; words++;
+        const w=Math.max(0,Math.min(r.right,f.right)-Math.max(r.left,f.left)),h=Math.max(0,Math.min(r.bottom,f.bottom)-Math.max(r.top,f.top));
+        if(w*h<0.98*r.width*r.height) bad.push((face.closest('[id]')||{}).id+': "'+el.textContent.trim().slice(0,28)+'" '+Math.round(100*w*h/(r.width*r.height))+'% on it');
+      }}
+    off.forEach(e=>e.classList.add('off'));
+    return JSON.stringify({panels,words,bad});})()`));
+  say(stray.panels > 10 && stray.bad.length === 0, `${stray.words} pieces of text on ${stray.panels} panels, all of them on their panel`, stray.bad.slice(0, 6).join(' | '));
+
   // 7. links: every one goes somewhere outside or to a place in the page
   const links = JSON.parse(await run(`JSON.stringify([...new Set([...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')))])`));
   const odd = links.filter(h => !/^https:\/\//.test(h) && !(h.startsWith('#') && h.length > 1));
