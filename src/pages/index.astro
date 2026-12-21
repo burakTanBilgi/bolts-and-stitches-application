@@ -21,6 +21,7 @@ import Game from '../components/line/Game.astro';
     <title>Burak Tan Bilgi, application page</title>
     <link rel="preload" href="/fonts/Figtree.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/img/car.webp" as="image" />
+    <link rel="stylesheet" href="/css/capmug.css" />
   </head>
   <body>
     <div class="ride" id="ride">
@@ -34,5 +35,6 @@ import Game from '../components/line/Game.astro';
     </div>
     <div class="small"><div class="postit"><p><b>Hello.</b> I made this page for a <mark class="g">large screen</mark>.</p><p>I would be glad if you opened it on a computer, in a wide window. <i>Thank you.</i></p></div></div>
     <script>import '../scripts/main.ts';</script>
+    <script is:inline src="/js/capmug.js" defer></script>
   </body>
 </html>

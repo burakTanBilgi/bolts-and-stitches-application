@@ -67,6 +67,7 @@ function measure() {
   const hidden = Math.max(0, scene.offsetWidth * 0.86 - vw);                                     // the part of the window off the screen on the left
   view.pv = (hidden + SEEN * view.gw) / 2;
   world.style.setProperty('--pv', view.pv.toFixed(1) + 'px');
+  world.style.setProperty('--ghn', String(view.gh));                                             // the window's height as a plain number, for things made in px (the cap mug)
   world.style.setProperty('--u', Math.min(1, view.gh / FULL).toFixed(3) + 'px');
   document.documentElement.classList.toggle('tight', view.gh < LEAST || view.gw - hidden < LEAST * 1.7);   // too small for the car: the kind note instead
   strip.style.height = ((LID + DESCENT + END + 1) * vh + (view.length - 1) * view.gw / GEAR) + 'px';

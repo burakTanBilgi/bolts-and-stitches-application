@@ -88,6 +88,7 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 /* a reel that never stops: long papers run upward fast (the privacy notices) */
 .reel.run{height:auto;transform:none;transition:none;animation:run var(--secs,40s) linear infinite}
 .reel.run > *{flex:none}
+.win.still{cursor:default}
 @keyframes run{to{transform:translateY(-50%)}}
 
 /* ---------- sprayed words ---------- */
@@ -160,3 +161,101 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .runs b.ready{background:var(--yellow)}
 .departures .fine{color:#AEB8D2}
 .departures .fine b{color:#F3EBDD}
+
+
+/* ---------- a drawing sprayed on a wall: the code's structure ---------- */
+.diagram{width:var(--w,58cqw);margin:0;rotate:var(--tilt,-1deg)}
+.diagram svg{display:block;width:100%;height:auto;overflow:visible}
+.diagram text{font:400 36px Tag,var(--font);fill:#161B2E}
+.diagram .t2{font-size:21px;fill:#3A4563;font-family:var(--font);font-weight:600}
+.diagram .box{fill:none;stroke:#161B2E;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.diagram .hub{stroke:var(--accent,var(--red));stroke-width:10}
+.diagram .go{fill:none;stroke:#161B2E;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.diagram .dash{stroke-dasharray:3 13;stroke:var(--accent,var(--red))}
+.diagram .red{fill:var(--accent,var(--red))}
+.diagram figcaption{margin-top:1cqh;font:400 4.4cqh/1.1 Tag,var(--font);color:var(--accent,var(--red))}
+
+/* ---------- lines of code on a screen ---------- */
+.scr.code{cursor:default;display:flex;flex-direction:column;justify-content:center;gap:1.6cqh;padding:3cqh 2.2cqh;background:#0B1020}
+.scr.code h4{margin:0;font:800 var(--t-m)/1.15 var(--font);color:#fff}
+.scr.code p{margin:0;font:500 var(--t-s)/1.3 var(--font);color:#C6CFE4}
+.scr.code pre b{color:var(--yellow);font-weight:400}
+.scr.code pre i{color:#7C89A8;font-style:normal}
+
+/* ---------- the cap mug, playable (public/js/capmug.js): a board with the toy on it ---------- */
+/* The toy is made in px (494 x about 300). It is scaled with the window: --ghn is the window's height as a plain number (ride.ts). */
+.capbox{width:calc(var(--ghn,400) * .82px);margin:0}
+.capbox .face{padding:2.4cqh 2.6cqh 2.6cqh}
+#capmug{display:grid;grid-template-columns:232px 262px;width:494px;max-width:none;zoom:calc(var(--ghn,400) * .5 / 300)}
+#capmug .capmug-stage,#capmug .capmug-panel{box-shadow:none}
+
+/* ---------- three laptops on a board ---------- */
+.rig{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:2.4cqh;align-items:end;margin:0 0 1.6cqh}
+.rig figure{margin:0;text-align:center}
+.rig img{width:100%;height:auto;margin:0 auto 1cqh;filter:drop-shadow(0 1cqh 0 rgba(10,14,30,.28));animation:rock 3.6s ease-in-out infinite alternate}
+.rig figure:nth-child(2) img{animation-delay:-1.2s}.rig figure:nth-child(3) img{animation-delay:-2.3s}
+@keyframes rock{from{rotate:-2.2deg}to{rotate:2.2deg}}
+.rig b{display:block;font:800 var(--t-l)/1.1 var(--font)}
+.rig span{display:block;font:500 var(--t-s)/1.25 var(--font)}
+.rig small{display:block;margin-top:.5cqh;font:600 var(--t-s)/1.25 var(--font);color:#4A5470}
+
+/* ---------- a paper that runs upward in an ad box: the privacy notices ---------- */
+.paper{padding:1.6cqh 1.8cqh 2.4cqh;background:#FBF6EA;color:var(--ink);font:500 max(calc(7.5 * var(--u)),1.9cqh)/1.3 var(--font);border-bottom:.5cqh dashed #9AA3B8}
+.paper h4{margin:0 0 .8cqh;font:800 1.4em/1.1 var(--font)}
+.paper p{margin:0 0 .7cqh}
+.paper p b{display:block}
+
+/* ---------- advertisements on a tunnel wall: each earlier job in an ad look of its own ---------- */
+.ad .face{padding:0;overflow:hidden;background:#fff}
+.ad .face::before{display:none}
+.ad .in{padding:3cqh 3.4cqh 3.2cqh}
+.ad h3{margin:0 0 1cqh}
+.ad .when{display:block;font:700 var(--t-s)/1.2 var(--font);letter-spacing:.02em;margin-bottom:1.2cqh}
+.ad .links{display:flex;flex-wrap:wrap;gap:1.2cqh;margin-top:1.6cqh}
+.ad .links a{display:inline-block;padding:.9cqh 1.8cqh;border:var(--line) solid currentColor;border-radius:5cqh;font:700 var(--t-s)/1 var(--font);text-decoration:none}
+.ad .links a:hover{background:var(--yellow);color:var(--ink)}
+/* 1: an arcade flyer */
+.ad.arcade .face{background:#2A1760;color:#FFF6D8;background-image:repeating-conic-gradient(from 0deg at 82% 30%,rgba(255,210,60,.16) 0 9deg,transparent 9deg 18deg)}
+.ad.arcade h3{font:900 max(calc(24 * var(--u)),8.6cqh)/.95 var(--font);color:var(--yellow);text-shadow:.5cqh .5cqh 0 #E0457B;letter-spacing:-.01em}
+.ad.arcade .when{color:#7FE3FF}
+/* 2: a plain office notice */
+.ad.office .face{background:#F7F9FC;color:#1B2B45}
+.ad.office .band{background:#1F5FAE;color:#fff;padding:1.6cqh 3.4cqh;font:700 var(--t-s)/1.2 var(--font);letter-spacing:.04em}
+.ad.office h3{font:700 var(--t-xl)/1.05 var(--font);color:#1F5FAE}
+.ad.office .when{color:#5B6B85}
+/* 3: a pitch poster */
+.ad.pitch .face{background:#0F2A22;color:#E9F7EF;background-image:linear-gradient(135deg,transparent 0 62%,rgba(159,224,140,.14) 62% 100%)}
+.ad.pitch h3{font:800 max(calc(24 * var(--u)),8cqh)/1 var(--font);color:#B9F26B;letter-spacing:-.02em}
+.ad.pitch .when{color:#8FD3B0}
+.ad.pitch .prize{display:flex;align-items:center;gap:2cqh;margin-top:1.6cqh;padding:1.4cqh 1.8cqh;background:#fff;color:#12241D;border-radius:1cqh;font:700 var(--t-s)/1.25 var(--font)}
+.ad.pitch .prize img{height:6.4cqh;width:auto;flex:none}
+
+/* ---------- an exhibition: framed works on a wall, each with its label ---------- */
+.work{width:var(--w,25cqw);margin:0;color:var(--ink)}
+.work .art{position:relative;aspect-ratio:5/4;background:var(--bg,#1D2A4D);border:var(--line) solid var(--ink);
+  box-shadow:0 0 0 1.4cqh #F7F1E3,0 0 0 calc(1.4cqh + var(--line)) var(--ink),.8cqh 3cqh 0 1.2cqh rgba(10,14,30,.22),1.6cqh 6cqh 5cqh rgba(0,0,0,.3)}
+.work .art svg{position:absolute;inset:0;width:100%;height:100%}
+.work figcaption{margin:3.6cqh 0 0;padding:1.6cqh 2cqh 1.8cqh;background:#FBF6EA;border:var(--line) solid var(--ink);border-radius:.6cqh;font:500 var(--t-s)/1.3 var(--font);box-shadow:.4cqh 1.2cqh 0 rgba(10,14,30,.25)}
+.work figcaption b{display:block;font:800 var(--t-m)/1.15 var(--font);margin-bottom:.4cqh}
+.work figcaption a{font-weight:700}
+.work figcaption a:hover{background:var(--yellow)}
+.work .tag{display:inline-block;margin-top:.7cqh;padding:.4cqh 1cqh;border-radius:.5cqh;background:var(--ink);color:#F7F1E3;font:700 .9em/1.2 var(--font)}
+.work .tag.open{background:#2B8D50}
+
+/* ---------- a film poster: what did not make it ---------- */
+.poster .face{background:#12101C;color:#F6EBD2;padding:3.4cqh 4cqh 3.6cqh;text-align:center;
+  background-image:radial-gradient(90% 60% at 50% 0,rgba(224,160,33,.34),transparent 70%)}
+.poster .face::before{display:none}
+.poster h3{font:900 max(calc(30 * var(--u)),11cqh)/.92 var(--font);letter-spacing:.02em;color:var(--accent,#E0A021);margin:0 0 .6cqh}
+.poster .sub{font:600 var(--t-m)/1.2 var(--font);color:#C9BFA8;margin:0 0 2.2cqh}
+.poster ul{text-align:left;columns:2;column-gap:4cqh;margin:0 0 1.8cqh}
+.poster li{break-inside:avoid;margin-bottom:1.1cqh}
+.poster li::before{background:var(--accent,#E0A021)}
+.poster li small{display:block;color:#A99F8A}
+.poster .credits{margin:0;padding-top:1.6cqh;border-top:max(1px,.3cqh) solid rgba(246,235,210,.3);font:600 var(--t-s)/1.3 var(--font);letter-spacing:.03em;color:#D9CFB8}
+
+/* ---------- a picture sprayed on a dark wall: its black is the wall (screen blending) ---------- */
+.spray{width:var(--w,60cqw);height:auto;mix-blend-mode:screen;max-width:none;pointer-events:none}
+/* the spiral that the last dot of a sentence becomes: it runs on and underlines what comes next */
+.swirl{width:var(--w,70cqw);height:auto;overflow:visible;pointer-events:none}
+.swirl path{fill:none;stroke:var(--paint,#F7F1E3);stroke-width:7;stroke-linecap:round}

@@ -8,6 +8,7 @@ import Roller from '../Roller.astro';
 import Sign from '../Sign.astro';
 import Ticket from '../Ticket.astro';
 import { facts, releases } from '../../content/facts';
+import { notices } from '../../content/notices';
 
 const screens = [
   { src: '/img/bb_clinic.webp', alt: 'The clinic: the list of lessons' },
@@ -17,9 +18,9 @@ const screens = [
   { src: '/img/bb_scores.webp', alt: 'The score boards' },
 ];
 ---
-<Station name="Station 1: Bolts & Stitches, the game" accent="#D94545" stop={11.9}>
+<Station name="Station 1: Bolts & Stitches, the game" accent="#D94545" stop={14.2}>
 
-  <Spot span={2.1} id="game">
+  <Spot span={1.8} id="game">
     <Fragment slot="far">
       <Board w="46cqw" at={-68} top={21}>
         <h3 class="big">Bolts &amp; Stitches</h3>
@@ -34,7 +35,7 @@ const screens = [
     </Fragment>
   </Spot>
 
-  <Spot span={2.1} id="shipped">
+  <Spot span={1.8} id="shipped">
     <Fragment slot="far">
       <Board w="50cqw" at={-70} top={19} look="departures">
         <h3>What shipped</h3>
@@ -53,15 +54,135 @@ const screens = [
     </Fragment>
   </Spot>
 
-  <Spot span={2} id="hooked">
+  <Spot span={1.6} id="hooked">
     <Fragment slot="far">
-      <Sign at={-64} top={24} name="Bolts & Stitches" sub="the game I made before applying" />
-      <p class="graf" style="--at:-26;--top:20;--w:46cqw;--size:5.6cqh;--paint:#161B2E;--paint2:#D94545;--tilt:-1.5deg">In my plan I was going to be done with this application, and the work I put into it, in a week. But I got hooked and it took me a month to get it ready.
+      <Sign at={-52} top={24} name="Bolts & Stitches" sub="the game I made before applying" />
+      <p class="graf" style="--at:-12;--top:20;--w:46cqw;--size:5.6cqh;--paint:#161B2E;--paint2:#D94545;--tilt:-1.5deg">In my plan I was going to be done with this application, and the work I put into it, in a week. But I got hooked and it took me a month to get it ready.
         <small>(Even this page was supposed to be a generic page, 30 min of work.) (As you can see, I got a bit more hooked than I expected.)</small></p>
     </Fragment>
     <Fragment slot="mid">
-      <div class="bench" style="--at:-22" aria-hidden="true"></div>
-      <div class="bin" style="--at:12" aria-hidden="true"></div>
+      <div class="bench" style="--at:-8" aria-hidden="true"></div>
+      <div class="bin" style="--at:26" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={2.3} id="code">
+    <Fragment slot="far">
+      <figure class="diagram" style="--at:-80;--top:19;--w:62cqw" role="img" aria-label="How the game's code is laid out. A finger's touch goes to the room, the hub that runs one patient. The room asks the rules what a move does. Patients come from plain text level files: hand-made lessons and random emergency-room patients. The room opens the pages (clinic, belt, shop, mail, scores) and the pop-ups, saves progress in state, and on the web sends play data through net to the lab. The bots play all of it before every change.">
+        <svg viewBox="0 0 1300 400" aria-hidden="true">
+          <rect class="box" x="20" y="44" width="214" height="86" rx="24" transform="rotate(-2 127 87)"/><text x="72" y="100">finger</text>
+          <rect class="box" x="20" y="252" width="296" height="130" rx="26" transform="rotate(1.5 168 317)"/><text x="50" y="304">levels</text><text class="t2" x="50" y="334">plain text files:</text><text class="t2" x="50" y="360">hand-made + random</text>
+          <rect class="box" x="474" y="14" width="330" height="80" rx="22" transform="rotate(1 639 54)"/><text x="500" y="68">rules/</text><text class="t2" x="632" y="62">what a move does</text>
+          <rect class="box hub" x="466" y="152" width="346" height="150" rx="30" transform="rotate(-1 639 227)"/><text x="574" y="216">room/</text><text class="t2" x="522" y="250">the hub: runs one patient</text><text class="t2" x="522" y="276">at a time</text>
+          <rect class="box" x="962" y="12" width="318" height="106" rx="24" transform="rotate(-1.5 1121 65)"/><text x="988" y="58">pages/</text><text class="t2" x="988" y="90">clinic, belt, shop, mail, scores</text>
+          <rect class="box" x="962" y="150" width="318" height="92" rx="24" transform="rotate(1 1121 196)"/><text x="988" y="196">state/</text><text class="t2" x="1100" y="192">progress, saves</text>
+          <rect class="box" x="962" y="276" width="318" height="106" rx="24" transform="rotate(-1 1121 329)"/><text x="988" y="322">net/</text><text class="t2" x="988" y="354">web only: play data to the lab</text>
+          <path class="go" d="M240 96q130 20 216 96m-34-8l34 8l-6-34"/>
+          <path class="go" d="M322 304q84-10 136-44m-34-2l34 2l-14 30"/>
+          <path class="go" d="M639 148v-48m-14 20l14-22l14 22"/>
+          <path class="go" d="M818 190q76-50 136-104m-36 6l36-6l-8 36"/>
+          <path class="go" d="M818 222h136m-24-15l24 15l-24 15"/>
+          <path class="go" d="M818 262q76 20 136 62m-14-34l14 34l-36-4"/>
+          <path class="go dash" d="M400 368q260 44 520-4"/>
+          <text class="red" x="520" y="356">bots/ play all of it</text>
+        </svg>
+        <figcaption>the code, by what each part does</figcaption>
+      </figure>
+      <Board w="40cqw" at={-6} top={22}>
+        <h3>How it was written</h3>
+        <p>I did not type this code by hand. I directed AI agents and held them to rules:</p>
+        <ul>
+          <li><b>Small parts</b>, each doing one thing.</li>
+          <li><b>Plain text</b> in and out: every patient is a text file.</li>
+          <li><b>Easy to unplug</b>: nothing that cannot be replaced.</li>
+        </ul>
+        <p class="fine">UNIX-like principles, and the patterns from <a href="https://catalog.bilkent.edu.tr/course/c62417.html">CTIS 417, Software Design Patterns</a>.</p>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <div class="kiosk" style="--at:48">
+        <div class="scr code" data-light="screen" data-power="0.4" data-tint="#9FE08C">
+          <h4>One pattern, as it is in the game</h4>
+          <p>Observer. The rules only say <i>what happened</i>. The room decides what to show.</p>
+<pre><i># rules/operation.gd</i>
+<b>signal</b> jolted
+jolted.<b>emit</b>()
+
+<i># room/surgery.gd</i>
+op.jolted.<b>connect</b>(
+  <b>func</b>(): shake = 1.0)</pre>
+        </div>
+        <p class="cap">Observer</p>
+      </div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.5} id="caps">
+    <Fragment slot="far">
+      <figure class="bb capbox" style="--at:-52;--top:19" data-light="lamp" data-power="0.85" data-tint="#FFE2B0">
+        <div class="face"><div id="capmug"></div></div>
+      </figure>
+      <div class="note" style="--at:-10;--top:16;--w:19cqw;--tilt:3deg"><p><i>(for the web, but the same system)</i></p></div>
+      <Board w="30cqw" at={-10} top={40}>
+        <h3>Bottle caps are the money</h3>
+        <p>Worth <b>1, 2, 3, 5, 8, 13, 21</b>. Shake the mug: the caps fall as they do in the game.</p>
+        <p class="fine">The same seed always gives the same mug.</p>
+      </Board>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.7} id="levels">
+    <Fragment slot="far">
+      <Board w="44cqw" at={-58} top={21}>
+        <h3>Hand-made and random</h3>
+        <p>In the <mark>lessons</mark> every patient is made by hand. In the <mark class="b">emergency room</mark> patients are made at random. The robot of the day is the same for everyone.</p>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <Kiosk at={0} kind="slide" cap="Test bots">
+        <p><b>Before every change, three bots play the real game.</b></p>
+        <p>A beginner, a careless one, and one that follows the arrows.</p>
+        <p>The web game goes online only if they pass.</p>
+      </Kiosk>
+      <div class="bench" style="--at:28" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.7} id="machines">
+    <Fragment slot="far">
+      <Board w="56cqw" at={-58} top={15}>
+        <div class="rig">
+          <figure><img src="/img/laptop1.webp" alt="A closed laptop with a fox sprayed on it" /><b>Tilki</b><span>The assistant: research and secretary.</span><small><mark class="r">7.8 GB RAM</mark></small></figure>
+          <figure><img src="/img/laptop2.webp" alt="A closed laptop with a mammoth sprayed on it" /><b>Mamut</b><span>The game was built here. ASUS VivoBook, i7-1165G7, no graphics card.</span><small><mark class="r">8 GB RAM</mark>, one heavy job at a time</small></figure>
+          <figure><img src="/img/laptop3.webp" alt="A closed laptop with a sea turtle sprayed on it" /><b>Caretta</b><span>Runs the bot tests since 26 November. MacBook Air, 2013.</span><small><mark class="r">4 GB RAM</mark></small></figure>
+        </div>
+      </Board>
+      <div class="note" style="--at:4;--top:20;--w:24cqw;--tilt:-2deg"><p><b>Why Godot, not Unity?</b></p><p>I made this to show with a job application, but the hardware I had could not carry Unity.</p></div>
+    </Fragment>
+    <Fragment slot="mid">
+      <div class="bin" style="--at:42" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.6} id="legal">
+    <Fragment slot="far">
+      <Board w="42cqw" at={-50} top={21}>
+        <h3 class="big"><i>I got to take a small look at the legal side.</i></h3>
+        <p><b>8</b> privacy notices written, <b>7</b> published <span class="fine">(v0.13.2 to v0.17)</span>, in Turkish and English.</p>
+        <p class="fine">The questions were researched with an AI research assistant under KVKK, the Turkish data protection law. <b>Research, not legal advice.</b></p>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <Roller at={6} secs={26}>
+        {notices.map(n => <div class="paper"><h4>Privacy notice {n.ver}</h4>{n.items.map(i => <p><b>{i.h}</b>{i.t}</p>)}</div>)}
+      </Roller>
+    </Fragment>
+  </Spot>
+
+  <Spot span={3.2} id="platform-end">
+    <Fragment slot="mid">
+      <div class="bench" style="--at:-60" aria-hidden="true"></div>
+      <div class="bin" style="--at:-26" aria-hidden="true"></div>
     </Fragment>
   </Spot>
 

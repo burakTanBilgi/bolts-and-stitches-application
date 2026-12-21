@@ -8,7 +8,7 @@ const ROLL_MS = 3200;
 
 /* The reel holds its posters one under the other; the last repeats the first, so the loop has no seam. */
 function rollers() {
-  document.querySelectorAll<HTMLElement>('.reel').forEach((reel, k) => {
+  document.querySelectorAll<HTMLElement>('.reel:not(.run)').forEach((reel, k) => {
     const n = reel.children.length;
     let turn = 0;
     reel.style.setProperty('--n', String(n));

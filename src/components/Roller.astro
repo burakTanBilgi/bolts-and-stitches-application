@@ -1,13 +1,18 @@
 ---
 // A floor-standing ad box: paper posters behind glass that slide upward one after another (life.ts turns them).
 // The first poster is repeated at the end so the loop has no seam. A click opens the poster in view large.
-interface Props { posters: { src: string; alt: string }[]; h?: string; at?: number }
-const { posters, h = '80cqh', at = 0 } = Astro.props;
+// Without posters it runs whatever is put inside it upward without stopping (given twice, so the loop has no seam).
+interface Props { posters?: { src: string; alt: string }[]; h?: string; at?: number; secs?: number }
+const { posters, h = '80cqh', at = 0, secs = 40 } = Astro.props;
 ---
 <div class="roller" style={`--h:${h};--at:${at}`}>
-  <div class="win" data-big="img" data-light="screen" data-power="0.22" data-tint="#FFE9C4">
-    <div class="reel">
-      {posters.concat(posters[0]).map(p => <img src={p.src} alt={p.alt} loading="lazy" />)}
-    </div>
-  </div>
+  {posters
+    ? <div class="win" data-big="img" data-light="screen" data-power="0.22" data-tint="#FFE9C4">
+        <div class="reel">
+          {posters.concat(posters[0]).map(p => <img src={p.src} alt={p.alt} loading="lazy" />)}
+        </div>
+      </div>
+    : <div class="win still" data-light="screen" data-power="0.2" data-tint="#FFE9C4">
+        <div class="reel run" style={`--secs:${secs}s`}><slot /><div aria-hidden="true"><slot /></div></div>
+      </div>}
 </div>
