@@ -142,6 +142,10 @@ try {
   say(life.blinks.length >= 6 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
     'the two passengers and the two on the benches blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
 
+  // 6b1. every character has a blinking rhythm of its own (Tan, 19:49: at different intervals): no two faces share one
+  const rhythms = JSON.parse(await run(`JSON.stringify([...new Set([...document.querySelectorAll('.eyelid')].map(l=>l.parentElement))].map(f=>[...f.children].find(c=>c.classList.contains('eyelid')).dataset.blink||''))`));
+  say(rhythms.length >= 4 && rhythms.every(r => r) && new Set(rhythms).size === rhythms.length, 'each character blinks in a rhythm of its own', rhythms.join(' | '));
+
   // 6b2. the two on the benches breathe: at their bench the drawn height of each changes by itself, a little
   //      (more than a fifth of a pixel, less than 3 %), and both are fully inside the window when the train rests there
   for (const [who, x] of [['dog', 17.598], ['cat', 37.098]]) {

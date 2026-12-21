@@ -8,7 +8,7 @@ import { view } from './ride';
 
 const ROLL_MS = 3200;
 const PAGE_MS = 130, PAGE_EVERY_MS = 11000, TAP_MS = 190, TAP_EVERY_MS = 4700;
-const BLINK_MS = 140, BLINK_FROM_MS = 1700, BLINK_TO_MS = 7200, BLINK_TWICE = 0.18;
+const BLINK = { ms: 140, from: 1700, to: 7200, twice: 0.18 };   // a face without a rhythm of its own blinks like this
 
 /* The reel holds its posters one under the other; the last repeats the first, so the loop has no seam. */
 function rollers() {
@@ -46,7 +46,9 @@ function reader() {
 }
 
 /* Blinking. Each pair of eyes has a lid (.eyelid) that shows for a moment. The wait to the next blink is drawn anew every
-   time (Tan: at changing intervals), and now and then a blink comes twice. Each passenger keeps its own time.
+   time (Tan: at changing intervals), and now and then a blink comes twice. Every character has a rhythm of its own
+   (Tan, 19:49: the characters blink at different intervals): data-blink="from,to,ms,twice" on its first lid gives the
+   shortest and the longest wait and how long the eyes stay shut, in ms, and how often a blink comes twice (0 to 1).
    ?shut in the address holds every eye closed: only for checking by eye that the lids lie on the eyes. */
 function blinks() {
   const lids = document.querySelectorAll<HTMLElement>('.eyelid');
@@ -56,13 +58,14 @@ function blinks() {
   const faces = new Map<Element | null, HTMLElement[]>();
   lids.forEach(lid => faces.set(lid.parentElement, [...(faces.get(lid.parentElement) ?? []), lid]));
   faces.forEach(face => {
+    const own = (face[0].dataset.blink ?? '').split(',').map(Number);
+    const [from, to, ms, twice] = [BLINK.from, BLINK.to, BLINK.ms, BLINK.twice].map((v, i) => Number.isFinite(own[i]) && face[0].dataset.blink ? own[i] : v);
     const blink = () => {
       face.forEach(lid => lid.classList.add('shut'));
-      setTimeout(() => face.forEach(lid => lid.classList.remove('shut')), BLINK_MS);
-      const twice = Math.random() < BLINK_TWICE;
-      setTimeout(blink, twice ? BLINK_MS * 2.4 : BLINK_FROM_MS + Math.random() * (BLINK_TO_MS - BLINK_FROM_MS));
+      setTimeout(() => face.forEach(lid => lid.classList.remove('shut')), ms);
+      setTimeout(blink, Math.random() < twice ? ms * 2.4 : from + Math.random() * (to - from));
     };
-    setTimeout(blink, 800 + Math.random() * BLINK_TO_MS);
+    setTimeout(blink, 500 + Math.random() * to);
   });
 }
 
