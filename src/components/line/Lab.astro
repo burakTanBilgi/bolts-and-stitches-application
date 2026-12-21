@@ -1,0 +1,110 @@
+---
+// Station 2: the lab. What the game writes down, what it does not, what the numbers say so far, and how what players
+// said changed the game.
+import Station from '../Station.astro';
+import Spot from '../Spot.astro';
+import Board from '../Board.astro';
+import Kiosk from '../Kiosk.astro';
+import Sign from '../Sign.astro';
+import Ticket from '../Ticket.astro';
+import { lab, tracked } from '../../content/facts';
+const most = lab.funnel[0].n;
+---
+<Station name="Station 2: the lab" accent="#1FA39A" stop={9.4}>
+
+  <Spot span={1.8} id="lab">
+    <Fragment slot="far">
+      <Sign at={-66} top={24} name="The Lab" sub="how the game is played, read from data" />
+      <Board w="40cqw" at={-22} top={21}>
+        <h3>The game writes down what happens in play. <mark class="g">Not who plays.</mark></h3>
+        <p>The web game sends play events to a small server. Every night they are pulled into a database on my laptop, and I read them there.</p>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <Kiosk at={30} kind="slide" cap={`As of ${lab.pulled}`}>
+        <p><span class="num">{lab.players}</span>players</p>
+        <p><span class="num">{lab.patients}</span>patients started</p>
+        <p><span class="num">{lab.events.toLocaleString('en')}</span>events</p>
+      </Kiosk>
+    </Fragment>
+  </Spot>
+
+  <Spot span={2} id="tracked">
+    <Fragment slot="far">
+      <div class="pin" style="--at:-76;--top:17;--w:70cqw">
+        {tracked.map(t => <p class="note s">{t}</p>)}
+      </div>
+      <div class="warn" style="--at:2;--top:15;--w:26cqw">
+        <div class="tri"><b>!</b></div>
+        <p><b>Not collected</b>Real name, phone number, location, IP address.</p>
+      </div>
+      <div class="note c3" style="--at:34;--top:22;--w:20cqw;--tilt:2deg"><p><b>How it is kept.</b> Under a random id, no name. Two months at most, then deleted.</p></div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={2} id="finding">
+    <Fragment slot="far">
+      <Board w="46cqw" at={-70} top={16}>
+        <h3>What the data says so far</h3>
+        <ol class="bars">
+          {lab.funnel.map(f => <li style={`--part:${f.n / most}`}><b>{f.n}</b><span>{f.what}</span></li>)}
+        </ol>
+        <p>Half of the players are gone by the fourth patient. With {lab.players} players I can see <b>where</b> people stop, not yet <b>why</b>. So the next step is more players and a test, not a guess.</p>
+        <Ticket slot="on" text="Strong analytical skills to make data-driven decisions" w="40cqw" />
+      </Board>
+      <div class="note" style="--at:-16;--top:22;--w:21cqw;--tilt:-2deg"><p><b>Small numbers.</b> {lab.players} players, most of them friends. Enough to find where to look. Not enough to prove anything.</p></div>
+    </Fragment>
+    <Fragment slot="mid">
+      <Kiosk at={18} kind="slide" cap="The rat's warnings">
+        <p><span class="num">{lab.warnings.followed} of {lab.warnings.shown}</span>warnings from the rat were followed.</p>
+        <p><b>So the warning works.</b> It stays.</p>
+      </Kiosk>
+    </Fragment>
+  </Spot>
+
+  <Spot span={2} id="letters">
+    <Fragment slot="far">
+      <Board w="34cqw" at={-70} top={21}>
+        <h3>Players write letters. Two of them changed the game.</h3>
+        <p class="fine">In the game there is a mailbox. A letter goes to the lab with the play data.</p>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <div class="letter" style="--at:-28;--w:25cqw;--tilt:-5deg;bottom:9cqh">
+        <h3>"The rat talks too much."</h3>
+        <p>Four friends told me the same thing: it keeps cutting in.</p>
+        <p><b>Now:</b> an arrow and a glow teach. The rat waits 21 seconds before it speaks.</p>
+        <p class="ref">13 December · bd98135</p>
+        <span class="stamp go">UNDERSTOOD</span>
+      </div>
+      <div class="letter" style="--at:4;--w:25cqw;--tilt:4deg;bottom:6cqh">
+        <h3>"The wires are hard to hold."</h3>
+        <p>The same friends, the same week.</p>
+        <p><b>Now:</b> the wire ends can be grabbed from further away. <b>Not measured yet</b> whether it helped.</p>
+        <p class="ref">15 December · ce1c89c</p>
+        <span class="stamp">CHANGING</span>
+      </div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.6} id="invite">
+    <Fragment slot="far">
+      <Board w="40cqw" at={-52} top={21}>
+        <h3>By invitation</h3>
+        <p>You enter with a code. A code works <b>once</b>. Every doctor gets <b>3 codes</b> to give away.</p>
+        <p class="fine">So I can see how the game spreads: who invited whom, by test id only. <b>{lab.codes.made}</b> codes made, <b>{lab.codes.used}</b> used.</p>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <div class="bench" style="--at:-4" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={3} id="lab-end">
+    <Fragment slot="mid">
+      <div class="bin" style="--at:-70" aria-hidden="true"></div>
+      <div class="bench" style="--at:-30" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+</Station>

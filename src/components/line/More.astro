@@ -1,0 +1,19 @@
+---
+// Between station 3 and 4: one sentence of Tan's, sprayed. Its last dot runs on as a spiral and becomes the line under
+// what comes next.
+import Tunnel from '../Tunnel.astro';
+import Spot from '../Spot.astro';
+---
+<Tunnel>
+  <Spot span={1} />
+  <Spot span={2.2} id="more">
+    <Fragment slot="near">
+      <p class="graf" style="--at:-78;--top:24;--w:66cqw;--size:15cqh;--paint:#F7F1E3;--tilt:-2deg" data-light="lamp" data-power="0.8">I wanted to do <b>more</b>..</p>
+      <svg class="swirl" style="--at:-17;--top:26;--w:120cqw" viewBox="0 0 1200 300" aria-hidden="true" data-light="lamp" data-power="0.7">
+        <path class="edge" d="M26 118c40-70 150-60 150 10s-110 80-120 10s60-120 150-90s120 150 300 160s420-30 660 20" />
+        <path d="M26 118c40-70 150-60 150 10s-110 80-120 10s60-120 150-90s120 150 300 160s420-30 660 20" />
+        <circle cx="26" cy="118" r="12" fill="#F7F1E3" />
+      </svg>
+    </Fragment>
+  </Spot>
+</Tunnel>

@@ -18,18 +18,20 @@ SRC, OUT = sys.argv[1], sys.argv[2]
 INK = (22, 27, 46)
 
 
-def key_magenta(im, at=(0.02, 0.02), shadows=True):
+def key_magenta(im, at=(0.02, 0.02), shadows=True, lo=70, gain=4):
     """The flat backdrop colour -> transparent. The colour is read from the drawing itself (a patch at `at`, as parts of
     the width and height), because every drawing's pink is a little different and has paper grain in it.
     A pixel is cleared by how near it is to that colour. Specks cleared inside a solid area are closed again.
     The soft edge takes the ink colour, so no pink fringe is left. With `shadows`, what is left of the backdrop in a
-    darker pink (a shadow the drawing cast on it) becomes a plain soft shadow."""
+    darker pink (a shadow the drawing cast on it) becomes a plain soft shadow.
+    `lo`, `gain`: how far from the backdrop a pixel must be to count as drawing, and how fast it becomes solid. A drawing
+    with skin or red in it needs a low `lo` and a high `gain`: those colours are near the pink in two channels of three."""
     im = im.convert('RGB')
     x, y = round(at[0] * im.width), round(at[1] * im.height)
     patch = im.crop((x, y, x + 60, y + 60)).resize((1, 1), Image.BOX).getpixel((0, 0))
     dr, dg, db = ImageChops.difference(im, Image.new('RGB', im.size, patch)).split()
     far = ImageChops.add(ImageChops.add(dr, dg), db)             # how far from the backdrop colour (sum of the three differences)
-    alpha = far.point(lambda v: min(255, max(0, (v - 70) * 4)))
+    alpha = far.point(lambda v: min(255, max(0, (v - lo) * gain)))
     alpha = alpha.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
     edge = alpha.point(lambda v: 255 if v < 255 else 0)
     if shadows:
@@ -172,8 +174,16 @@ device('roller', 'roller1', 700)
 device('kiosk', 'kiosk2', 760, hole_aspect=0.6)       # kiosk1 is an earlier drawing with a side face; kept, not used
 pieces('props', ['bench', 'bin'], 420)
 pieces('laptops', ['laptop1', 'laptop2', 'laptop3'], 360)
+# The graffiti was drawn on a black wall. Its black becomes transparency (how light a pixel is = how much paint is there)
+# and the colour is lifted back to full strength, so the paint lies on our own tunnel wall.
 wind = Image.open(f'{SRC}/windsurf1.png').convert('RGB').point(lambda v: max(0, round((v - 26) * 255 / 229)))
-save(wind, 'windsurf', 1800, 86)
+r, g, b = wind.split()
+paint = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: min(255, round(v * 1.5)))
+full = Image.merge('RGB', [ImageChops.add(c, ImageChops.subtract(Image.new('L', wind.size, 255), paint), scale=1) for c in (r, g, b)])
+full = Image.composite(full, wind, paint.point(lambda v: 255 if v > 8 else 0))
+wind = full.convert('RGBA')
+wind.putalpha(paint)
+save(wind, 'windsurf', 1800, 88)
 
 
 # ---- the people in the car -------------------------------------------------------------------------------------------
@@ -240,3 +250,34 @@ def child():
 
 reader()
 child()
+
+
+# ---- the pictures on the advertisements (tunnel 1) and the film poster (station 4) ------------------------------------
+# One picture for each earlier job, of the thing the job was about (Tan: the picture and the ad's subject must belong
+# together). They stay square: the rope, the hands and the map run off an edge of the picture, and the ad lets them
+# run off its own edge there.
+def ad(name, source, cast=False):
+    src = Image.open(f'{SRC}/{source}.png').convert('RGB')
+    im = key_magenta(src, shadows=False, lo=52, gain=7)
+    a = im.getchannel('A')
+    solid = a.filter(ImageFilter.GaussianBlur(6)).point(lambda v: 255 if v > 96 else 0)      # specks of backdrop grain fall away
+    a = ImageChops.darker(a, near(solid, 4))
+    if cast:                                                                                 # the shadow it cast on the backdrop (a darker pink) becomes a plain soft shadow
+        r, g, b = src.split()
+        pink = ImageChops.subtract(ImageChops.darker(r, b), g).point(lambda v: 255 if v > 50 else 0)
+        pink = ImageChops.darker(pink, a.point(lambda v: 255 if v > 0 else 0)).filter(ImageFilter.MaxFilter(5))
+        low = Image.new('L', im.size, 0)
+        low.paste(255, (0, 0, im.width, round(im.height * .95)))                             # (and a stray dot under it goes)
+        a = ImageChops.darker(a, low)
+        im = Image.composite(Image.new('RGBA', im.size, INK + (255,)), im, pink)
+        a = Image.composite(a.point(lambda v: min(v, 78)).filter(ImageFilter.GaussianBlur(3)), a, pink)
+    im.putalpha(a)
+    save(im, name, 1100, 90)
+
+
+ad('ad_brew', 'ad_brew1')        # balls merging, a grappling hook: the ball-merge puzzle and the grapple at Brew Games
+ad('ad_map', 'ad_map1', cast=True)        # a town map with one corner still in pencil: the map app at BELSİS that was left unfinished
+ad('ad_team', 'ad_team1')        # five hands, one tower, a cup on top: CustomERP's team of five and its award
+# The rat on the film poster is the game's own sprite, as it is in the game.
+rat = Image.open(f'{SRC}/../../../assets/sprites/rat_reach.png').convert('RGBA')
+save(rat, 'rat_reach', 640, 92)

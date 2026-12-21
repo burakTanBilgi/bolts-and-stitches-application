@@ -1,0 +1,16 @@
+---
+// The last stretch: the tunnel again, and one plate. No contact lines here: they are in the CV that goes with the application.
+import Tunnel from '../Tunnel.astro';
+import Spot from '../Spot.astro';
+---
+<Tunnel>
+  <Spot span={1} />
+  <Spot span={1.6} id="end">
+    <Fragment slot="near">
+      <figure class="bb one plate" style="--w:58cqw;--at:-29;--top:17" data-light="lamp" data-power="0.95" data-tint="#FFE2B0">
+        <div class="face"><p><i>End of the line. Thank you for riding along.</i></p><p class="by">Burak Tan Bilgi</p></div>
+      </figure>
+    </Fragment>
+  </Spot>
+  <Spot span={0.6} />
+</Tunnel>

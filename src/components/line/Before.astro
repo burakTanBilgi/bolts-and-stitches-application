@@ -1,0 +1,84 @@
+---
+// Between station 1 and 2: what came before the game. Three earlier jobs, each as an advertisement in a look of its own
+// on the tunnel wall (Tan), and between them the courses, stencilled: code, arrow, name (what it gave).
+import Tunnel from '../Tunnel.astro';
+import Spot from '../Spot.astro';
+import Board from '../Board.astro';
+import Ticket from '../Ticket.astro';
+import { courses } from '../../content/facts';
+---
+<Tunnel>
+  <Spot span={1.1} id="before">
+    <Fragment slot="near">
+      <p class="graf" style="--at:-24;--top:30;--w:52cqw;--size:11cqh;--paint:#F7F1E3;--paint2:#35D6FF;--tilt:-2deg" data-light="lamp" data-power="0.7"><b>Before</b> the game <small>two internships, one team project, four years of courses</small></p>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.2} id="brew">
+    <Fragment slot="near">
+      <Board w="62cqw" at={-31} top={16} look="ad brew" power={0.95}>
+        <div class="copy">
+          <p class="who"><b>Brew Games</b>Game Developer intern, Ankara, June to July 2024</p>
+          <h3>Ball merge.<br />Grapple. Swing.</h3>
+          <p class="say">I designed a <b>ball-merge puzzle</b> in Unity: obstacles, a tutorial, a menu. Then I tried a <b>grapple ability</b>: launch, pull, swing, rope.</p>
+          <p class="links"><a href="https://github.com/burakTanBilgi/Ball-Game">Ball-Game on GitHub</a><a href="https://github.com/burakTanBilgi/GrappleProject">GrappleProject on GitHub</a></p>
+        </div>
+        <div class="hero">
+          <img src="/img/ad_brew.webp" alt="Coloured balls of different sizes; two small ones merge into a bigger one, and a grappling hook on a rope pulls the biggest away." />
+          <span class="burst">20<small>days</small></span>
+        </div>
+      </Board>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1} id="courses-data">
+    <Fragment slot="near">
+      <ul class="stencil" style="--at:-27;--top:22;--w:54cqw" data-light="lamp" data-power="0.6">
+        <li class="head">Bilkent University, CTIS, 2022 to June 2026</li>
+        {courses.data.map(c => <li><code>{c.code}</code><i></i><span><a href={c.href}>{c.name}</a> <small>({c.why})</small></span></li>)}
+      </ul>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.2} id="belsis">
+    <Fragment slot="near">
+      <Board w="62cqw" at={-31} top={16} look="ad belsis" power={0.95}>
+        <div class="copy">
+          <p class="who"><b>BELSİS</b>Software Engineer intern, Ankara, January to May 2025</p>
+          <h3>BELSIS<br /><span>Net v2</span></h3>
+          <p class="say">With the team, I <b>renewed the company's websites</b>. <i>Kendo UI for the screens, Jira for the work.</i></p>
+        </div>
+        <div class="hero">
+          <img src="/img/ad_map.webp" alt="A paper town map with a red pin; one corner is still only pencil lines, a pencil lies on it." />
+          <p class="slip"><b>Left unfinished</b>An AI-assisted map app for the Edremit district, started with a teammate.</p>
+        </div>
+      </Board>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1} id="courses-build">
+    <Fragment slot="near">
+      <ul class="stencil" style="--at:-27;--top:19;--w:54cqw" data-light="lamp" data-power="0.6">
+        {courses.build.map(c => <li><code>{c.code}</code><i></i><span><a href={c.href}>{c.name}</a> <small>({c.why})</small></span></li>)}
+      </ul>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.5} id="customerp">
+    <Fragment slot="near">
+      <Board w="62cqw" at={-34} top={14} look="ad erp" power={0.95}>
+        <div class="copy">
+          <p class="who"><b>Bilkent CTIS</b>Senior project, 2025 to 2026</p>
+          <h3>CustomERP</h3>
+          <p class="sub">Five people. One product. One year.</p>
+          <p class="say">My part: the AI gateway and the planning. <b>This is where I learned to work with people.</b></p>
+          <div class="prize"><img src="/img/vcally.webp" alt="VC Ally" /><span>An award from VC Ally, May 2026. Accepted into the CTIS Startup Studio, one of 7 senior projects that year.</span></div>
+        </div>
+        <div class="hero">
+          <img src="/img/ad_team.webp" alt="Five hands fit five coloured blocks into one tower; a small golden cup stands on top." />
+        </div>
+        <Ticket slot="on" text="Appreciation and understanding of teamwork" />
+      </Board>
+    </Fragment>
+  </Spot>
+</Tunnel>

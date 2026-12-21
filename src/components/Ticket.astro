@@ -1,9 +1,11 @@
 ---
 // One line of the job post, stamped where the page shows its proof. The words are Dream Games' own.
-interface Props { text: string; w?: string; tilt?: string }
-const { text, w = '36cqw', tilt = '-2deg' } = Astro.props;
+// at, top: only for a ticket that hangs on a wall by itself (line.css).
+interface Props { text: string; w?: string; tilt?: string; at?: number; top?: number }
+const { text, w = '36cqw', tilt = '-2deg', at, top } = Astro.props;
+const place = at === undefined ? '' : `;--at:${at};--top:${top ?? 20}`;
 ---
-<div class="ticket" style={`--w:${w};--tilt:${tilt}`}>
+<div class="ticket" style={`--w:${w};--tilt:${tilt}${place}`}>
   <small>Product Specialist, requirements</small>
   <p>{text}</p>
   <i role="img" aria-label="shown here"></i>

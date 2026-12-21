@@ -1,0 +1,58 @@
+---
+// Station 4: what did not make it in time, as a film poster (Tan: maybe a "coming soon" film ad), and the plans.
+import Station from '../Station.astro';
+import Spot from '../Spot.astro';
+import Board from '../Board.astro';
+import Sign from '../Sign.astro';
+---
+<Station name="Station 4: coming soon" accent="#E0A021" stop={4.6}>
+
+  <Spot span={2.1} id="soon">
+    <Fragment slot="far">
+      <Sign at={-78} top={24} name="Coming Soon" sub="what did not make it in time" />
+      <Board w="56cqw" at={-38} top={13} look="poster" tint="#FFD79A">
+        <div class="copy">
+          <h3>COMING SOON</h3>
+          <p class="sub">Wanted before applying. Not ready. Said plainly.</p>
+          <ul>
+            <li>Lesson 8<small>the flashlight and dark rooms</small></li>
+            <li>Lesson 9<small>rust and the spray</small></li>
+            <li>The forecast page<small>designed, not built</small></li>
+            <li>Score boards with other players</li>
+            <li>An A/B test<small>designed, not run</small></li>
+            <li>Sound and music<small>the game is silent today</small></li>
+          </ul>
+          <p class="credits">Sound and music: with two friends who make music. We will make it together.</p>
+        </div>
+        <div class="hero"><img src="/img/rat_reach.webp" alt="The game's rat, goggles on its head, reaching out of the poster." /></div>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <div class="bench" style="--at:30" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.6} id="next">
+    <Fragment slot="far">
+      <Board w="40cqw" at={-50} top={20}>
+        <h3>Next on the list</h3>
+        <ul>
+          <li>Split the biggest file further <span class="fine">(surgery.gd: 380 KB before this page, 305 KB now)</span>.</li>
+          <li>Prepare the game's repository to be opened.</li>
+          <li>One shared list of events for the lab, and a funnel for every lesson.</li>
+          <li>A recovery code, for players whose browser loses its data.</li>
+        </ul>
+      </Board>
+    </Fragment>
+    <Fragment slot="mid">
+      <div class="bin" style="--at:2" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+  <Spot span={2.6} id="soon-end">
+    <Fragment slot="mid">
+      <div class="bench" style="--at:-40" aria-hidden="true"></div>
+    </Fragment>
+  </Spot>
+
+</Station>

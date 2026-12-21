@@ -92,20 +92,26 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 @keyframes run{to{transform:translateY(-50%)}}
 
 /* ---------- sprayed words ---------- */
-.graf{flex:none;margin:0;max-width:var(--w,60cqw);font:400 var(--size,7cqh)/1.04 Tag,var(--font);color:var(--paint,#F7F1E3);rotate:var(--tilt,-2deg);
-  text-shadow:.28cqh .28cqh 0 rgba(10,14,30,.55);letter-spacing:.01em}
-.graf small{display:block;font-size:.66em;line-height:1.14;margin-top:.5em;color:var(--paint2,var(--cyan))}
+/* Paint with an outline around every letter (Tan, 21 Dec: easier to read). --paint is the fill, --edge the outline,
+   --o how thick the outline is. The outline is a ring of hard shadows: it stays round at any size and works everywhere. */
+.graf{flex:none;margin:0;max-width:var(--w,60cqw);font:400 var(--size,7cqh)/1.1 Tag,var(--font);color:var(--paint,#F7F1E3);rotate:var(--tilt,-2deg);
+  --edge:#0B0F1E;--o:.06em;letter-spacing:.035em;
+  text-shadow:calc(var(--o) * 1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * 0.00) calc(var(--o) * 1.00) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * -1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * -0.00) calc(var(--o) * -1.00) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * 2.4) calc(var(--o) * 2.6) 0 rgba(4,6,16,.5)}
+.graf small{display:block;font-size:.7em;line-height:1.2;margin-top:.5em;color:var(--paint2,var(--cyan));font-style:italic}
+.graf b{font-weight:400;font-size:1.16em;color:var(--paint2,var(--yellow))}       /* the tag font has one weight: its bold is bigger and in the second paint */
+.graf i{font-style:italic}
 .graf em{font-style:normal;color:var(--paint2,var(--yellow))}
 
 /* ---------- stencilled on the tunnel wall ---------- */
-.stencil{flex:none;margin:0;padding:0;list-style:none;font:700 var(--t-m)/1.2 var(--font);color:#E6EAF6;width:var(--w,46cqw)}
-.stencil li{display:grid;grid-template-columns:11.5cqh 5.2cqh 1fr;align-items:baseline;gap:1.2cqh;margin-bottom:1.5cqh}
+.stencil{flex:none;margin:0;padding:0;list-style:none;font:800 var(--t-m)/1.2 var(--font);color:#F2F5FF;width:var(--w,46cqw);--edge:#080B18;--o:.075em;
+  text-shadow:calc(var(--o) * 1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * 0.00) calc(var(--o) * 1.00) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * -1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * -0.00) calc(var(--o) * -1.00) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * -0.38) 0 var(--edge)}
+.stencil li{display:grid;grid-template-columns:5.2em 2.2em 1fr;align-items:baseline;gap:.5em;margin-bottom:1.5cqh}
 .stencil code{font:700 1em/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--yellow);white-space:nowrap}
 .stencil i{height:.55cqh;background:currentColor;position:relative;align-self:center;opacity:.9}
 .stencil i::after{content:"";position:absolute;right:-.2cqh;top:50%;width:1.6cqh;height:1.6cqh;border:solid currentColor;border-width:.55cqh .55cqh 0 0;translate:0 -50%;rotate:45deg}
 .stencil a{text-decoration:none}
 .stencil a:hover{color:var(--yellow)}
-.stencil small{display:block;font:500 var(--t-s)/1.25 var(--font);color:#AEB8D2}
+.stencil small{display:block;font:italic 600 var(--t-s)/1.25 var(--font);color:#C3CCE4}
 
 /* ---------- paper ---------- */
 .note{flex:none;width:var(--w,22cqw);margin:0;background:var(--postit);color:var(--ink);padding:2.2cqh 2.4cqh 2.4cqh;rotate:var(--tilt,2deg);font:500 var(--t-m)/1.25 var(--font);
@@ -165,15 +171,17 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 
 /* ---------- a drawing sprayed on a wall: the code's structure ---------- */
 .diagram{width:var(--w,58cqw);margin:0;rotate:var(--tilt,-1deg)}
-.diagram svg{display:block;width:100%;height:auto;overflow:visible}
+.diagram svg{display:block;width:100%;height:auto;overflow:visible;
+  filter:drop-shadow(.5cqh 0 0 #FFF7E2) drop-shadow(-.5cqh 0 0 #FFF7E2) drop-shadow(0 .5cqh 0 #FFF7E2) drop-shadow(0 -.5cqh 0 #FFF7E2) drop-shadow(.5cqh .7cqh 0 rgba(22,27,46,.28))}   /* a light edge around every stroke and letter, so the drawing stands off the tiles */
 .diagram text{font:400 36px Tag,var(--font);fill:#161B2E}
-.diagram .t2{font-size:21px;fill:#3A4563;font-family:var(--font);font-weight:600}
-.diagram .box{fill:none;stroke:#161B2E;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-.diagram .hub{stroke:var(--accent,var(--red));stroke-width:10}
+.diagram .t2{font:italic 600 21px var(--font);fill:#2A3350}
+/* boxes are filled with paint */
+.diagram .box{fill:#FFD86B;stroke:#161B2E;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.diagram .hub{fill:#FF8A70;stroke-width:10}
 .diagram .go{fill:none;stroke:#161B2E;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .diagram .dash{stroke-dasharray:3 13;stroke:var(--accent,var(--red))}
 .diagram .red{fill:var(--accent,var(--red))}
-.diagram figcaption{margin-top:1cqh;font:400 4.4cqh/1.1 Tag,var(--font);color:var(--accent,var(--red))}
+.diagram figcaption{margin-top:1.4cqh;font:400 4.6cqh/1.1 Tag,var(--font);color:var(--accent,var(--red));letter-spacing:.03em;--edge:#FFF7E2;--o:.09em;text-shadow:calc(var(--o) * 1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * 0.00) calc(var(--o) * 1.00) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * -1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * -0.00) calc(var(--o) * -1.00) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * -0.38) 0 var(--edge)}
 
 /* ---------- lines of code on a screen ---------- */
 .scr.code{cursor:default;display:flex;flex-direction:column;justify-content:center;gap:1.6cqh;padding:3cqh 2.2cqh;background:#0B1020}
@@ -206,36 +214,56 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .paper p b{display:block}
 
 /* ---------- advertisements on a tunnel wall: each earlier job in an ad look of its own ---------- */
-.ad .face{padding:0;overflow:hidden;background:#fff}
+.ad .face{padding:0;overflow:hidden;height:47cqh;display:grid;grid-template-columns:minmax(0,1fr) 33%;background:var(--ground);color:var(--type);border-radius:1.2cqh}
 .ad .face::before{display:none}
-.ad .in{padding:3cqh 3.4cqh 3.2cqh}
-.ad h3{margin:0 0 1cqh}
-.ad .when{display:block;font:700 var(--t-s)/1.2 var(--font);letter-spacing:.02em;margin-bottom:1.2cqh}
-.ad .links{display:flex;flex-wrap:wrap;gap:1.2cqh;margin-top:1.6cqh}
-.ad .links a{display:inline-block;padding:.9cqh 1.8cqh;border:var(--line) solid currentColor;border-radius:5cqh;font:700 var(--t-s)/1 var(--font);text-decoration:none}
-.ad .links a:hover{background:var(--yellow);color:var(--ink)}
-/* 1: an arcade flyer */
-.ad.arcade .face{background:#2A1760;color:#FFF6D8;background-image:repeating-conic-gradient(from 0deg at 82% 30%,rgba(255,210,60,.16) 0 9deg,transparent 9deg 18deg)}
-.ad.arcade h3{font:900 max(calc(24 * var(--u)),8.6cqh)/.95 var(--font);color:var(--yellow);text-shadow:.5cqh .5cqh 0 #E0457B;letter-spacing:-.01em}
-.ad.arcade .when{color:#7FE3FF}
-/* 2: a plain office notice */
-.ad.office .face{background:#F7F9FC;color:#1B2B45}
-.ad.office .band{background:#1F5FAE;color:#fff;padding:1.6cqh 3.4cqh;font:700 var(--t-s)/1.2 var(--font);letter-spacing:.04em}
-.ad.office h3{font:700 var(--t-xl)/1.05 var(--font);color:#1F5FAE}
-.ad.office .when{color:#5B6B85}
-/* 3: a pitch poster */
-.ad.pitch .face{background:#0F2A22;color:#E9F7EF;background-image:linear-gradient(135deg,transparent 0 62%,rgba(159,224,140,.14) 62% 100%)}
-.ad.pitch h3{font:800 max(calc(24 * var(--u)),8cqh)/1 var(--font);color:#B9F26B;letter-spacing:-.02em}
-.ad.pitch .when{color:#8FD3B0}
-.ad.pitch .prize{display:flex;align-items:center;gap:2cqh;margin-top:1.6cqh;padding:1.4cqh 1.8cqh;background:#fff;color:#12241D;border-radius:1cqh;font:700 var(--t-s)/1.25 var(--font)}
-.ad.pitch .prize img{height:6.4cqh;width:auto;flex:none}
+.ad .face::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;background-image:radial-gradient(rgba(70,45,20,.2) 30%,transparent 34%);background-size:.8cqh .8cqh}   /* print grain */
+.ad .copy{position:relative;z-index:2;display:flex;flex-direction:column;padding:3cqh 0 3cqh 3.8cqh;min-width:0}
+.ad .who{margin:0 0 1cqh;font:600 var(--t-s)/1.25 var(--font)}
+.ad .who b{font-weight:900;margin-right:.7em}
+.ad h3{margin:0 0 1.4cqh;font:900 10.4cqh/.86 var(--font);letter-spacing:-.035em;color:var(--loud);white-space:nowrap}
+.ad .say{margin:auto 0 0;max-width:86cqh;font:500 var(--t-m)/1.28 var(--font)}
+.ad .say b{font-weight:800}
+.ad .links{display:flex;flex-wrap:wrap;gap:1.2cqh;margin:1.4cqh 0 0}
+.ad .links a{display:inline-block;padding:.9cqh 1.8cqh;border-radius:5cqh;background:var(--type);color:var(--ground);font:800 var(--t-s)/1 var(--font);text-decoration:none}
+.ad .links a:hover{background:var(--loud)}
+.ad .hero{position:relative;z-index:1;min-width:0}
+.ad .hero img{position:absolute;max-width:none;height:auto;pointer-events:none}
+.ad .burst{position:absolute;z-index:3;display:grid;place-content:center;text-align:center;width:15cqh;aspect-ratio:1;font:900 6cqh/.8 var(--font);letter-spacing:-.03em;
+  clip-path:polygon(100.0% 50.0%,88.0% 58.7%,95.0% 71.7%,80.5% 74.3%,81.2% 89.1%,66.9% 85.1%,61.1% 98.7%,50.0% 89.0%,38.9% 98.7%,33.1% 85.1%,18.8% 89.1%,19.5% 74.3%,5.0% 71.7%,12.0% 58.7%,0.0% 50.0%,12.0% 41.3%,5.0% 28.3%,19.5% 25.7%,18.8% 10.9%,33.1% 14.9%,38.9% 1.3%,50.0% 11.0%,61.1% 1.3%,66.9% 14.9%,81.2% 10.9%,80.5% 25.7%,95.0% 28.3%,88.0% 41.3%)}
+.ad .burst small{display:block;font:800 2.5cqh/1 var(--font);letter-spacing:0;margin-top:.4cqh}
+
+/* Brew Games: an arcade-snack poster. Paper, one hot red, the balls and the hook themselves. */
+.ad.brew{--ground:#F4E8CF;--type:#22160F;--loud:#E23D1F}
+.ad.brew .hero::before{content:"";position:absolute;left:4%;top:9%;width:108%;aspect-ratio:1;border-radius:50%;background:#E23D1F}
+.ad.brew .hero img{left:-16%;top:-1%;width:106%}
+.ad.brew .burst{left:-17%;top:5%;rotate:-12deg;background:#FFD23C;color:#22160F}
+
+/* BELSİS: an office poster, cool and plain. The map is the picture; its unfinished corner carries the note. */
+.ad.belsis{--ground:#CFE6F2;--type:#16284F;--loud:#D92B1F}
+.ad.belsis h3{font-size:13.6cqh}
+.ad.belsis h3 span{color:#16284F}
+.ad.belsis .hero img{left:-22%;top:-12%;width:128%;rotate:5deg}
+.ad.belsis .slip{position:absolute;z-index:3;left:-34%;bottom:7%;width:27cqh;margin:0;padding:1.6cqh 1.8cqh 1.8cqh;background:#fff;color:#16284F;rotate:-4deg;
+  font:600 var(--t-s)/1.28 var(--font);box-shadow:.5cqh .7cqh 0 rgba(22,40,79,.25);border:max(1.5px,.4cqh) solid #16284F}
+.ad.belsis .slip b{display:block;font-weight:900;color:#D92B1F}
+
+/* CustomERP: a fair poster. Five hands on one tower; the award under the headline. */
+.ad.erp{--ground:#F6DAD1;--type:#23402B;--loud:#2F6B3F}
+.ad.erp .face{height:51cqh}
+.ad.erp h3{font-size:11.6cqh;margin-bottom:.6cqh}
+.ad.erp > .ticket{left:auto;right:-3cqh}                 /* under the picture: the board's left corner is where the child's head is */
+.ad.erp .sub{margin:0 0 1.2cqh;font:900 4.4cqh/1 var(--font);letter-spacing:-.02em;color:#E4573D}
+.ad.erp .hero{background:#EDBB3C;border-left:max(2px,.6cqh) solid var(--type)}
+.ad.erp .hero img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ad .prize{display:flex;align-items:center;gap:1.8cqh;margin:1.4cqh 1.6cqh 0 0;padding:1cqh 1.6cqh;background:#fff;color:#12241D;border-radius:.8cqh;font:700 var(--t-s)/1.25 var(--font);max-width:92cqh}
+.ad .prize img{height:6cqh;width:auto;flex:none}
 
 /* ---------- an exhibition: framed works on a wall, each with its label ---------- */
-.work{width:var(--w,25cqw);margin:0;color:var(--ink)}
-.work .art{position:relative;aspect-ratio:5/4;background:var(--bg,#1D2A4D);border:var(--line) solid var(--ink);
+.work{width:var(--w,24cqw);margin:0;color:var(--ink)}
+.work .art{position:relative;aspect-ratio:16/9;background:var(--bg,#1D2A4D);border:var(--line) solid var(--ink);
   box-shadow:0 0 0 1.4cqh #F7F1E3,0 0 0 calc(1.4cqh + var(--line)) var(--ink),.8cqh 3cqh 0 1.2cqh rgba(10,14,30,.22),1.6cqh 6cqh 5cqh rgba(0,0,0,.3)}
 .work .art svg{position:absolute;inset:0;width:100%;height:100%}
-.work figcaption{margin:3.6cqh 0 0;padding:1.6cqh 2cqh 1.8cqh;background:#FBF6EA;border:var(--line) solid var(--ink);border-radius:.6cqh;font:500 var(--t-s)/1.3 var(--font);box-shadow:.4cqh 1.2cqh 0 rgba(10,14,30,.25)}
+.work figcaption{margin:3.4cqh 0 0;padding:1.6cqh 2cqh 1.8cqh;background:#FBF6EA;border:var(--line) solid var(--ink);border-radius:.6cqh;font:500 var(--t-s)/1.3 var(--font);box-shadow:.4cqh 1.2cqh 0 rgba(10,14,30,.25)}
 .work figcaption b{display:block;font:800 var(--t-m)/1.15 var(--font);margin-bottom:.4cqh}
 .work figcaption a{font-weight:700}
 .work figcaption a:hover{background:var(--yellow)}
@@ -243,19 +271,36 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .work .tag.open{background:#2B8D50}
 
 /* ---------- a film poster: what did not make it ---------- */
-.poster .face{background:#12101C;color:#F6EBD2;padding:3.4cqh 4cqh 3.6cqh;text-align:center;
-  background-image:radial-gradient(90% 60% at 50% 0,rgba(224,160,33,.34),transparent 70%)}
+.poster .face{background:#0D0F1F;color:#F6EBD2;padding:0;height:54cqh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 31%;border-radius:1.2cqh;
+  background-image:conic-gradient(from 214deg at 100% 0%,transparent 0deg,rgba(255,214,130,.34) 4deg,rgba(255,214,130,.34) 38deg,transparent 42deg)}   /* a flashlight's beam from the upper right: lesson 8 is the flashlight */
 .poster .face::before{display:none}
-.poster h3{font:900 max(calc(30 * var(--u)),11cqh)/.92 var(--font);letter-spacing:.02em;color:var(--accent,#E0A021);margin:0 0 .6cqh}
-.poster .sub{font:600 var(--t-m)/1.2 var(--font);color:#C9BFA8;margin:0 0 2.2cqh}
-.poster ul{text-align:left;columns:2;column-gap:4cqh;margin:0 0 1.8cqh}
-.poster li{break-inside:avoid;margin-bottom:1.1cqh}
+.poster .copy{position:relative;z-index:2;display:flex;flex-direction:column;padding:3cqh 0 2.6cqh 4cqh;min-width:0}
+.poster .sub{order:-1;font:italic 600 var(--t-s)/1.2 var(--font);color:#C9BFA8;margin:0 0 .8cqh}
+.poster h3{font:900 12.6cqh/.84 var(--font);letter-spacing:-.03em;color:var(--accent,#E0A021);margin:0 0 1.8cqh;white-space:nowrap}
+.poster ul{columns:2;column-gap:3cqh;margin:0;max-width:96cqh}
+.poster li{break-inside:avoid;margin-bottom:.9cqh;font:800 var(--t-m)/1.15 var(--font)}
 .poster li::before{background:var(--accent,#E0A021)}
-.poster li small{display:block;color:#A99F8A}
-.poster .credits{margin:0;padding-top:1.6cqh;border-top:max(1px,.3cqh) solid rgba(246,235,210,.3);font:600 var(--t-s)/1.3 var(--font);letter-spacing:.03em;color:#D9CFB8}
+.poster li small{display:block;font:italic 500 var(--t-s)/1.2 var(--font);color:#B9AF9A}
+.poster .credits{margin:auto 0 0;padding-top:1.2cqh;border-top:max(1px,.3cqh) solid rgba(246,235,210,.3);font:700 var(--t-s)/1.3 var(--font);letter-spacing:.04em;color:#E9DFC8;max-width:100cqh}
+.poster .hero{position:relative;min-width:0}
+.poster .hero img{position:absolute;right:-6%;bottom:-9%;width:112%;max-width:none;height:auto;filter:drop-shadow(-.8cqh 1cqh 0 rgba(0,0,0,.5))}
 
-/* ---------- a picture sprayed on a dark wall: its black is the wall (screen blending) ---------- */
-.spray{width:var(--w,60cqw);height:auto;mix-blend-mode:screen;max-width:none;pointer-events:none}
+/* ---------- a picture sprayed on a dark wall (tools/art.py turns its black into transparency) ---------- */
+.spray{width:var(--w,60cqw);height:auto;max-width:none;pointer-events:none}
 /* the spiral that the last dot of a sentence becomes: it runs on and underlines what comes next */
 .swirl{width:var(--w,70cqw);height:auto;overflow:visible;pointer-events:none}
 .swirl path{fill:none;stroke:var(--paint,#F7F1E3);stroke-width:7;stroke-linecap:round}
+.swirl .edge{stroke:#0B0F1E;stroke-width:13}
+.swirl circle{stroke:#0B0F1E;stroke-width:3}
+
+/* the stencilled list's heading line; the bars of the lab's funnel; the name under the last plate */
+.stencil .head{display:block;font:800 var(--t-l)/1.1 var(--font);color:#F7F1E3;margin-bottom:2.2cqh;letter-spacing:.02em}
+.stencil li{font-size:max(calc(13 * var(--u)),3.7cqh)}
+.bars{margin:0 0 1.6cqh;padding:0;list-style:none}
+.face .bars li{display:grid;grid-template-columns:5cqh 1fr;gap:1.4cqh;align-items:center;padding:0;margin:0 0 .9cqh}
+.face .bars li::before{display:none}
+.bars b{font:800 var(--t-l)/1 var(--font);text-align:right}
+.bars span{position:relative;display:block;padding:.9cqh 1.4cqh;font:600 var(--t-s)/1.2 var(--font);white-space:nowrap}
+.bars span::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:calc(var(--part) * 100%);background:var(--accent,var(--red));opacity:.42;border-radius:.5cqh;outline:max(1.5px,.3cqh) solid var(--ink)}
+.plate .by{margin-top:1.6cqh;font:700 var(--t-l)/1.1 var(--font)}
+.work figcaption a{white-space:nowrap}
