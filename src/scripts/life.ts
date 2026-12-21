@@ -52,10 +52,13 @@ function blinks() {
   const lids = document.querySelectorAll<HTMLElement>('.eyelid');
   if (location.search.includes('shut')) { lids.forEach(l => l.classList.add('shut')); return; }
   if (view.calm) return;
-  lids.forEach(lid => {
+  // one face blinks as one: the lids that share a parent close together, each face in its own time
+  const faces = new Map<Element | null, HTMLElement[]>();
+  lids.forEach(lid => faces.set(lid.parentElement, [...(faces.get(lid.parentElement) ?? []), lid]));
+  faces.forEach(face => {
     const blink = () => {
-      lid.classList.add('shut');
-      setTimeout(() => lid.classList.remove('shut'), BLINK_MS);
+      face.forEach(lid => lid.classList.add('shut'));
+      setTimeout(() => face.forEach(lid => lid.classList.remove('shut')), BLINK_MS);
       const twice = Math.random() < BLINK_TWICE;
       setTimeout(blink, twice ? BLINK_MS * 2.4 : BLINK_FROM_MS + Math.random() * (BLINK_TO_MS - BLINK_FROM_MS));
     };

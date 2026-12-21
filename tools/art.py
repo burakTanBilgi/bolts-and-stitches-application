@@ -286,17 +286,54 @@ def reader():
 
 def animal(name, source, width):
     im = cut(source)
-    im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
+    box = im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()
+    im = im.crop(box)
     save(im, name, width, 92)
-    print(f'{name}.webp aspect {im.width / im.height:.4f}')
+    print(f'{name}.webp aspect {im.width / im.height:.4f}, cut from {box} of the drawing')
+
+
+def dyed(im, lo, hi, to, sat, val, where):
+    """The cloth whose hue lies between lo and hi (0..255) gets the hue `to`, inside the boxes of `where` (parts of the
+    picture, so a face keeps its own colours). The cat's hoodie was the yellow of the bench seats and was lost against them."""
+    h, s, v = im.convert('RGB').convert('HSV').split()
+    rows = Image.new('L', im.size, 0)
+    for x0, y0, x1, y1 in where:
+        rows.paste(255, (round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
+    cloth = ImageChops.darker(ImageChops.darker(h.point(lambda x: 255 if lo <= x <= hi else 0), s.point(lambda x: 255 if x > 70 else 0)), rows)
+    cloth = cloth.filter(ImageFilter.MedianFilter(5))
+    new = Image.merge('HSV', (Image.new('L', im.size, to), s.point(lambda x: round(x * sat)), v.point(lambda x: round(x * val)))).convert('RGB')
+    out = Image.composite(new, im.convert('RGB'), cloth)
+    out.putalpha(im.getchannel('A'))
+    return out
+
+
+def sitter(name, source, width, top=1.06, bottom=0.8, dye=None):
+    """Someone who sits on a platform bench (Tan: standing they looked out of place; they could sit on a bench). The tubes
+    hang overhead, so the figure is lit from above: full light on the head and shoulders, less and less down to the shoes,
+    and a little of the station's warm light over all of it."""
+    im = cut(source)
+    box = im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()
+    im = im.crop(box)
+    if dye:
+        im = dyed(im, *dye)
+    w, h = im.size
+    ramp = Image.new('L', (1, h))
+    ramp.putdata([round(255 * min(1, (top + (bottom - top) * (y / h) ** 1.25) / top)) for y in range(h)])
+    shade = ramp.resize((w, h))
+    r, g, b, a = im.split()
+    lit = Image.merge('RGB', [ImageChops.multiply(c, shade).point(lambda v, k=k: min(255, round(v * top * k))) for c, k in ((r, 1.0), (g, 0.975), (b, 0.93))])
+    lit.putalpha(a)
+    save(lit, name, width, 92)
+    print(f'{name}.webp aspect {w / h:.4f}, cut from {box} of the drawing')
 
 
 reader()
 animal('pigeon', 'v2/pigeon2.png', 420)
 animal('mouse', 'v2/mouse2.png', 320)
-# people waiting on the platforms (Tan: small figures in the stations). figure_2 and figure_4 are kept, not used.
-animal('fig_dog', 'v2/figure_3.png', 420)
-animal('fig_cat', 'v2/figure_1.png', 360)
+# people waiting on the platforms (Tan: small figures in the stations). They sit on the benches. The standing drawings
+# (figure_1 to figure_4) are kept in the art folder, not used.
+sitter('sit_dog', 'v2/sit_dog.png', 560)
+sitter('sit_cat', 'v2/sit_cat.png', 520, dye=(18, 42, 148, 0.5, 0.8, [(0, 0.2, 1, 1), (0.55, 0.14, 1, 0.2)]))     # the hoodie: steel blue, not the seats' yellow; the eyes stay yellow
 
 
 # ---- the pictures on the advertisements (tunnel 1) and the film poster (station 4) ------------------------------------

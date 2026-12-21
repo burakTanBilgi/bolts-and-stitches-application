@@ -78,7 +78,6 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 /* The totem is an ink drawing (kiosk.webp, tools/art.py) with its screen cut out; what it shows lies under it.
    It is nearly as tall as the car window: the screen reaches down almost to the floor (Tan: more room on the screens). */
 .kiosk{--h:82cqh;flex:none;height:var(--h);width:calc(var(--h) * .6443);margin-bottom:-1.4cqh}
-.kiosk::before{content:"";position:absolute;z-index:-1;left:-14%;right:-14%;bottom:-2.2cqh;height:6cqh;background:radial-gradient(closest-side,rgba(8,11,24,.6),transparent)}   /* its shadow on the floor */
 .kiosk::after{content:"";position:absolute;inset:0;background:url(/img/kiosk.webp) 0 0/100% 100% no-repeat;pointer-events:none}
 .scr{position:absolute;left:10.3%;top:3.2%;right:11.1%;bottom:12.6%;overflow:hidden;background:#0C1122;cursor:zoom-in;color:#EAF3FF}
 .scr video,.scr > img{display:block;width:100%;height:100%;object-fit:contain}
@@ -97,7 +96,6 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 /* The box is an ink drawing (roller.webp, tools/art.py) with its window cut out; the posters lie under it, in the window.
    It is taller than the car window shows: near things are cut by the window frame, like in a real train. */
 .roller{--h:80cqh;flex:none;height:var(--h);width:calc(var(--h) * .5977);margin-bottom:-1.6cqh}
-.roller::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:-2cqh;height:6cqh;background:radial-gradient(closest-side,rgba(8,11,24,.55),transparent)}
 .roller::after{content:"";position:absolute;inset:0;background:url(/img/roller.webp) 0 0/100% 100% no-repeat;pointer-events:none}
 .win{position:absolute;left:7%;top:9.3%;right:11.7%;bottom:18.1%;overflow:hidden;background:#F3EBDD;cursor:zoom-in}
 .win::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -168,12 +166,30 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .bench,.bin{flex:none;background:0 0/100% 100% no-repeat;margin-bottom:-.6cqh}
 .bench{height:30cqh;width:calc(30cqh * 2.393);background-image:url(/img/bench.webp)}
 .bin{height:31cqh;width:calc(31cqh * .588);background-image:url(/img/bin.webp)}
-.bench::after,.bin::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-2.4cqh;height:5cqh;z-index:-1;background:radial-gradient(closest-side,rgba(8,11,24,.5),transparent)}
-/* someone waiting on the platform (Tan: small figures in the stations). They stand where nothing is written. */
-.waiting{flex:none;height:54cqh;background:0 0/100% 100% no-repeat;margin-bottom:-.4cqh}
-.waiting.dog{width:calc(54cqh * .5047);background-image:url(/img/fig_dog.webp)}
-.waiting.cat{height:50cqh;width:calc(50cqh * .4146);background-image:url(/img/fig_cat.webp)}
-.waiting::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1.6cqh;height:3.6cqh;z-index:-1;background:radial-gradient(closest-side,rgba(8,11,24,.5),transparent)}
+/* The shadow of a thing that stands on the platform (Tan: they need shadows). The tubes hang overhead, a little behind,
+   so the shadow is a pool under the thing, pulled a little towards us: dark where the thing meets the floor, soft outside. */
+.bench::after,.bin::after,.kiosk::before,.roller::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:var(--sh-l,-5%);right:var(--sh-l,-5%);
+  bottom:calc(var(--sh-h,6cqh) * -.62);height:var(--sh-h,6cqh);
+  background:radial-gradient(closest-side,rgba(9,11,26,.8) 0 30%,rgba(9,11,26,.52) 62%,rgba(9,11,26,.2) 84%,transparent 100%)}
+.bench{--sh-l:-4%;--sh-h:7.4cqh}
+.bin{--sh-l:-38%;--sh-h:6.2cqh}
+.kiosk,.roller{--sh-l:-15%;--sh-h:7.4cqh}
+/* Someone waiting on a bench (Tan: standing they looked out of place; "they could sit on a bench", "they should move
+   a little"). The figure is a child of its bench. --seat is the middle of the seat it sits on (the bench drawing has
+   four: 13.9%, 37.8%, 62.2% and 86.6% of its width); --cx is where the hips are in the figure's own drawing, so the
+   hips come down on that seat; --tall is chosen so the underside of the thighs lies on the seat with the shoes on the
+   floor. It breathes, and it blinks (life.ts; the lids are placed from the drawing, in parts of its box). */
+.sitter{position:absolute;left:var(--seat);bottom:-1.5%;height:var(--tall);aspect-ratio:var(--ar);translate:calc(-1 * var(--cx)) 0;
+  background:0 0/100% 100% no-repeat;transform-origin:50% 100%;animation:breathe 3.8s ease-in-out infinite alternate}
+.sitter.dog{--tall:130%;--ar:.7996;--cx:41%;background-image:url(/img/sit_dog.webp)}
+.sitter.cat{--tall:140%;--ar:.621;--cx:37%;background-image:url(/img/sit_cat.webp);animation-duration:4.7s}
+@keyframes breathe{from{scale:1 1}to{scale:1 1.013}}
+.sitter.dog .eyelid{left:41.3%;top:7.84%;width:6.32%;height:5.18%;background:#EECDA0;border:max(1.5px,.24cqh) solid #17120F}
+.sitter.dog .eyelid.r{left:52.25%;top:6.95%;width:3.72%;height:4.55%}
+.sitter.cat .eyelid{left:21.7%;top:13.2%;width:12.6%;height:5.9%;background:#8D8880;rotate:-9deg}
+.sitter.cat .eyelid.r{left:40.5%;top:11.7%;rotate:-6deg}
+.sitter.cat .eyelid::after{top:26%;border-bottom-width:max(1.5px,.34cqh)}
+@media (prefers-reduced-motion:reduce){.sitter{animation:none}}
 
 /* ---------- the plate on the tunnel wall at the start: one line, large, in italics ---------- */
 .plate .face{padding:4.4cqh 5cqh 5cqh;text-align:center}

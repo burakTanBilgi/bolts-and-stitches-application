@@ -139,8 +139,8 @@ try {
   const life = JSON.parse(await run(`JSON.stringify({frames:[...window.__seen.frames],blinks:window.__seen.blinks})`));
   say(life.frames.length >= 2, 'the fish moves (a page turns or a foot taps)', life.frames.map(f => f.split('/').pop()).join(' '));
   const gaps = life.blinks.map(b => b.slice(1).map((t, i) => t - b[i]));
-  say(life.blinks.length === 2 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
-    'both passengers blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
+  say(life.blinks.length >= 6 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
+    'the two passengers and the two on the benches blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
 
   // 6c. every word on a panel is on its panel. A panel is a board, an ad or a poster (.face). A word that hangs out of
   //     it, or that a clipping panel has cut away, is a fault: on 21 Dec a class name used twice pushed the three ads'

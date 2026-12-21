@@ -80,4 +80,4 @@
 .far > *,.mid > *,.near > *{position:absolute;left:calc(50% + var(--at,0) * 1cqw)}
 .far > *{top:calc(var(--top,25) * 1cqh)}
 .near > *{top:calc(var(--top,16) * 1cqh)}
-.mid > *{bottom:4.4cqh}
+.mid > *{bottom:7.4cqh}                  /* they stand on the platform, far enough in for their shadow to be seen under them */
