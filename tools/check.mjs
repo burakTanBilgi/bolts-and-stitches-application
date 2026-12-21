@@ -139,24 +139,31 @@ try {
   const life = JSON.parse(await run(`JSON.stringify({frames:[...window.__seen.frames],blinks:window.__seen.blinks})`));
   say(life.frames.length >= 2, 'the fish moves (a page turns or a foot taps)', life.frames.map(f => f.split('/').pop()).join(' '));
   const gaps = life.blinks.map(b => b.slice(1).map((t, i) => t - b[i]));
-  say(life.blinks.length >= 6 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
-    'the two passengers and the two on the benches blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
+  say(life.blinks.length >= 8 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
+    'the two passengers and the three awake on the benches blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
 
   // 6b1. every character has a blinking rhythm of its own (Tan, 19:49: at different intervals): no two faces share one
   const rhythms = JSON.parse(await run(`JSON.stringify([...new Set([...document.querySelectorAll('.eyelid')].map(l=>l.parentElement))].map(f=>[...f.children].find(c=>c.classList.contains('eyelid')).dataset.blink||''))`));
-  say(rhythms.length >= 4 && rhythms.every(r => r) && new Set(rhythms).size === rhythms.length, 'each character blinks in a rhythm of its own', rhythms.join(' | '));
+  say(rhythms.length >= 5 && rhythms.every(r => r) && new Set(rhythms).size === rhythms.length, 'each character blinks in a rhythm of its own', rhythms.join(' | '));
 
-  // 6b2. the two on the benches breathe: at their bench the drawn height of each changes by itself, a little
-  //      (more than a fifth of a pixel, less than 3 %), and both are fully inside the window when the train rests there
-  for (const [who, x] of [['dog', 17.598], ['cat', 37.098]]) {
+  // 6b2. those on the benches, one at each station, live: at its bench the drawn height of each changes by itself, a
+  //      little (it breathes: more than a fifth of a pixel, less than `most` of its height), it is whole inside the
+  //      window when the train rests there, and who has an act (Tan, 19:49: who sits shows a movement) is seen in it
+  //      within 15 s, with the act's own drawing loaded and shown, and comes back out of it
+  for (const [who, x, most] of [['dog', 17.598, 0.03], ['cat', 37.098, 0.03], ['frog', 47.798, 0.03], ['bear', 53.448, 0.045]]) {
     await goto('#x=' + x, 3200);
     const b = JSON.parse(await run(`(async()=>{const e=document.querySelector('.sitter.${who}'),g=document.querySelector('.glass');if(!e||!g)return 'null';
-      const hs=[];for(let i=0;i<40;i++){hs.push(e.getBoundingClientRect().height);await new Promise(r=>setTimeout(r,150))}
+      const hs=[],has=!!e.dataset.act;let acted=0,drawn=0,back=false;
+      for(let i=0;i<100;i++){hs.push(e.getBoundingClientRect().height);
+        if(e.classList.contains('act')){acted++;if(getComputedStyle(e).backgroundImage.includes(e.dataset.act.split(',')[0]))drawn++}else if(acted)back=true;
+        if(i>=40&&(!has||back))break;await new Promise(r=>setTimeout(r,150))}
       const r=e.getBoundingClientRect(),w=g.getBoundingClientRect();
-      return JSON.stringify({min:Math.min(...hs),max:Math.max(...hs),inside:r.left>=w.left&&r.right<=w.right&&r.top>=w.top,shown:r.width>0})})()`));
+      return JSON.stringify({min:Math.min(...hs),max:Math.max(...hs),inside:r.left>=w.left&&r.right<=w.right&&r.top>=w.top,shown:r.width>0,has,acted,drawn,back,secs:hs.length*0.15})})()`));
     const d = b ? b.max - b.min : 0;
-    say(!!b && b.shown && b.inside && d > 0.2 && d < b.max * 0.03, `the ${who} on the bench breathes and is whole in the window`,
-      b ? `height ${b.min.toFixed(1)} to ${b.max.toFixed(1)} px over 6 s${b.inside ? '' : ', NOT inside the window'}` : 'not found');
+    say(!!b && b.shown && b.inside && d > 0.2 && d < b.max * most, `the ${who} on the bench breathes and is whole in the window`,
+      b ? `height ${b.min.toFixed(1)} to ${b.max.toFixed(1)} px over ${b.secs.toFixed(0)} s${b.inside ? '' : ', NOT inside the window'}` : 'not found');
+    if (b && b.has) say(b.acted > 0 && b.drawn === b.acted && b.back, `the ${who} does something by itself, in a drawing of its own`,
+      `seen in its act ${b.acted} times in ${b.secs.toFixed(0)} s, its act drawing shown ${b.drawn} of them${b.back ? '' : ', did NOT come back'}`);
   }
 
   // 6c. every word on a panel is on its panel. A panel is a board, an ad or a poster (.face). A word that hangs out of

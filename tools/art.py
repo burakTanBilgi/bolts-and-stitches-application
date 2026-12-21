@@ -368,26 +368,39 @@ def opened(im, boxes, dark=70, rim=10):
     return im
 
 
-def sitter(name, source, width, top=1.06, bottom=0.8, dye=None, see=None):
+def sitter(name, source, width, top=1.06, bottom=0.8, dye=None, see=None, act=None, act_box=None):
     """Someone who sits on a platform bench (Tan: standing they looked out of place; they could sit on a bench). The tubes
     hang overhead, so the figure is lit from above: full light on the head and shoulders, less and less down to the shoes,
-    and a little of the station's warm light over all of it."""
-    im = cut(source)
-    box = im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()
-    im = im.crop(box)
-    if dye:
-        im = dyed(im, *dye)
-    if see:
-        im = opened(im, see)
-    w, h = im.size
-    ramp = Image.new('L', (1, h))
-    ramp.putdata([round(255 * min(1, (top + (bottom - top) * (y / h) ** 1.25) / top)) for y in range(h)])
-    shade = ramp.resize((w, h))
-    r, g, b, a = im.split()
-    lit = Image.merge('RGB', [ImageChops.multiply(c, shade).point(lambda v, k=k: min(255, round(v * top * k))) for c, k in ((r, 1.0), (g, 0.975), (b, 0.93))])
-    lit.putalpha(a)
-    save(lit, name, width, 92)
-    print(f'{name}.webp aspect {w / h:.4f}, cut from {box} of the drawing')
+    and a little of the station's warm light over all of it.
+    `act`: a second drawing of the same figure doing something (Tan: who sits shows a movement). Both are cut from the
+    same box, so one lies exactly on the other when the page swaps them. `act_box` (parts of that box): only inside it
+    is the second drawing used; outside it the first stays, so what does not move does not flicker."""
+    drawings = {'': cut(source)}
+    if act:
+        drawings['_act'] = cut(act)
+    boxes = [im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox() for im in drawings.values()]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    if act and act_box:
+        w, h = box[2] - box[0], box[3] - box[1]
+        part = (box[0] + round(act_box[0] * w), box[1] + round(act_box[1] * h), box[0] + round(act_box[2] * w), box[1] + round(act_box[3] * h))
+        moved = drawings[''].copy()
+        moved.paste(drawings['_act'].crop(part), part)
+        drawings['_act'] = moved
+    for suffix, im in drawings.items():
+        im = im.crop(box)
+        if dye:
+            im = dyed(im, *dye)
+        if see:
+            im = opened(im, see)
+        w, h = im.size
+        ramp = Image.new('L', (1, h))
+        ramp.putdata([round(255 * min(1, (top + (bottom - top) * (y / h) ** 1.25) / top)) for y in range(h)])
+        shade = ramp.resize((w, h))
+        r, g, b, a = im.split()
+        lit = Image.merge('RGB', [ImageChops.multiply(c, shade).point(lambda v, k=k: min(255, round(v * top * k))) for c, k in ((r, 1.0), (g, 0.975), (b, 0.93))])
+        lit.putalpha(a)
+        save(lit, name + suffix, width, 92)
+    print(f'{name}.webp aspect {w / h:.4f}, cut from {box} of the drawing; own boxes {boxes}')
 
 
 reader()
@@ -395,8 +408,14 @@ animal('pigeon', 'v2/pigeon2.png', 420)
 animal('mouse', 'v2/mouse2.png', 320)
 # people waiting on the platforms (Tan: small figures in the stations). They sit on the benches. The standing drawings
 # (figure_1 to figure_4) are kept in the art folder, not used.
-sitter('sit_dog', 'v2/sit_dog.png', 560, see=[(0.31, 0.545, 0.51, 0.80)])
-sitter('sit_cat', 'v2/sit_cat.png', 520, dye=(18, 42, 148, 0.5, 0.8, [(0, 0.2, 1, 1), (0.55, 0.14, 1, 0.2)]))     # the hoodie: steel blue, not the seats' yellow; the eyes stay yellow
+# The four who wait on the benches, one at each station (Tan, 19:49: not the same characters at every station), each
+# doing something: the dog looks along the platform and checks his watch, the cat nods to its music, the frog sips
+# coffee, the bear has fallen asleep. (sit_dog.png and sit_cat.png, the first drawings without an act, stay as sources.)
+sitter('sit_dog', 'v2/sit_dog2.png', 560, act='v2/sit_dog2_act.png', act_box=(0, 0, 1, 0.42), see=[(0.30, 0.545, 0.53, 0.81)])
+sitter('sit_frog', 'v2/sit_frog.png', 560, act='v2/sit_frog_act.png')
+sitter('sit_bear', 'v2/sit_bear.png', 620)
+sitter('sit_cat', 'v2/sit_cat2.png', 520, act='v2/sit_cat2_act.png', act_box=(0, 0, 1, 0.36),
+       dye=(18, 42, 148, 0.5, 0.8, [(0, 0.2, 1, 1), (0.55, 0.14, 1, 0.2)]))     # the hoodie: steel blue, not the seats' yellow; the eyes stay yellow
 
 
 # ---- the pictures on the advertisements (tunnel 1) and the film poster (station 4) ------------------------------------

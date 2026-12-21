@@ -178,18 +178,40 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
    a little"). The figure is a child of its bench. --seat is the middle of the seat it sits on (the bench drawing has
    four: 13.9%, 37.8%, 62.2% and 86.6% of its width); --cx is where the hips are in the figure's own drawing, so the
    hips come down on that seat; --tall is chosen so the underside of the thighs lies on the seat with the shoes on the
-   floor. It breathes, and it blinks (life.ts; the lids are placed from the drawing, in parts of its box). */
+   floor (a short-legged one sits at the seat's front edge: its thighs come a little lower). It breathes, and it blinks
+   (life.ts; the lids are placed from the drawing, in parts of its box). */
 .sitter{position:absolute;left:var(--seat);bottom:-1.5%;height:var(--tall);aspect-ratio:var(--ar);translate:calc(-1 * var(--cx)) 0;
   background:0 0/100% 100% no-repeat;transform-origin:50% 100%;animation:breathe 3.8s ease-in-out infinite alternate}
-.sitter.dog{--tall:130%;--ar:.7996;--cx:41%;background-image:url(/img/sit_dog.webp)}
-.sitter.cat{--tall:140%;--ar:.621;--cx:37%;background-image:url(/img/sit_cat.webp);animation-duration:4.7s}
+.sitter.dog{--tall:133%;--ar:.8135;--cx:42%;background-image:url(/img/sit_dog.webp)}
+.sitter.cat{--tall:140%;--ar:.6203;--cx:37%;background-image:url(/img/sit_cat.webp);animation-duration:4.7s}
+.sitter.frog{--tall:153%;--ar:.7882;--cx:36%;background-image:url(/img/sit_frog.webp);animation-duration:4.2s}
+.sitter.bear{--tall:166%;--ar:.651;--cx:49%;background-image:url(/img/sit_bear.webp);animation:snore 5.4s ease-in-out infinite alternate}
 @keyframes breathe{from{scale:1 1}to{scale:1 1.013}}
-.sitter.dog .eyelid{left:41.3%;top:7.84%;width:6.32%;height:5.18%;background:#EECDA0;border:max(1.5px,.24cqh) solid #17120F}
-.sitter.dog .eyelid.r{left:52.25%;top:6.95%;width:3.72%;height:4.55%}
+@keyframes snore{from{scale:1 1}to{scale:1.012 1.03}}                      /* asleep: slower and deeper */
+/* Each of them does something (Tan, 19:49). The second drawing of the figure, in the act, takes the place of the first
+   for a moment (life.ts sets --act and the class); while it shows, the lids of the first drawing stay away. */
+.sitter.act{background-image:var(--act)}
+.sitter.act .eyelid{display:none}
+.sitter.dog .eyelid{left:49.6%;top:4.4%;width:7.8%;height:6.3%;background:#EECCA1;border:max(1.5px,.24cqh) solid #17120F}
+.sitter.dog .eyelid.r{left:57.4%;top:3.9%;width:3.3%;height:3.7%;border:0}      /* the far eye, a few pixels: with a rim it read as a monocle */
 .sitter.cat .eyelid{left:21.7%;top:13.2%;width:12.6%;height:5.9%;background:#8D8880;rotate:-9deg}
 .sitter.cat .eyelid.r{left:40.5%;top:11.7%;rotate:-6deg}
 .sitter.cat .eyelid::after{top:26%;border-bottom-width:max(1.5px,.34cqh)}
-@media (prefers-reduced-motion:reduce){.sitter{animation:none}}
+.sitter.frog .eyelid{left:26.6%;top:1.8%;width:9.4%;height:7.5%;background:#7CA553;border:max(1.5px,.24cqh) solid #17120F}
+.sitter.frog .eyelid.r{left:49.6%;top:.9%}
+/* the cat listens to music: notes rise from its headphones, one after the other */
+.tune{position:absolute;left:60%;top:3%;width:9%;aspect-ratio:26/34;pointer-events:none;opacity:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'%3E%3Cg fill='%2317120F' stroke='%23F4E9D0' stroke-width='2' stroke-linejoin='round' paint-order='stroke'%3E%3Cpath d='M12 6h2.6v20H12z'/%3E%3Cpath d='M13 5c2 5.5 9.5 5.5 8.6 14-1.4-4.6-5.4-5.6-7.4-6.4z'/%3E%3Cellipse cx='9' cy='26.5' rx='6' ry='4.4' transform='rotate(-18 9 26.5)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:tune 3.6s ease-out infinite}
+.tune.b{left:3%;top:7%;width:7.5%;animation-delay:1.8s;animation-name:tune-b}
+@keyframes tune{0%{opacity:0;translate:0 0;rotate:-10deg}14%{opacity:1}70%{opacity:.9}100%{opacity:0;translate:90% -190%;rotate:16deg}}
+@keyframes tune-b{0%{opacity:0;translate:0 0;rotate:8deg}14%{opacity:1}70%{opacity:.9}100%{opacity:0;translate:-110% -170%;rotate:-14deg}}
+/* the bear sleeps: a z leaves its cap now and then */
+.zz{position:absolute;left:60%;top:6%;pointer-events:none;opacity:0;font:italic 800 3.4cqh/1 Figtree,system-ui,sans-serif;color:#17120F;
+  text-shadow:0 0 .35cqh #F4E9D0,0 0 .35cqh #F4E9D0,0 0 .2cqh #F4E9D0;animation:zz 5.4s ease-out infinite}
+.zz.b{animation-delay:1.8s}
+.zz.c{animation-delay:3.6s}
+@keyframes zz{0%{opacity:0;translate:0 0;scale:.55}18%{opacity:1}75%{opacity:.85}100%{opacity:0;translate:170% -330%;scale:1.5}}
+@media (prefers-reduced-motion:reduce){.sitter,.tune,.zz{animation:none}}
 
 /* ---------- the plate on the tunnel wall at the start: one line, large, in italics ---------- */
 .plate .face{padding:4.4cqh 5cqh 5cqh;text-align:center}

@@ -3,6 +3,7 @@
      films    a video plays only while it can be seen
      reader   the fish on the seat turns a page now and then, and taps a foot
      blinks   the passengers blink, each in its own time
+     acts     those who sit on the platform benches do something now and then
      bigview  a screen's picture, film or clip opens large when clicked; Escape or a click closes it */
 import { view } from './ride';
 
@@ -69,6 +70,35 @@ function blinks() {
   });
 }
 
+/* Those who sit on the benches do something (Tan, 19:49: who sits at a station shows a movement; one could listen to
+   music). A sitter has a second drawing of itself in the act: checking a watch, nodding to a song, sipping coffee.
+   data-act="picture,hold,from,to,times": the second drawing, how long it is held, the shortest and the longest wait to
+   the next time (ms), and how many times in a row it comes (a nod comes in fours). The class .act shows it.
+   ?act in the address holds everyone in the act: only for checking by eye that the two drawings lie on each other. */
+function acts() {
+  const held = location.search.includes('act');
+  if (view.calm && !held) return;
+  document.querySelectorAll<HTMLElement>('.sitter[data-act]').forEach(who => {
+    const [picture, ...n] = who.dataset.act!.split(',');
+    const [hold, from, to, times] = n.map(Number);
+    who.style.setProperty('--act', `url(${picture})`);
+    if (held) { who.classList.add('act'); return; }
+    const wait = () => from + Math.random() * (to - from);
+    let drawing: HTMLImageElement | undefined;
+    const act = (left: number) => {
+      if (!who.offsetParent) { setTimeout(() => act(times), wait()); return; }     // its part of the line is switched off
+      if (!drawing) { drawing = new Image(); drawing.src = picture; }              // fetched when its station first shows
+      if (!drawing.complete || !drawing.naturalWidth) { setTimeout(() => act(times), 400); return; }   // never swap to a drawing that is not there
+      who.classList.add('act');
+      setTimeout(() => {
+        who.classList.remove('act');
+        setTimeout(() => act(left > 1 ? left - 1 : times), left > 1 ? hold : wait());
+      }, hold);
+    };
+    setTimeout(() => act(times), 1200 + Math.random() * from);
+  });
+}
+
 /* The opening film is a small page of its own, 400 x 640: it is scaled to the screen that shows it. A screen has no
    size while its part of the line is switched off, so each screen is watched and the film fitted when it gets one. */
 function fitFilms() {
@@ -126,5 +156,5 @@ function bigview() {
 }
 
 export function startLife() {
-  rollers(); films(); bigview(); fitFilms(); reader(); blinks();
+  rollers(); films(); bigview(); fitFilms(); reader(); blinks(); acts();
 }
