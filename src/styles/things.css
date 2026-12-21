@@ -169,6 +169,11 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .bench{height:30cqh;width:calc(30cqh * 2.393);background-image:url(/img/bench.webp)}
 .bin{height:31cqh;width:calc(31cqh * .588);background-image:url(/img/bin.webp)}
 .bench::after,.bin::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-2.4cqh;height:5cqh;z-index:-1;background:radial-gradient(closest-side,rgba(8,11,24,.5),transparent)}
+/* someone waiting on the platform (Tan: small figures in the stations). They stand where nothing is written. */
+.who{flex:none;height:54cqh;background:0 0/100% 100% no-repeat;margin-bottom:-.4cqh}
+.who.dog{width:calc(54cqh * .5047);background-image:url(/img/fig_dog.webp)}
+.who.cat{height:50cqh;width:calc(50cqh * .4146);background-image:url(/img/fig_cat.webp)}
+.who::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1.6cqh;height:3.6cqh;z-index:-1;background:radial-gradient(closest-side,rgba(8,11,24,.5),transparent)}
 
 /* ---------- the plate on the tunnel wall at the start: one line, large, in italics ---------- */
 .plate .face{padding:4.4cqh 5cqh 5cqh;text-align:center}
