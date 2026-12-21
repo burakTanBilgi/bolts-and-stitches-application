@@ -43,22 +43,36 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .sign b{display:block;font:800 max(calc(20 * var(--u)),6.6cqh)/1.05 var(--font);letter-spacing:.01em}
 .sign span{display:block;margin-top:.6cqh;font:500 var(--t-s)/1.2 var(--font);color:#C6CFE4}
 
-/* ---------- a line of the job post, stamped ---------- */
-.ticket{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.6cqh;width:var(--w,44cqh);padding:1.6cqh 2cqh 1.6cqh 1.6cqh;
-  background:#fff;color:var(--ink);rotate:var(--tilt,-3deg);border:max(2px,.6cqh) solid var(--ink);border-radius:1.6cqh 1.6cqh 5cqh 1.6cqh;
-  box-shadow:.7cqh .9cqh 0 rgba(10,14,30,.4)}
-.ticket::after{content:"";position:absolute;right:-.6cqh;bottom:-.6cqh;width:5cqh;height:5cqh;border-radius:4.4cqh 0 1.2cqh 0;                 /* the corner that has come unstuck */
-  background:linear-gradient(135deg,#D9DEE9 0 50%,transparent 50%);border-left:max(2px,.6cqh) solid var(--ink);border-top:max(2px,.6cqh) solid var(--ink)}
-.ticket .tick{width:9cqh;height:9cqh;rotate:-8deg}
-.ticket .tick circle{fill:var(--green);stroke:var(--ink);stroke-width:4}
-.ticket .tick path{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
-.ticket small{display:block;font:italic 600 var(--t-s)/1.1 var(--font);color:#4A5470;margin-bottom:.4cqh}
-.ticket p{margin:0;font:900 max(calc(12.5 * var(--u)),3.5cqh)/1.08 var(--font);letter-spacing:-.015em}
-.ticket .pips{display:flex;align-items:center;gap:.7cqh;margin-top:.9cqh}
-.ticket .pips i{width:1.9cqh;height:1.9cqh;border:max(1.5px,.4cqh) solid var(--ink);border-radius:.4cqh}
-.ticket .pips i.on{background:var(--green)}
-.ticket .pips b{margin-left:.6cqh;font:700 var(--t-s)/1 var(--font);color:#4A5470}
-.bb > .ticket{position:absolute;right:-3.4cqh;top:calc(100% - 3cqh);z-index:4}   /* stuck over the board's lower right corner (the lower left is where a passenger's head can be) */
+/* ---------- a line of the job post: one sticker, the same every time ----------
+   A printed card: dark ground with grain, one colour, dots of a coarse print, thin frames. The tick is the picture and
+   breaks out of its frame. The dots below count the lines shown so far. A cream edge and a lifted corner make it a sticker. */
+.ticket{--acc:#F2C12E;--gnd:#17141F;--pap:#F6EAD0;
+  flex:none;display:grid;grid-template-columns:14.6cqh minmax(0,1fr);grid-template-rows:1fr auto;gap:1.3cqh 2cqh;box-sizing:border-box;
+  width:56cqh;min-height:20cqh;padding:1.5cqh 2.2cqh 1.4cqh 1.6cqh;color:var(--pap);background:var(--gnd);
+  border:.8cqh solid var(--pap);border-radius:1.5cqh 1.5cqh 5.2cqh 1.5cqh;rotate:var(--tilt,-3deg);
+  box-shadow:0 0 0 max(1px,.3cqh) var(--ink),.7cqh 1cqh 0 rgba(10,14,30,.42)}
+.ticket::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;opacity:.6;      /* the grain of a cheap print */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/22cqh 22cqh}
+.ticket::after{content:"";position:absolute;right:-.8cqh;bottom:-.8cqh;width:5.2cqh;height:5.2cqh;border-radius:4.6cqh 0 1.2cqh 0;                /* the corner that has come unstuck: the sticker's back */
+  background:linear-gradient(135deg,#DCCFB0 0 50%,transparent 50%);box-shadow:inset max(1px,.3cqh) max(1px,.3cqh) 0 rgba(22,27,46,.55)}
+.ticket .art{position:relative;grid-row:1;align-self:stretch;border:max(1px,.3cqh) solid var(--pap)}
+.ticket .art::before{content:"";position:absolute;inset:0;background:var(--acc);clip-path:polygon(0 30%,34% 12%,46% 26%,100% 0,100% 100%,0 100%)}      /* the colour, cut at an angle */
+.ticket .art::after{content:"";position:absolute;inset:0;clip-path:polygon(0 30%,34% 12%,46% 26%,100% 0,100% 100%,0 100%);                       /* print dots, coarser towards the lower left */
+  background:radial-gradient(circle,var(--gnd) 0 44%,transparent 47%) 0 0/1.15cqh 1.15cqh;
+  -webkit-mask:linear-gradient(35deg,#000 0,rgba(0,0,0,.5) 42%,rgba(0,0,0,.16) 100%);mask:linear-gradient(35deg,#000 0,rgba(0,0,0,.5) 42%,rgba(0,0,0,.16) 100%)}
+.ticket .art svg{position:absolute;z-index:1;left:-8%;top:-26%;width:128%;height:128%;overflow:visible;rotate:-4deg}
+.ticket .art path{fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.ticket .art .edge{stroke:var(--pap);stroke-width:25}
+.ticket .art .mark{stroke:var(--gnd);stroke-width:17}
+.ticket .say{grid-row:1;align-self:center;min-width:0}
+.ticket small{display:inline-block;padding:.3cqh 1cqh .4cqh;border:max(1px,.3cqh) solid rgba(246,234,208,.75);font:italic 600 max(calc(9.5 * var(--u)),2.3cqh)/1.1 var(--font);color:var(--pap)}
+.ticket p{margin:1cqh 0 0;font:900 max(calc(12.5 * var(--u)),3.5cqh)/1.06 var(--font);letter-spacing:-.012em;text-wrap:balance;color:var(--pap)}
+.ticket .pips{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;gap:1cqh}
+.ticket .pips i{flex:none;width:2.1cqh;height:2.1cqh;border-radius:50%;border:max(1.5px,.4cqh) solid var(--acc);box-sizing:border-box}
+.ticket .pips i.on{background:var(--acc)}
+.ticket .pips b{margin-left:.5cqh;font:800 max(calc(9.5 * var(--u)),2.3cqh)/1 var(--font);color:var(--acc)}
+.ticket .pips::after{content:"";flex:1;height:max(1px,.3cqh);margin-right:3.4cqh;background:rgba(246,234,208,.5)}
+.bb > .ticket{position:absolute;right:-3.4cqh;top:calc(100% - 2cqh);z-index:4}   /* stuck over the board's lower right corner (the lower left is where a passenger's head can be) */
 
 /* ---------- a floor-standing screen ---------- */
 /* The totem is an ink drawing (kiosk.webp, tools/art.py) with its screen cut out; what it shows lies under it.
@@ -258,7 +272,6 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .ad.erp .face{height:50cqh}
 .ad.erp h3{font-size:10.6cqh;margin-bottom:.6cqh}
 .ad.erp .say{max-width:98cqh;margin-top:0}
-.ad.erp > .ticket{left:calc(67% - 27cqh);top:-1.6cqh;--w:40cqh}     /* on the poster itself, beside its headline, over the picture's empty corner */
 .ad.erp .sub{margin:0 0 1.2cqh;font:900 3.9cqh/1 var(--font);letter-spacing:-.02em;color:#E4573D;white-space:nowrap}
 .ad.erp .hero{background:#EDBB3C;border-left:max(2px,.6cqh) solid var(--type)}
 .ad.erp .hero img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}

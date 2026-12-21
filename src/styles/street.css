@@ -35,7 +35,6 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}
 .small .postit p{text-indent:0}
 .small .postit p + p{margin-top:.7em}
 html.tight .ride{height:0 !important;overflow:hidden}          /* not display:none: proto.js still measures the car to know when the window is large enough again */
-html.tight .plain{display:none}
 html.tight .small{display:grid}
 
 /* ---------- motion: everything stepped ---------- */

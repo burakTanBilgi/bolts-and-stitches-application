@@ -1,0 +1,85 @@
+---
+// The page once more as plain text in reading order. It is not shown on screen (see .plain in base.css): the page
+// itself is a picture you ride through, and a screen reader or a program that reads the page would have to piece the
+// story together from layers. This gives them the same facts, straight. Nothing here is absent from the visible page,
+// and nothing here is addressed to the reader's software.
+// Keep it in step with the sections in components/line/: the numbers come from content/facts.ts, the sentences are
+// repeated here by hand.
+import { facts, releases, lab, tracked, courses, asked } from '../content/facts';
+const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
+---
+<article class="plain" id="plain" aria-label="This page as plain text">
+  <h1>Burak Tan Bilgi: application page for the Product Specialist role at Dream Games</h1>
+  <p>This is a personal page that goes with a job application. It is written to Dream Games. It is not made or endorsed by Dream Games. On screen it is a ride in a metro car: the window shows tunnels and four stations. The same content follows as plain text.</p>
+  <p>Hello Dream Games, this is a page I made to go with my application, to show who I am. I made it to show, in my own way, what I did to understand the job before applying, and the experience I had before that.</p>
+
+  <h2>What I did for your application</h2>
+  <p>Before applying I made three things: a game, a lab that reads how it is played, and changes that came from what players said.</p>
+
+  <h2>Station 1: the game, Bolts &amp; Stitches</h2>
+  <p>Bolts &amp; Stitches is a phone and web game where you repair robot patients. It is made with Godot 4.5.1.</p>
+  <p>Since {facts.since}: {facts.commits} commits and {facts.tags} tagged releases. The last releases:</p>
+  <ul>{releases.map(r => <li>{r.tag}: {r.what} ({r.state === 'live' ? 'live on the public web game' : 'ready: built, waiting to be tried on a phone, not live'})</li>)}</ul>
+  <p>In my plan I was going to be done with this application, and the work I put into it, in a week. But I got hooked and it took me a month to get it ready. (Even this page was supposed to be a generic page, 30 min of work.)</p>
+  <h3>How the code is laid out</h3>
+  <p>A finger's touch goes to room/, the hub that runs one patient at a time. The room asks rules/ what a move does. Patients come from levels: plain text files, hand-made and random. The room hands over to pages/ (clinic, belt, shop, mail, scores), to state/ (progress, saves) and to net/ (web only: play data to the lab). bots/ play all of it.</p>
+  <h3>How it was written</h3>
+  <p>I did not type this code by hand. I directed AI agents and held them to rules: small parts, each doing one thing; plain text in and out (every patient is a text file); easy to unplug (nothing that cannot be replaced). These are UNIX-like principles, with the patterns from CTIS 417, Software Design Patterns. One pattern as it is in the game, Observer: the rules only say what happened (rules/operation.gd emits the signal "jolted"), the room decides what to show (room/surgery.gd connects to it and shakes the screen).</p>
+  <h3>Bottle caps are the money</h3>
+  <p>Caps are worth 1, 2, 3, 5, 8, 13, 21. On the page there is a mug to shake: the caps fall as they do in the game, and the same seed always gives the same mug. (It is made for the web, but it is the same system.)</p>
+  <h3>Hand-made and random</h3>
+  <p>In the lessons every patient is made by hand. In the emergency room patients are made at random. The robot of the day is the same for everyone. Before every change, three bots play the real game: a beginner, a careless one, and one that follows the arrows. The web game goes online only if they pass.</p>
+  <h3>Why Godot, not Unity?</h3>
+  <p>I made this to show with a job application, but the hardware I had could not carry Unity. Three laptops: Tilki (the assistant: research and secretary, 7.8 GB RAM), Mamut (the game was built here: ASUS VivoBook, i7-1165G7, no graphics card, 8 GB RAM, one heavy job at a time), Caretta (runs the bot tests since 26 November: MacBook Air, 2013, 4 GB RAM).</p>
+  <h3>The legal side</h3>
+  <p>I got to take a small look at the legal side. 8 privacy notices written, 7 published (v0.13.2 to v0.17), in Turkish and English. The questions were researched with an AI research assistant under KVKK, the Turkish data protection law. Research, not legal advice.</p>
+  <p>The job post asks for: {asked[0]}. Shown at this station.</p>
+
+  <h2>Before the game: two internships, one team project, four years of courses</h2>
+  <ul>
+    <li>Brew Games, Game Developer intern, Ankara, June to July 2024, 20 days. I designed a ball-merge puzzle in Unity: obstacles, a tutorial, a menu. Then I tried a grapple ability: launch, pull, swing, rope. <a href={gh('Ball-Game')}>Ball-Game on GitHub</a>, <a href={gh('GrappleProject')}>GrappleProject on GitHub</a>.</li>
+    <li>BELSİS, Software Engineer intern, Ankara, January to May 2025. BELSIS Net v2: with the team, I renewed 20-year-old legacy websites (Kendo UI for the screens, Jira for the work). Left unfinished: an AI-assisted map app for the Edremit district, started with a teammate.</li>
+    <li>CustomERP, Bilkent CTIS senior project, 2025 to 2026. Five people, one product, one year. My part: the AI gateway and the planning. This is where I learned to work with people. An award from VC Ally, May 2026. Accepted into the CTIS Startup Studio, one of 7 senior projects that year.</li>
+  </ul>
+  <p>The job post asks for: {asked[1]}. Shown with CustomERP.</p>
+  <p>Bilkent University, CTIS, 2022 to June 2026. Courses:</p>
+  <ul>{[...courses.data, ...courses.build].map(c => <li>{c.code}: <a href={c.href}>{c.name}</a> ({c.why})</li>)}</ul>
+
+  <h2>Station 2: the lab</h2>
+  <p>The game writes down what happens in play. Not who plays. The web game sends play events to a small server. Every night they are pulled into a database on my laptop, and I read them there. As of {lab.pulled}: {lab.players} players, {lab.patients} patients started, {lab.events} events.</p>
+  <p>What is written down:</p>
+  <ul>{tracked.map(t => <li>{t}</li>)}</ul>
+  <p>Not collected: real name, phone number, location, IP address. How it is kept: under a random id, no name; two months at most, then deleted.</p>
+  <h3>What the data says so far</h3>
+  <p>{lab.funnel.map(f => `${f.n} ${f.what}`).join('; ')}. Half of the players are gone by the fourth patient. With {lab.players} players I can see where people stop, not yet why. So the next step is more players and a test, not a guess. Small numbers: {lab.players} players, most of them friends. Enough to find where to look. Not enough to prove anything.</p>
+  <p>{lab.warnings.followed} of {lab.warnings.shown} warnings from the rat were followed. So the warning works. It stays.</p>
+  <h3>Players write letters. Two of them changed the game.</h3>
+  <ul>
+    <li>"The rat talks too much." Four friends told me the same thing: it keeps cutting in. Now an arrow and a glow teach, and the rat waits 21 seconds before it speaks (13 December, commit bd98135).</li>
+    <li>"The wires are hard to hold." The same friends, the same week. Now the wire ends can be grabbed from further away. Not measured yet whether it helped (15 December, commit ce1c89c).</li>
+  </ul>
+  <h3>By invitation</h3>
+  <p>You enter with a code. A code works once. Every doctor gets 3 codes to give away. So I can see how the game spreads: who invited whom, by test id only. {lab.codes.made} codes made, {lab.codes.used} used.</p>
+  <p>The job post asks for: {asked[2]}. Shown at this station.</p>
+
+  <h2>What I've been doing since I graduated?</h2>
+  <p>I had a summer job I worked at for 7 years. Windsurf instructor, Yalıkavak Sailing Club: teaching, safety, working with people, every summer.</p>
+  <p>The job post asks for: {asked[3]}. Shown here.</p>
+
+  <h2>Station 3: other work</h2>
+  <ul>
+    <li>Uruk: a plan to rebuild Aiden, Kimera and Prefrontal as one package, with a small security core in Rust and a written rulebook. Plan only, nothing built.</li>
+    <li>Aiden: my assistant system, AI agents that work together across my laptops. 3,015 + 3,102 tests pass. Private: it holds my own hardware, account and network details.</li>
+    <li>Kimera: a narrow, audited door that lets AI coding agents use idle low-end machines. It ran this game's bot tests on the old MacBook. <a href={gh('Kimera')}>Kimera on GitHub</a>.</li>
+    <li>gesturecore: turns hand-tracking points into clean gesture events (pinches, poses, movements). Gestures are declared as data. <a href={gh('gesturecore')}>gesturecore on GitHub</a>.</li>
+    <li>Doxa: a character profiler with radar and scatter charts of a person's traits. React and Recharts. <a href={gh('Doxa')}>Doxa on GitHub</a>.</li>
+    <li>Hakoniwa: a visual tool for grid layouts with puzzle-tab connectors. Exports JSON or React. <a href={gh('Hakoniwa')}>Hakoniwa on GitHub</a>.</li>
+    <li>Yıldızlar Projesi: a star-map and poster studio in p5.js, made because a friend wanted a star map. <a href={gh('yildizlarProjesi')}>Yıldızlar Projesi on GitHub</a>.</li>
+  </ul>
+
+  <h2>Station 4: coming soon</h2>
+  <p>I wanted to do more. Wanted before applying, not ready, said plainly: lesson 8 (the flashlight and dark rooms); lesson 9 (rust and the spray); the forecast page (designed, not built); score boards with other players; an A/B test (designed, not run); sound and music (the game is silent today). Sound and music: with two friends who make music. We will make it together.</p>
+  <p>Next on the list: split the biggest file further (surgery.gd: 380 KB before this page, 305 KB now); prepare the game's repository to be opened; one shared list of events for the lab, and a funnel for every lesson; a recovery code, for players whose browser loses its data.</p>
+
+  <p>End of the line. Thank you for riding along. Burak Tan Bilgi</p>
+</article>

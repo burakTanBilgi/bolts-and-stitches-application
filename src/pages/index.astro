@@ -19,6 +19,23 @@ import Works from '../components/line/Works.astro';
 import More from '../components/line/More.astro';
 import Soon from '../components/line/Soon.astro';
 import End from '../components/line/End.astro';
+import Plain from '../components/Plain.astro';
+
+// The same facts once more for programs that read pages (search engines, assistants): who wrote the page and what it is about.
+const about = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': '#page', name: 'Burak Tan Bilgi, application page', inLanguage: 'en',
+      description: 'A personal page that goes with an application for the Product Specialist role at Dream Games: a game made for the application, a lab that reads how it is played, earlier work and what is not done yet. Not made or endorsed by Dream Games.',
+      author: { '@id': '#me' }, about: [{ '@id': '#game' }] },
+    { '@type': 'Person', '@id': '#me', name: 'Burak Tan Bilgi', url: 'https://github.com/burakTanBilgi',
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bilkent University', department: 'CTIS' },
+      knowsAbout: ['game development', 'Godot', 'product analytics', 'software design patterns'] },
+    { '@type': 'VideoGame', '@id': '#game', name: 'Bolts & Stitches', author: { '@id': '#me' }, gamePlatform: ['Android', 'Web browser'],
+      description: 'A phone and web game where you repair robot patients. Made with Godot 4.5.1.', softwareVersion: 'v0.40.3 (live)',
+      dateCreated: '2026-11-17' },
+  ],
+};
 ---
 <html lang="en">
   <head>
@@ -26,9 +43,12 @@ import End from '../components/line/End.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Burak Tan Bilgi, application page</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/Figtree.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/img/car.webp" as="image" />
     <link rel="stylesheet" href="/css/capmug.css" />
+    <meta name="description" content="Burak Tan Bilgi's application page for the Product Specialist role at Dream Games: a game made for the application, a lab that reads how it is played, earlier work, and what is not done yet." />
+    <script type="application/ld+json" set:html={JSON.stringify(about)} />
   </head>
   <body>
     <div class="ride" id="ride">
@@ -47,6 +67,7 @@ import End from '../components/line/End.astro';
         <Street />
       </div>
     </div>
+    <Plain />
     <div class="small"><div class="postit"><p><b>Hello.</b> I made this page for a <mark class="g">large screen</mark>.</p><p>I would be glad if you opened it on a computer, in a wide window. <i>Thank you.</i></p></div></div>
     <script>import '../scripts/main.ts';</script>
     <script is:inline src="/js/capmug.js" defer></script>

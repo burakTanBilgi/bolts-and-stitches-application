@@ -1,11 +1,14 @@
 /* The small lives of the page. Each part does one thing:
      rollers  the ad boxes whose posters slide upward, one at a time
      films    a video plays only while it can be seen
+     reader   the fish on the seat turns a page now and then, and taps a foot
+     blinks   the passengers blink, each in its own time
      bigview  a screen's picture, film or clip opens large when clicked; Escape or a click closes it */
 import { view } from './ride';
 
 const ROLL_MS = 3200;
 const PAGE_MS = 130, PAGE_EVERY_MS = 11000, TAP_MS = 190, TAP_EVERY_MS = 4700;
+const BLINK_MS = 140, BLINK_FROM_MS = 1700, BLINK_TO_MS = 7200, BLINK_TWICE = 0.18;
 
 /* The reel holds its posters one under the other; the last repeats the first, so the loop has no seam. */
 function rollers() {
@@ -40,6 +43,24 @@ function reader() {
   };
   setInterval(() => play(['tap', 'rest', 'tap', 'rest'], TAP_MS), TAP_EVERY_MS);
   setInterval(() => play(['lift', 'up', 'fall', 'rest'], PAGE_MS), PAGE_EVERY_MS);
+}
+
+/* Blinking. Each pair of eyes has a lid (.eyelid) that shows for a moment. The wait to the next blink is drawn anew every
+   time (Tan: at changing intervals), and now and then a blink comes twice. Each passenger keeps its own time.
+   ?shut in the address holds every eye closed: only for checking by eye that the lids lie on the eyes. */
+function blinks() {
+  const lids = document.querySelectorAll<HTMLElement>('.eyelid');
+  if (location.search.includes('shut')) { lids.forEach(l => l.classList.add('shut')); return; }
+  if (view.calm) return;
+  lids.forEach(lid => {
+    const blink = () => {
+      lid.classList.add('shut');
+      setTimeout(() => lid.classList.remove('shut'), BLINK_MS);
+      const twice = Math.random() < BLINK_TWICE;
+      setTimeout(blink, twice ? BLINK_MS * 2.4 : BLINK_FROM_MS + Math.random() * (BLINK_TO_MS - BLINK_FROM_MS));
+    };
+    setTimeout(blink, 800 + Math.random() * BLINK_TO_MS);
+  });
 }
 
 /* The opening film is a small page of its own, 400 x 640: it is scaled to the screen that shows it. A screen has no
@@ -99,5 +120,5 @@ function bigview() {
 }
 
 export function startLife() {
-  rollers(); films(); bigview(); fitFilms(); reader();
+  rollers(); films(); bigview(); fitFilms(); reader(); blinks();
 }

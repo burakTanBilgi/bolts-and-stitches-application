@@ -2,7 +2,9 @@
 
     python3 tools/art.py <folder with the drawings> public/img
 
-car.webp      the inside of the car, the window keyed out (magenta -> transparent)
+car.webp      the inside of the car with the hedgehog at the window, the window keyed out (magenta -> transparent)
+y0..y3, yt    the fish reading on the seat by the door, five drawings of one pose
+pigeon, mouse, fig_dog, fig_cat   animals and platform people, cut out
 roller.webp   the ad box, kiosk.webp the screen totem: cut out, their green window keyed out too (its place is printed, for the styles)
 bench.webp, bin.webp, laptop1..3.webp   single things cut out of sheets
 windsurf.webp the graffiti: its near-black wall pushed to black, so "screen" blending leaves only the paint
@@ -73,18 +75,21 @@ def save(im, name, width, quality=88):
     print(f'{name}.webp', im.size)
 
 
-# the car, with the kid at the window
-# car_plate.png: the empty car (the people in it are separate cut-outs). kid1.png is an earlier drawing with a kid
-# at the window; kept, not used (Tan, 21 Dec: the reader on his seat stays, a small child joins at the window's left).
-plate = Image.open(f'{SRC}/car_plate.png').convert('RGB')
-# The third seat has a cup and a newspaper drawn on it. The child kneels at the left end of the window, wherever that is
-# on a screen, so that seat must be free: the empty fifth seat is copied over it (same seat, same light).
-seat = plate.crop((1267, 1046, 1610, 1310)).resize((348, 264), Image.LANCZOS)
-soft = Image.new('L', seat.size, 0)
-soft.paste(255, (5, 0, seat.width - 5, seat.height))
-plate.paste(seat, (587, 1046), soft.filter(ImageFilter.GaussianBlur(3)))
+# the car. v2/car2_plate.png is the empty car in the ink-and-flat-colour look (Tan, 21 Dec: the car and the two
+# passengers are redrawn; one pole, not two; the bench is one piece). v2/car2_plate_hedgehog.png is the same drawing with
+# the small hedgehog kneeling on the third seat, arms on the window ledge. The edit that drew it also redrew a strip of
+# the ledge beside it, a few pixels off. So only the hedgehog is taken from that drawing: where the two drawings differ,
+# and only in the columns its body is in. The earlier car (car_plate.png) and its people are kept with the drawings, not used.
+plate = Image.open(f'{SRC}/v2/car2_plate.png').convert('RGB')
+hog = Image.open(f'{SRC}/v2/car2_plate_hedgehog.png').convert('RGB')
+differs = ImageChops.difference(plate, hog).convert('L').point(lambda v: 255 if v > 10 else 0)
+body = Image.new('L', plate.size, 0)
+body.paste(255, (668, 880, 936, 1280))                                # the hedgehog, generously
+body.paste(0, (668, 972, 681, 1016)); body.paste(0, (905, 972, 936, 1016))   # ...but beside its sleeves the ledge stays the plate's own
+differs = ImageChops.darker(differs, body).filter(ImageFilter.MaxFilter(3))
+plate.paste(hog, (0, 0), differs)
 car = key_magenta(plate, at=(0.2, 0.4), shadows=False)
-# Around the window the drawing keeps a thin rim of the backdrop's pink (on the frame, on the kid's hair): ink it.
+# Around the window the drawing keeps a thin rim of the backdrop's pink (on the frame, between the quills): ink it.
 # Only in the window's part of the picture: the posters on the car wall have pinks of their own.
 r, g, b, a = car.split()
 rim = ImageChops.subtract(ImageChops.darker(r, b), g).point(lambda v: 255 if v > 26 else 0)
@@ -186,31 +191,22 @@ wind.putalpha(paint)
 save(wind, 'windsurf', 1800, 88)
 
 
-# ---- the people in the car -------------------------------------------------------------------------------------------
-def reader():
-    """The reader on the seat by the door: five frames of one pose (reader/y0..y3, yt: rest, three of a page turning,
-    a foot tapping). They were drawn with a black void in the hood. Tan: less edgy. reader_face1.png is the rest frame
-    redrawn with a face in the hood; the face is laid into the void of every frame, so the five still match."""
-    face = Image.open(f'{SRC}/reader_face1.png').convert('RGB')
-    sx, sy = 0.341, 0.330                                         # the redrawn figure against the old frames (measured on the hood)
-    face = face.resize((round(face.width * sx), round(face.height * sy)), Image.LANCZOS)
-    for name in ('y0', 'y1', 'y2', 'y3', 'yt'):
-        old = Image.open(f'{SRC}/reader/{name}.webp').convert('RGBA')
-        r, g, b, a = old.split()
-        dark = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v < 46 else 0)
-        void = Image.new('L', old.size, 0)
-        oval = Image.new('L', old.size, 0)
-        ImageDraw.Draw(oval).ellipse((205, 78, 397, 236), fill=255)        # the hood's opening, roughly: nothing outside it is touched
-        void.paste(ImageChops.darker(ImageChops.darker(dark, a), oval))
-        void = void.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2))
-        void = ImageChops.darker(void, oval.filter(ImageFilter.GaussianBlur(3)))
-        lay = Image.new('RGBA', old.size, (0, 0, 0, 0))
-        lay.paste(face.convert('RGBA'), (1, round(1 - 286 * sy)))
-        out = old.copy()
-        out.paste(lay, (0, 0), void)
-        out.putalpha(a)
-        out.save(f'{OUT}/{name}.webp', quality=92, method=6)
-    print('reader frames: y0 y1 y2 y3 yt', old.size)
+# ---- the passengers and the animals -----------------------------------------------------------------------------------
+def cut(source, lo=60, gain=6, hair=5, depth=12):
+    """A drawing on the flat pink backdrop -> the drawing alone, ending at its own ink line.
+    The drawings came with a sticker's edge around the figure: a dark hairline, then a white ring, then the real outline.
+    On the car that ring reads as pasted on. The hairline is shaved off (`hair` px), then the outside is let in through
+    whatever is white, a pixel at a time, at most `depth` px deep: it stops at the ink."""
+    im = key_magenta(Image.open(f'{SRC}/{source}').convert('RGB'), shadows=False, lo=lo, gain=gain)
+    r, g, b, a = im.split()
+    a = a.filter(ImageFilter.MinFilter(hair * 2 + 1))
+    white = ImageChops.darker(ImageChops.darker(r, g), b).point(lambda v: 255 if v > 188 else 0)
+    outside = a.point(lambda v: 255 if v < 128 else 0)
+    for _ in range(depth):
+        outside = ImageChops.lighter(outside, ImageChops.darker(outside.filter(ImageFilter.MaxFilter(3)), white))
+    inside = ImageChops.invert(outside).filter(ImageFilter.GaussianBlur(1))
+    im.putalpha(ImageChops.darker(a, inside))
+    return im
 
 
 def near(mask, px):
@@ -218,38 +214,34 @@ def near(mask, px):
     return mask.filter(ImageFilter.MaxFilter(px * 2 + 1))
 
 
-def child():
-    """The small child at the window's left end, from child1.png. The drawing came with a ledge, shadows and a few
-    floor lines of its own: those are taken out (the car has its own ledge), only the child stays."""
-    src = Image.open(f'{SRC}/child1.png').convert('RGB')
-    im = key_magenta(src, shadows=False)
-    w, h = im.size
-    r, g, b = src.split()
-    red = ImageChops.darker(ImageChops.subtract(r, g), ImageChops.subtract(r, b)).point(lambda v: 255 if v > 38 else 0)      # the sweater, the skin
-    blue = ImageChops.subtract(b, r).point(lambda v: 255 if v > 12 else 0)                                                    # the trousers
-    lo, hi = ImageChops.darker(ImageChops.darker(r, g), b), ImageChops.lighter(ImageChops.lighter(r, g), b)
-    pale = ImageChops.darker(lo.point(lambda v: 255 if v > 150 else 0), ImageChops.subtract(hi, lo).point(lambda v: 255 if v < 46 else 0))   # shoes (and the ledge)
-    keep = Image.new('L', im.size, 255)
-    band = Image.new('L', im.size, 0)
-    band.paste(255, (0, round(h * .268), w, round(h * .52)))                 # the rows where the ledge and its shadow lie
-    keep.paste(near(red, 5), (0, 0), band)                                  # there: only the sweater and what touches it
-    low = Image.new('L', im.size, 0)
-    low.paste(255, (0, round(h * .74), w, h))                               # the rows of the floor lines
-    feet = near(ImageChops.lighter(blue, ImageChops.darker(pale, low)), 5)
-    keep.paste(feet, (0, 0), low)
-    pink = ImageChops.subtract(ImageChops.darker(r, b), g).point(lambda v: 0 if v > 24 else 255)             # what is left of the backdrop's pink
-    alpha = ImageChops.darker(ImageChops.darker(im.getchannel('A'), keep), pink)
-    body = alpha.filter(ImageFilter.GaussianBlur(14)).point(lambda v: 255 if v > 110 else 0)                # the one big shape: specks fall away
-    im.putalpha(ImageChops.darker(alpha, near(body, 9)))
-    box = body_box(im.getchannel('A'))
-    im = im.crop(box)
-    ledge = (round(h * .272) - box[1]) / im.height                          # where the ledge's top was, as a part of the cut-out's height
-    print(f'child {im.size} aspect {im.width / im.height:.4f} ledge top at {ledge * 100:.1f}% of its height')
-    save(im, 'child', 520, 92)
+def reader():
+    """The fish with a comic book on the seat by the door: five drawings of one pose (rest, three of a page turning,
+    a foot tapping). They share one canvas; they are cut with one box, so they lie exactly on each other."""
+    frames = {n: cut(f'v2/fish_{n}.png') for n in ('y0', 'y1', 'y2', 'y3', 'yt')}
+    seen = None
+    for im in frames.values():
+        a = im.getchannel('A').point(lambda v: 255 if v > 40 else 0)
+        seen = a if seen is None else ImageChops.lighter(seen, a)
+    box = seen.getbbox()
+    for n, im in frames.items():
+        save(im.crop(box), n, 640, 92)
+    w, h = box[2] - box[0], box[3] - box[1]
+    print(f'reader frames: y0 y1 y2 y3 yt, box {box}, aspect {w / h:.4f}')
+
+
+def animal(name, source, width):
+    im = cut(source)
+    im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
+    save(im, name, width, 92)
+    print(f'{name}.webp aspect {im.width / im.height:.4f}')
 
 
 reader()
-child()
+animal('pigeon', 'v2/pigeon2.png', 420)
+animal('mouse', 'v2/mouse2.png', 320)
+# people waiting on the platforms (Tan: small figures in the stations). figure_2 and figure_4 are kept, not used.
+animal('fig_dog', 'v2/figure_3.png', 420)
+animal('fig_cat', 'v2/figure_1.png', 360)
 
 
 # ---- the pictures on the advertisements (tunnel 1) and the film poster (station 4) ------------------------------------

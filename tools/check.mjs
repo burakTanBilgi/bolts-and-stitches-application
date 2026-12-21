@@ -1,0 +1,150 @@
+// check.mjs: opens the built page (dist/) in headless Chromium as a visitor would (with glide and motion) and tries it:
+// rides the whole line, clicks what can be clicked, looks at a small window. Prints one line for each check, PASS or FAIL
+// with what it saw, and leaves with code 1 if anything failed. Run `npm run build` first.
+//   node tools/check.mjs            W, H in the environment set the window (default 1440 x 900)
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { mkdirSync } from 'node:fs';
+import { extname, join, normalize } from 'node:path';
+
+const W = +process.env.W || 1440, H = +process.env.H || 900, PORT = 4398, CDP = 9345;
+const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist'), out = join(root, '.shots');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.json': 'application/json', '.jpg': 'image/jpeg' };
+
+mkdirSync(out, { recursive: true });
+const missing = [];
+const server = createServer(async (req, res) => {
+  let path = normalize(decodeURIComponent(req.url.split('?')[0]));
+  if (path.endsWith('/')) path += 'index.html';
+  try {
+    const body = await readFile(join(dist, path));
+    res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
+    res.end(body);
+  } catch { missing.push(path); res.writeHead(404); res.end('not found'); }
+}).listen(PORT);
+
+const chrome = spawn('/snap/bin/chromium', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required',
+  '--remote-debugging-port=' + CDP, '--user-data-dir=' + join(out, 'profile-check'), '--window-size=' + W + ',' + H, 'about:blank'], { stdio: 'ignore' });
+
+async function connect() {
+  for (let i = 0; i < 80; i++) {
+    try {
+      const tab = (await (await fetch(`http://127.0.0.1:${CDP}/json/list`)).json()).find(t => t.type === 'page');
+      if (tab) return tab.webSocketDebuggerUrl;
+    } catch { /* not up yet */ }
+    await sleep(250);
+  }
+  throw new Error('browser did not answer');
+}
+
+let ws, next = 1, failed = 0;
+const waiting = new Map(), errors = [];
+const send = (method, params = {}) => new Promise((ok, fail) => { const id = next++; waiting.set(id, { ok, fail }); ws.send(JSON.stringify({ id, method, params })); });
+const run = async js => (await send('Runtime.evaluate', { expression: js, returnByValue: true, awaitPromise: true })).result.value;
+const say = (ok, what, saw = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${what}${saw === '' ? '' : '   [' + saw + ']'}`); };
+const state = async () => JSON.parse(await run(`JSON.stringify({x:+document.getElementById('world').style.getPropertyValue('--x'),lamp:+document.getElementById('car').style.getPropertyValue('--lamp')})`));
+const goto = async (hash, wait = 2600) => { await run(`location.hash=${JSON.stringify(hash)}`); await sleep(wait); };
+/* a real click (mouse down and up at a point), so that anything lying over the thing is found out */
+const clickOn = async selector => {
+  const at = JSON.parse(await run(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return 'null';const r=e.getBoundingClientRect();
+    const x=r.left+r.width/2,y=r.top+r.height/2,top=document.elementFromPoint(x,y);
+    return JSON.stringify({x,y,seen:r.width>0&&x>0&&x<innerWidth&&y>0&&y<innerHeight,hit:!!top&&(e===top||e.contains(top))})})()`));
+  if (!at || !at.seen) return { ok: false, why: at ? 'not on screen' : 'not in the page' };
+  if (!at.hit) return { ok: false, why: 'something lies over it' };
+  for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: at.x, y: at.y, button: 'left', clickCount: 1 });
+  await sleep(500);
+  return { ok: true };
+};
+
+try {
+  ws = new WebSocket(await connect());
+  await new Promise(r => ws.addEventListener('open', r));
+  ws.addEventListener('message', e => {
+    const m = JSON.parse(e.data);
+    if (m.id && waiting.has(m.id)) { (m.error ? waiting.get(m.id).fail : waiting.get(m.id).ok)(m.error || m.result); waiting.delete(m.id); }
+    if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value ?? a.description).join(' '));
+  });
+  await send('Page.enable'); await send('Runtime.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
+  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await sleep(3000);
+
+  // 1. the page starts dark on the street
+  const start = await state();
+  say(start.x === 0 && start.lamp < 0.05, 'starts at the head of the line with the car lamp off', `x ${start.x}, lamp ${start.lamp}`);
+
+  // 2. the whole ride: the train only ever goes forward and reaches the end; the lamp comes on
+  const tall = await run(`document.documentElement.scrollHeight - innerHeight`);
+  const xs = [];
+  for (let i = 1; i <= 48; i++) { await run(`window.scrollTo({top:${tall}*${i}/48,behavior:'instant'})`); await sleep(260); xs.push((await state()).x); }
+  await sleep(2600);
+  const end = await state();
+  const length = await run(`Math.max(...[...document.querySelectorAll('.spot')].map(s=>+s.dataset.from+parseFloat(s.style.getPropertyValue('--span'))))`);
+  say(xs.every((x, i) => i === 0 || x >= xs[i - 1] - 1e-6), 'the train never goes backwards while scrolling down');
+  say(end.x > length - 1.6, 'the ride reaches the end of the line', `at ${end.x.toFixed(2)} of ${length.toFixed(2)} window widths`);
+  say(end.lamp > 0.9, 'the car lamp is on by the end', `lamp ${end.lamp}`);
+
+  // 3. the glide: after a jump the train is still moving, then it settles
+  await run(`window.scrollTo({top:${tall}*0.3,behavior:'instant'})`); await sleep(2800);
+  await run(`window.scrollTo({top:${tall}*0.36,behavior:'instant'})`);
+  await sleep(120); const g1 = (await state()).x; await sleep(500); const g2 = (await state()).x; await sleep(2500); const g3 = (await state()).x; await sleep(400); const g4 = (await state()).x;
+  say(g2 > g1 + 0.01, 'the train glides to where the scroll put it (does not jump)', `${g1.toFixed(2)} -> ${g2.toFixed(2)} -> ${g3.toFixed(2)}`);
+  say(Math.abs(g4 - g3) < 0.002, 'and comes to rest', `${g3.toFixed(3)} then ${g4.toFixed(3)}`);
+
+  // 4. the cap mug can be used through the window
+  await goto('#caps');
+  const before = await run(`document.querySelector('#capmug') ? document.querySelector('#capmug').textContent : ''`);
+  const add = await clickOn('#capmug .capmug-add');
+  const after = await run(`document.querySelector('#capmug').textContent`);
+  say(add.ok && after !== before, 'a click on the cap mug\'s "+" button adds a cap', add.ok ? '' : add.why);
+
+  // 5. a screen opens large and closes again. The first screen on the line is brought to the middle of the window first:
+  //    at a spot's rest it can stand half behind the car wall, and then a click rightly does not reach it.
+  const box = `(()=>{const b=document.querySelector('.bigview');return !!b&&!b.hidden&&b.childElementCount>0})()`;
+  await goto('#x=2.5');
+  for (let i = 0; i < 4; i++) {
+    const off = await run(`(()=>{const e=document.querySelector('[data-big]').getBoundingClientRect(),g=document.getElementById('glass').getBoundingClientRect();
+      const mid=(Math.max(0,g.left)+Math.min(innerWidth,g.right))/2;return (e.left+e.width/2-mid)/g.width})()`);
+    if (Math.abs(off) < 0.04) break;
+    await goto('#x=' + ((await state()).x + off / 0.9).toFixed(3));
+  }
+  const tap = await clickOn('[data-big]');
+  say(tap.ok && await run(box), 'a click on a screen opens it large', tap.ok ? '' : tap.why);
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(300);
+  say(!(await run(box)), 'Escape closes it');
+
+  // 6. the other train moves by itself: its place is read twice while our own train stands still
+  const where = `(()=>{const ts=[...document.querySelectorAll('.train')].map(t=>t.getBoundingClientRect()).filter(r=>r.width>0);return ts.length?ts[0].left:null})()`;
+  let t1 = null, t2 = null;
+  for (const x of [5.6, 10.2, 37.1, 47.8]) {          // the ends of platforms, where the other train stands
+    await goto('#x=' + x, 3200);
+    t1 = await run(where); await sleep(2500); t2 = await run(where);
+    if (t1 !== null && Math.abs(t2 - t1) > 3) break;
+  }
+  say(t1 !== null && Math.abs(t2 - t1) > 3, 'the other train moves by itself at a station', t1 === null ? 'no train on screen' : `${Math.round(t1)} px, 2.5 s later ${Math.round(t2)} px`);
+
+  // 7. links: every one goes somewhere outside or to a place in the page
+  const links = JSON.parse(await run(`JSON.stringify([...new Set([...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')))])`));
+  const odd = links.filter(h => !/^https:\/\//.test(h) && !(h.startsWith('#') && h.length > 1));
+  say(odd.length === 0, `${links.length} different links, all https or a place in the page`, odd.join(' '));
+  console.log('LINKS ' + links.filter(h => h.startsWith('https://')).join(' '));
+
+  // 8. a small window gets the note, not a broken ride
+  await send('Emulation.setDeviceMetricsOverride', { width: 420, height: 860, deviceScaleFactor: 2, mobile: true });
+  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await sleep(2500);
+  const small = JSON.parse(await run(`JSON.stringify({note:getComputedStyle(document.querySelector('.small')).display,ride:Math.round(document.getElementById('ride').getBoundingClientRect().height),text:document.querySelector('.small').innerText.trim().slice(0,44)})`));
+  say(small.note !== 'none' && small.ride === 0, 'a phone-sized window shows the note and folds the ride away', `note ${small.note}, ride ${small.ride} px high: "${small.text}"`);
+
+  say(errors.length === 0, 'no script errors on the page', errors.slice(0, 4).join(' | '));
+  say(missing.length === 0, 'no missing files', [...new Set(missing)].slice(0, 6).join(' '));
+} catch (e) { console.error('failed:', e.message || e); failed++; }
+finally { chrome.kill(); server.close(); }
+console.log(failed ? `\n${failed} FAILED` : '\nALL PASSED');
+process.exitCode = failed ? 1 : 0;

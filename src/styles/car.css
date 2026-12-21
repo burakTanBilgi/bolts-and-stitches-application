@@ -33,10 +33,19 @@
 @keyframes sway{from{rotate:-1.3deg}to{rotate:1.3deg}}
 @keyframes swing{from{rotate:-6deg}to{rotate:5deg}}
 
-/* the people: the reader on the seat by the door; the small child at the window's left end, wherever that is on this screen
-   (ride.ts sets --hid, the part of the scene that is off the screen on the left, in px) */
-.reader{left:70.1%;bottom:15.8%;width:19.6%;filter:drop-shadow(0 .5cqh 0 rgba(10,16,40,.35))}
-.child{left:calc(var(--hid,0px) + 2.2cqw);bottom:20.2%;width:9.2%;filter:drop-shadow(0 .5cqh 0 rgba(10,16,40,.35))}
+/* the passengers: the fish reading on the seat by the door (five drawings of one pose, swapped by life.ts).
+   It sits on the cushion: its shoes rest on the cushion's top, not over its front, and it throws a flat shadow on the seat.
+   The small hedgehog at the window is part of the car drawing: it kneels on a seat, and the seats are where they are. */
+.reader{left:71.9%;bottom:19.6%;width:16.6%}
+.reader img{display:block;width:100%;height:auto;max-width:none}
+.seat-shadow{position:absolute;left:73.4%;top:76.6%;width:14%;height:4%;border-radius:50%;background:#0C1024;opacity:.5;mix-blend-mode:multiply;pointer-events:none}
+/* the eyelids: a patch in the face's colour over the eye, with the line of a closed eye. Shown only for the moment of a blink. */
+.eyelid{position:absolute;pointer-events:none;visibility:hidden;border-radius:50%;box-sizing:border-box}
+.eyelid.shut{visibility:visible}
+.eyelid::after{content:"";position:absolute;left:10%;right:10%;top:34%;height:30%;border-bottom:max(1.5px,.24cqh) solid #17120F;border-radius:0 0 50% 50%}
+.reader .eyelid{left:51.2%;top:15.55%;width:6.2%;height:6.2%;rotate:-8deg;background:#A9C4BC;border:max(1.5px,.24cqh) solid #17120F}
+.eyelid.hog{left:30.5%;top:62.16%;width:.5%;height:.8%;background:#8E6845}
+.eyelid.hog::after{left:6%;right:6%;top:26%;border-bottom-width:max(1px,.2cqh)}
 
 /* the pigeon: pecks at crumbs, now and then flies a short arc to the crumbs further along, pecks there, flies back.
    One drawing: the flight is the drawing lifted, tipped and squashed in steps. */

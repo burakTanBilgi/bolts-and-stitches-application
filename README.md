@@ -1,11 +1,30 @@
 # Application page
 
-Burak Tan Bilgi's application page for the Product Specialist role at Dream Games: a ride in a metro car, where the
-window shows the work.
+Burak Tan Bilgi's application page for the Product Specialist role at Dream Games.
 
-The page is being built today (21 December 2026). This file will describe the structure when it is in place.
+The page is a ride in a metro car, seen flat from the side. The window is the screen: tunnels are dark, stations are
+lit, and every piece of text is a thing that could really be there (a billboard, a sticker, graffiti, a departures
+board). Scrolling moves the train.
 
-This is a personal page. It is not made or endorsed by Dream Games.
+Live: https://bolts-and-stitches-application.malpractice.workers.dev
+
+This is a personal page. It is not made or endorsed by Dream Games. The Dream Games and VC Ally logos belong to their
+owners; they are shown only to say who the page is written to and who gave an award.
+
+## What is on the line
+
+| Stretch | What it shows |
+| --- | --- |
+| Street | A greeting, then a manhole down into the metro |
+| Station 1 | The game made for this application, Bolts & Stitches: what shipped, how the code is laid out, how it was written, levels and test bots, hardware, privacy notices |
+| Tunnel | Earlier work as three advertisements (two internships, one team project) and the university courses |
+| Station 2 | The lab: what the game writes down, what it does not, what the numbers say so far, what players' letters changed |
+| Tunnel | The summers: a windsurf instructor |
+| Station 3 | Other projects, with links to the public ones |
+| Station 4 | What is not done yet, and what comes next |
+
+The same content is in the page once more as plain text in reading order (`src/components/Plain.astro`). It is hidden
+from the eye and there for screen readers and for programs that read pages. It says nothing the visible page does not.
 
 ## Run it
 
@@ -14,3 +33,75 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # static files in dist/
 ```
+
+Node 22. The site is static: Astro builds one HTML page, Cloudflare serves the files. There is no server code.
+
+Useful addresses while working: `?still` turns off the glide and the lamp's flicker, `#x=12.5` jumps to a place on the
+line (in window widths), `#caps` jumps to a spot by its id.
+
+## How it is built
+
+```
+src/
+  pages/index.astro        the page: the street, the car, and the list of sections that is the line
+  components/
+    Car.astro              the car drawing, its window, the passengers
+    Station.astro          a lit stretch: tiled wall, platform, the other track
+    Tunnel.astro           a dark stretch: the tunnel wall
+    Spot.astro             one place to stop and read, a few window-widths long
+    Board, Kiosk, Roller,  things that stand in a spot: a billboard, a screen totem,
+    Sign, Ticket             a scrolling ad box, a station sign, a requirement sticker
+    Plain.astro            the page as plain text
+    line/                  the sections, one file each, in ride order
+  content/facts.ts         every number and list the page shows, with where it comes from
+  scripts/
+    ride.ts                scroll -> where the train is; the spring that makes it glide
+    light.ts               the car's lamp and the light map (canvas) that darkens tunnels and lets lamps and screens glow
+    life.ts                small moving things: ad boxes rolling, the reader turning a page, films
+  styles/                  base, car, street, line (layers and placement), things (everything in a spot)
+tools/
+  art.py                   cuts the drawings into the files in public/img
+  shots.mjs                takes stills of any place on the line (headless Chromium), for checking by eye
+```
+
+### The line
+
+The line is measured in window widths. A section is a list of spots; a spot has a `span`. Everything outside the
+window lies in layers that move at different speeds (far wall 0.78, other track 0.86, platform 0.93, near wall 1), so
+the station has depth. A spot is at rest where the middle of every layer meets the middle of the window; that is where
+its things line up as designed.
+
+A thing is placed by two numbers: `--at`, its left edge in hundredths of the window's width from the spot's middle,
+and `--top`. The rule is in `styles/line.css`.
+
+To add to the ride: write a component in `components/line/`, add it to the list in `pages/index.astro`.
+
+### Light
+
+Tunnels are dark and stations are light because of one canvas laid over the window and multiplied with it
+(`scripts/light.ts`). Anything with `data-light` gives light to it: `lamp` (a warm cone over a board), `screen` (a
+glow in the colour of what the screen shows), `glow` (a small round light). The car's own lamp is off when you land,
+comes up as the ride starts, and flickers now and then.
+
+### Drawings
+
+The drawings were made with an image model (Higgsfield) from my directions and reference sketches, then cut, cleaned
+and fitted by `tools/art.py`. The source drawings are large and live in the game's repository, not here; `public/img`
+holds what the script wrote. The game screens, the gameplay film and the rat on the "coming soon" poster are the
+game's own.
+
+Fonts: Figtree and Sedgwick Ave Display, both under the SIL Open Font License.
+
+## Decisions
+
+- Large screens only. A phone gets a short, kind note instead of a broken ride.
+- The page's own text is real text, not baked into pictures, so it can be read, selected and translated.
+- Numbers live in one file (`content/facts.ts`) with their source and date. Small numbers are called small on the page.
+- What is not done is said as plainly as what is done.
+- No tracking, no cookies, no forms. The page asks nothing of the visitor.
+- No contact details on the page: they are in the CV that goes with the application.
+
+## Not tested
+
+- Browsers other than Chromium.
+- Screen readers (the plain-text version is there, but I have not listened to it).

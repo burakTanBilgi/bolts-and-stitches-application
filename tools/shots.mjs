@@ -4,7 +4,7 @@
 //   node tools/shots.mjs name #lab            at a spot's id
 //   node tools/shots.mjs name spots [a] [b]   at every spot (or spots a to b), each centred in the part of the window that can be seen
 // Options (environment): W, H the window (default 1280 x 860); GLASS=1 only the car window; LIVE=1 with glide and motion
-// (default is ?still: no glide, so a still is exact). Stills go to .shots/name_NN.png. Run `npm run build` first.
+// (default is ?still: no glide, so a still is exact); Q=shut adds to the address (here: every eye closed, to check the lids). Stills go to .shots/name_NN.png. Run `npm run build` first.
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -54,7 +54,7 @@ try {
   ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && waiting.has(m.id)) { (m.error ? waiting.get(m.id).fail : waiting.get(m.id).ok)(m.error || m.result); waiting.delete(m.id); } });
   await send('Page.enable'); await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
-  const base = `http://127.0.0.1:${PORT}/${process.env.LIVE ? '' : '?still'}`;
+  const base = `http://127.0.0.1:${PORT}/?${[process.env.LIVE ? '' : 'still', process.env.Q || ''].filter(Boolean).join('&')}`;
   await send('Page.navigate', { url: base });
   await sleep(2500);
   const errors = await run(`(window.__errs||[]).join('\\n')`);

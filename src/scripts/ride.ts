@@ -16,7 +16,7 @@ const GEAR = 1.6;                         // px the line moves for each px of sc
 const END = 0.35;                         // screens of scroll left after the last spot
 const FOLLOW = 0.32;                      // seconds the picture trails the scroll (Tan: the harder you scroll the further it goes, and it glides on)
 const SEEN = 0.985;                       // the glass up to the window frame's right edge (as a part of its width)
-const CHILD = 0.03;                       // a little room, as a part of the scene's width, for the small child at the window's left end: only the head reaches into the window
+const CHILD = 0;                          // room kept free at the window's left end, as a part of the scene's width (none: the hedgehog kneels on its seat, only its head is in the window)
 const FULL = 363, LEAST = 300;            // glass height in px: text has its normal smallest sizes from FULL up; under LEAST the car is not shown
 const MARGIN_IN = 1.35, MARGIN_OUT = 0.35;   // how far ahead of the window a spot is switched on, and how far behind it is switched off
 

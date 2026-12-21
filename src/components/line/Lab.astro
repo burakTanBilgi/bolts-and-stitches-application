@@ -50,8 +50,8 @@ const most = lab.funnel[0].n;
           {lab.funnel.map(f => <li style={`--part:${f.n / most}`}><b>{f.n}</b><span>{f.what}</span></li>)}
         </ol>
         <p>Half of the players are gone by the fourth patient. With {lab.players} players I can see <b>where</b> people stop, not yet <b>why</b>. So the next step is more players and a test, not a guess.</p>
-        <Ticket slot="on" text="Strong analytical skills to make data-driven decisions" w="66cqh" />
       </Board>
+      <Ticket text="Strong analytical skills to make data-driven decisions" at={-20} top={50} />
       <div class="note" style="--at:-16;--top:22;--w:21cqw;--tilt:-2deg"><p><b>Small numbers.</b> {lab.players} players, most of them friends. Enough to find where to look. Not enough to prove anything.</p></div>
     </Fragment>
     <Fragment slot="mid">

@@ -1,19 +1,23 @@
 ---
 // One line of the job post, as a sticker stuck where the page shows its proof. The words are Dream Games' own.
-// The row of boxes counts along the ride: the lines shown up to here are ticked (content/facts.ts: asked).
-// at, top: only for a sticker that sits on a wall by itself (line.css).
+// It is the same sticker every time (Tan: one format, so it is known the moment it is seen): a dark printed card,
+// one colour, a tick breaking out of its frame, and a row of dots below that counts along the ride
+// (content/facts.ts: asked; the lines shown up to here are filled).
+// at, top: only for a sticker that sits on a wall by itself (line.css); there it has a small light of its own,
+// a sticker on a board is lit by the board's lamps.
 import { asked } from '../content/facts';
-interface Props { text: string; w?: string; tilt?: string; at?: number; top?: number }
-const { text, w = '44cqh', tilt = '-3deg', at, top } = Astro.props;
+interface Props { text: string; tilt?: string; at?: number; top?: number }
+const { text, tilt = '-3deg', at, top } = Astro.props;
 const place = at === undefined ? '' : `;--at:${at};--top:${top ?? 20}`;
 const n = asked.indexOf(text) + 1;
 if (!n) throw new Error(`Ticket: "${text}" is not one of the job post's lines in content/facts.ts`);
 ---
-<aside class="ticket" style={`--w:${w};--tilt:${tilt}${place}`} aria-label={`The job post asks for: ${text}. Shown here. ${n} of ${asked.length} so far.`}>
-  <svg class="tick" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" /><path d="M17 31l9 9l18-21" /></svg>
-  <div>
+<aside class="ticket" style={`--tilt:${tilt}${place}`} aria-label={`The job post asks for: ${text}. Shown here. ${n} of ${asked.length} so far.`}
+  data-light={at === undefined ? undefined : 'glow'} data-power={at === undefined ? undefined : 0.9}>
+  <span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="edge" d="M17 56l22 22L88 16" /><path class="mark" d="M17 56l22 22L88 16" /></svg></span>
+  <div class="say">
     <small>The job post asks for</small>
     <p>{text}</p>
-    <span class="pips" aria-hidden="true">{asked.map((_, i) => <i class={i < n ? 'on' : ''}></i>)}<b>{n} of {asked.length}</b></span>
   </div>
+  <span class="pips" aria-hidden="true">{asked.map((_, i) => <i class={i < n ? 'on' : ''}></i>)}<b>{n} of {asked.length}</b></span>
 </aside>
