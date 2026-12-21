@@ -62,6 +62,8 @@ src/
 tools/
   art.py                   cuts the drawings into the files in public/img
   shots.mjs                takes stills of any place on the line (headless Chromium), for checking by eye
+  check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, clicks, the
+                           passengers' blinking, links, a small window. Prints PASS or FAIL for each
 ```
 
 ### The line
@@ -100,6 +102,14 @@ Fonts: Figtree and Sedgwick Ave Display, both under the SIL Open Font License.
 - What is not done is said as plainly as what is done.
 - No tracking, no cookies, no forms. The page asks nothing of the visitor.
 - No contact details on the page: they are in the CV that goes with the application.
+
+## Checking it
+
+```sh
+npm run build
+node tools/check.mjs              # 16 checks in headless Chromium at 1440 x 900; W and H change the window
+node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
+```
 
 ## Not tested
 

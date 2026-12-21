@@ -129,6 +129,19 @@ try {
   }
   say(t1 !== null && Math.abs(t2 - t1) > 3, 'the other train moves by itself at a station', t1 === null ? 'no train on screen' : `${Math.round(t1)} px, 2.5 s later ${Math.round(t2)} px`);
 
+  // 6b. the passengers live: over 24 s the fish's drawing changes (a page turns or a foot taps) and both pairs of eyes
+  //     blink more than once, at intervals that are not all the same
+  await run(`(()=>{window.__seen={frames:new Set(),blinks:[...document.querySelectorAll('.eyelid')].map(()=>[])};
+    const lids=[...document.querySelectorAll('.eyelid')],img=document.getElementById('reader'),t0=performance.now();
+    lids.forEach((l,i)=>new MutationObserver(()=>{if(l.classList.contains('shut'))window.__seen.blinks[i].push(Math.round(performance.now()-t0))}).observe(l,{attributes:true,attributeFilter:['class']}));
+    new MutationObserver(()=>window.__seen.frames.add(img.getAttribute('src'))).observe(img,{attributes:true,attributeFilter:['src']});})()`);
+  await sleep(24000);
+  const life = JSON.parse(await run(`JSON.stringify({frames:[...window.__seen.frames],blinks:window.__seen.blinks})`));
+  say(life.frames.length >= 2, 'the fish moves (a page turns or a foot taps)', life.frames.map(f => f.split('/').pop()).join(' '));
+  const gaps = life.blinks.map(b => b.slice(1).map((t, i) => t - b[i]));
+  say(life.blinks.length === 2 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
+    'both passengers blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
+
   // 7. links: every one goes somewhere outside or to a place in the page
   const links = JSON.parse(await run(`JSON.stringify([...new Set([...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')))])`));
   const odd = links.filter(h => !/^https:\/\//.test(h) && !(h.startsWith('#') && h.length > 1));
