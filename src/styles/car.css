@@ -1,11 +1,11 @@
 /* Inside the car, seen flat from the side. One drawing (car.webp, 2720 x 1536, the window glass cut out) shown larger
-   than the screen and shifted: 14% of it (the door) is off the screen on the right, so the window gets as much of the
-   screen as it can while the kid at the window stays in view. What is left over is off the screen on the left.
-   On a tall screen it stops growing at 150vw, so the part of the window in view never gets too narrow.
+   than the screen and shifted: 6% of it (the door) is off the screen on the right, so the window gets as much of the
+   screen as it can while the reader on the seat by the door stays in view. What is left over is off the screen on the left.
+   On a tall screen it stops growing at 140vw, so the part of the window in view never gets too narrow.
    On a wide, short screen the drawing is taller than the screen: then the ceiling and the floor go, never the window. */
 .car{--lamp:1;position:absolute;inset:0;background:var(--cobalt-deep);overflow:hidden}
-.scene{--sw:min(max(117vw,200vh),150vw);--out:0;
-  position:absolute;right:calc(var(--sw) * -.14);bottom:min(calc(var(--sw) * -.012),calc(100vh - var(--sw) * .4714));
+.scene{--sw:min(max(110vw,200vh),140vw);--out:0;
+  position:absolute;right:calc(var(--sw) * -.06);bottom:min(calc(var(--sw) * -.012),calc(100vh - var(--sw) * .4714));
   width:var(--sw);aspect-ratio:2720/1536;background:#0B0F1E;container-type:size}
 .scene.riding{animation:rattle .42s steps(2) infinite}          /* the car shakes a little in the tunnels */
 @keyframes rattle{0%{translate:0 0}50%{translate:1px 2px}}
@@ -32,6 +32,11 @@
 .scene.riding .strap{animation-name:swing;animation-duration:.85s}
 @keyframes sway{from{rotate:-1.3deg}to{rotate:1.3deg}}
 @keyframes swing{from{rotate:-6deg}to{rotate:5deg}}
+
+/* the people: the reader on the seat by the door; the small child at the window's left end, wherever that is on this screen
+   (ride.ts sets --hid, the part of the scene that is off the screen on the left, in px) */
+.reader{left:70.1%;bottom:15.8%;width:19.6%;filter:drop-shadow(0 .5cqh 0 rgba(10,16,40,.35))}
+.child{left:calc(var(--hid,0px) + 2.2cqw);bottom:20.2%;width:9.2%;filter:drop-shadow(0 .5cqh 0 rgba(10,16,40,.35))}
 
 /* the pigeon: pecks at crumbs, now and then flies a short arc to the crumbs further along, pecks there, flies back.
    One drawing: the flight is the drawing lifted, tipped and squashed in steps. */

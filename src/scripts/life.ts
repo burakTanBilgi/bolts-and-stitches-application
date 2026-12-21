@@ -5,6 +5,7 @@
 import { view } from './ride';
 
 const ROLL_MS = 3200;
+const PAGE_MS = 130, PAGE_EVERY_MS = 11000, TAP_MS = 190, TAP_EVERY_MS = 4700;
 
 /* The reel holds its posters one under the other; the last repeats the first, so the loop has no seam. */
 function rollers() {
@@ -22,6 +23,23 @@ function rollers() {
       reel.style.setProperty('--turn', String(turn));
     }, ROLL_MS), k * 900);
   });
+}
+
+/* The reader on the seat by the door: five drawings of the same pose. Now and then a page is turned (lift, up, fall),
+   and in between a foot taps. One thing at a time. */
+function reader() {
+  const img = document.querySelector<HTMLImageElement>('#reader');
+  if (!img || view.calm) return;
+  const frame = { rest: '/img/y0.webp', lift: '/img/y1.webp', up: '/img/y2.webp', fall: '/img/y3.webp', tap: '/img/yt.webp' };
+  Object.values(frame).forEach(src => { new Image().src = src; });            // load all before they are needed
+  let busy = false;
+  const play = (names: (keyof typeof frame)[], ms: number) => {
+    if (busy) return;
+    busy = true;
+    names.forEach((n, i) => setTimeout(() => { img.src = frame[n]; if (i === names.length - 1) busy = false; }, i * ms));
+  };
+  setInterval(() => play(['tap', 'rest', 'tap', 'rest'], TAP_MS), TAP_EVERY_MS);
+  setInterval(() => play(['lift', 'up', 'fall', 'rest'], PAGE_MS), PAGE_EVERY_MS);
 }
 
 /* The opening film is a small page of its own, 400 x 640: it is scaled to the screen that shows it. A screen has no
@@ -81,5 +99,5 @@ function bigview() {
 }
 
 export function startLife() {
-  rollers(); films(); bigview(); fitFilms();
+  rollers(); films(); bigview(); fitFilms(); reader();
 }

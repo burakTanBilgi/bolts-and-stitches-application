@@ -31,8 +31,10 @@
    past the station's ends, behind the tunnel walls, because they slide slower than those. */
 .back,.deck{--from0:calc(var(--from) - .7);
   transform:translateX(calc(var(--pv) * (1 - var(--f)) + (var(--from0) - var(--x)) * var(--f) * 100cqw));width:calc((var(--len) + 1.4) * var(--f) * 100cqw)}
-.back{--f:.78;z-index:0;bottom:14.4cqh;background:#D9D2C0 url(/img/wall.webp) 0 0/auto 100% repeat-x}
-.deck{--f:.93;z-index:3;top:85.5cqh;background:#A3AAB8 url(/img/floor.webp) 0 0/auto 100% repeat-x;box-shadow:0 -.6cqh 1.2cqh rgba(10,14,30,.35)}
+.back{--f:.78;z-index:0;bottom:18.9cqh;background:#D9D2C0 url(/img/wall.webp) 0 0/auto 100% repeat-x}
+.deck{--f:.93;z-index:3;top:81cqh;background:#A3AAB8 url(/img/floor.webp) 0 0/auto 100% repeat-x;box-shadow:0 -.6cqh 1.2cqh rgba(10,14,30,.35)}
+/* The floor is shown tall enough for its yellow strip of raised dots, the path for blind people (Tan), to be seen
+   between the things that stand on the platform: they stand in front of it, nearer to us. */
 /* the wall's band of small tiles takes the station's own colour: each station is told apart by it */
 .back::after{content:"";position:absolute;left:0;right:0;top:36.2%;height:4.6%;background:var(--accent,var(--red));mix-blend-mode:multiply;opacity:.9}   /* lies on the drawing's own band of grey tiles and colours it */
 

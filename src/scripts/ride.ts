@@ -15,7 +15,8 @@ export const LID = 0.6, DESCENT = 0.9;   // screens of scroll for the lid, then 
 const GEAR = 1.6;                         // px the line moves for each px of scroll
 const END = 0.35;                         // screens of scroll left after the last spot
 const FOLLOW = 0.32;                      // seconds the picture trails the scroll (Tan: the harder you scroll the further it goes, and it glides on)
-const SEEN = 0.76;                        // the part of the glass, from its left, that the kid at the window does not cover
+const SEEN = 0.985;                       // the glass up to the window frame's right edge (as a part of its width)
+const CHILD = 0.03;                       // a little room, as a part of the scene's width, for the small child at the window's left end: only the head reaches into the window
 const FULL = 363, LEAST = 300;            // glass height in px: text has its normal smallest sizes from FULL up; under LEAST the car is not shown
 const MARGIN_IN = 1.35, MARGIN_OUT = 0.35;   // how far ahead of the window a spot is switched on, and how far behind it is switched off
 
@@ -64,12 +65,14 @@ function measure() {
   const far = Math.hypot(Math.max(x0, vw - x0), Math.max(y0, vh - y0));
   strip.style.setProperty('--k', (far / (rim.offsetWidth / 2.42 || 100) * 1.15).toFixed(2));   // how far the street must grow to clear the screen
   view.gw = glass.clientWidth; view.gh = glass.clientHeight;
-  const hidden = Math.max(0, scene.offsetWidth * 0.86 - vw);                                     // the part of the window off the screen on the left
-  view.pv = (hidden + SEEN * view.gw) / 2;
+  const hidden = Math.max(0, scene.offsetWidth * 0.94 - vw);                                     // the part of the window off the screen on the left
+  scene.style.setProperty('--hid', hidden.toFixed(0) + 'px');
+  const from = hidden + CHILD * scene.offsetWidth;                                               // the window is free from here on: left of it the child leans on the ledge
+  view.pv = (from + SEEN * view.gw) / 2;
   world.style.setProperty('--pv', view.pv.toFixed(1) + 'px');
   world.style.setProperty('--ghn', String(view.gh));                                             // the window's height as a plain number, for things made in px (the cap mug)
   world.style.setProperty('--u', Math.min(1, view.gh / FULL).toFixed(3) + 'px');
-  document.documentElement.classList.toggle('tight', view.gh < LEAST || view.gw - hidden < LEAST * 1.7);   // too small for the car: the kind note instead
+  document.documentElement.classList.toggle('tight', view.gh < LEAST || SEEN * view.gw - from < LEAST * 1.5);   // too small for the car: the kind note instead
   strip.style.height = ((LID + DESCENT + END + 1) * vh + (view.length - 1) * view.gw / GEAR) + 'px';
   size = { vw, vh, top: strip.offsetTop };
 }

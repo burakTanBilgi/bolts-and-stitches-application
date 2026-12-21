@@ -12,7 +12,7 @@ tunnel.webp   the tunnel wall, the same way
 train.webp    the other train's car, everything magenta keyed out: we look through its windows
 """
 import sys
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 INK = (22, 27, 46)
@@ -72,7 +72,16 @@ def save(im, name, width, quality=88):
 
 
 # the car, with the kid at the window
-car = key_magenta(Image.open(f'{SRC}/kid1.png'), at=(0.2, 0.4), shadows=False)
+# car_plate.png: the empty car (the people in it are separate cut-outs). kid1.png is an earlier drawing with a kid
+# at the window; kept, not used (Tan, 21 Dec: the reader on his seat stays, a small child joins at the window's left).
+plate = Image.open(f'{SRC}/car_plate.png').convert('RGB')
+# The third seat has a cup and a newspaper drawn on it. The child kneels at the left end of the window, wherever that is
+# on a screen, so that seat must be free: the empty fifth seat is copied over it (same seat, same light).
+seat = plate.crop((1267, 1046, 1610, 1310)).resize((348, 264), Image.LANCZOS)
+soft = Image.new('L', seat.size, 0)
+soft.paste(255, (5, 0, seat.width - 5, seat.height))
+plate.paste(seat, (587, 1046), soft.filter(ImageFilter.GaussianBlur(3)))
+car = key_magenta(plate, at=(0.2, 0.4), shadows=False)
 # Around the window the drawing keeps a thin rim of the backdrop's pink (on the frame, on the kid's hair): ink it.
 # Only in the window's part of the picture: the posters on the car wall have pinks of their own.
 r, g, b, a = car.split()
@@ -165,3 +174,69 @@ pieces('props', ['bench', 'bin'], 420)
 pieces('laptops', ['laptop1', 'laptop2', 'laptop3'], 360)
 wind = Image.open(f'{SRC}/windsurf1.png').convert('RGB').point(lambda v: max(0, round((v - 26) * 255 / 229)))
 save(wind, 'windsurf', 1800, 86)
+
+
+# ---- the people in the car -------------------------------------------------------------------------------------------
+def reader():
+    """The reader on the seat by the door: five frames of one pose (reader/y0..y3, yt: rest, three of a page turning,
+    a foot tapping). They were drawn with a black void in the hood. Tan: less edgy. reader_face1.png is the rest frame
+    redrawn with a face in the hood; the face is laid into the void of every frame, so the five still match."""
+    face = Image.open(f'{SRC}/reader_face1.png').convert('RGB')
+    sx, sy = 0.341, 0.330                                         # the redrawn figure against the old frames (measured on the hood)
+    face = face.resize((round(face.width * sx), round(face.height * sy)), Image.LANCZOS)
+    for name in ('y0', 'y1', 'y2', 'y3', 'yt'):
+        old = Image.open(f'{SRC}/reader/{name}.webp').convert('RGBA')
+        r, g, b, a = old.split()
+        dark = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v < 46 else 0)
+        void = Image.new('L', old.size, 0)
+        oval = Image.new('L', old.size, 0)
+        ImageDraw.Draw(oval).ellipse((205, 78, 397, 236), fill=255)        # the hood's opening, roughly: nothing outside it is touched
+        void.paste(ImageChops.darker(ImageChops.darker(dark, a), oval))
+        void = void.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2))
+        void = ImageChops.darker(void, oval.filter(ImageFilter.GaussianBlur(3)))
+        lay = Image.new('RGBA', old.size, (0, 0, 0, 0))
+        lay.paste(face.convert('RGBA'), (1, round(1 - 286 * sy)))
+        out = old.copy()
+        out.paste(lay, (0, 0), void)
+        out.putalpha(a)
+        out.save(f'{OUT}/{name}.webp', quality=92, method=6)
+    print('reader frames: y0 y1 y2 y3 yt', old.size)
+
+
+def near(mask, px):
+    """A mask grown by px."""
+    return mask.filter(ImageFilter.MaxFilter(px * 2 + 1))
+
+
+def child():
+    """The small child at the window's left end, from child1.png. The drawing came with a ledge, shadows and a few
+    floor lines of its own: those are taken out (the car has its own ledge), only the child stays."""
+    src = Image.open(f'{SRC}/child1.png').convert('RGB')
+    im = key_magenta(src, shadows=False)
+    w, h = im.size
+    r, g, b = src.split()
+    red = ImageChops.darker(ImageChops.subtract(r, g), ImageChops.subtract(r, b)).point(lambda v: 255 if v > 38 else 0)      # the sweater, the skin
+    blue = ImageChops.subtract(b, r).point(lambda v: 255 if v > 12 else 0)                                                    # the trousers
+    lo, hi = ImageChops.darker(ImageChops.darker(r, g), b), ImageChops.lighter(ImageChops.lighter(r, g), b)
+    pale = ImageChops.darker(lo.point(lambda v: 255 if v > 150 else 0), ImageChops.subtract(hi, lo).point(lambda v: 255 if v < 46 else 0))   # shoes (and the ledge)
+    keep = Image.new('L', im.size, 255)
+    band = Image.new('L', im.size, 0)
+    band.paste(255, (0, round(h * .268), w, round(h * .52)))                 # the rows where the ledge and its shadow lie
+    keep.paste(near(red, 5), (0, 0), band)                                  # there: only the sweater and what touches it
+    low = Image.new('L', im.size, 0)
+    low.paste(255, (0, round(h * .74), w, h))                               # the rows of the floor lines
+    feet = near(ImageChops.lighter(blue, ImageChops.darker(pale, low)), 5)
+    keep.paste(feet, (0, 0), low)
+    pink = ImageChops.subtract(ImageChops.darker(r, b), g).point(lambda v: 0 if v > 24 else 255)             # what is left of the backdrop's pink
+    alpha = ImageChops.darker(ImageChops.darker(im.getchannel('A'), keep), pink)
+    body = alpha.filter(ImageFilter.GaussianBlur(14)).point(lambda v: 255 if v > 110 else 0)                # the one big shape: specks fall away
+    im.putalpha(ImageChops.darker(alpha, near(body, 9)))
+    box = body_box(im.getchannel('A'))
+    im = im.crop(box)
+    ledge = (round(h * .272) - box[1]) / im.height                          # where the ledge's top was, as a part of the cut-out's height
+    print(f'child {im.size} aspect {im.width / im.height:.4f} ledge top at {ledge * 100:.1f}% of its height')
+    save(im, 'child', 520, 92)
+
+
+reader()
+child()
