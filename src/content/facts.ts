@@ -60,3 +60,12 @@ export const courses = {
     { code: 'CTIS 411', name: 'Senior Project I and II', href: cat(411), why: 'CustomERP, a team of five' },
   ],
 };
+
+/* The lines of Dream Games' job post (Product Specialist, requirements) that this page answers, in the order the ride
+   reaches their proof. The words are theirs. A sticker at each proof shows its line and how many are shown so far. */
+export const asked = [
+  'Passion for games and game development',
+  'Appreciation and understanding of teamwork',
+  'Strong analytical skills to make data-driven decisions',
+  'Excellent communication skills',
+];

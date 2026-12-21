@@ -44,15 +44,21 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .sign span{display:block;margin-top:.6cqh;font:500 var(--t-s)/1.2 var(--font);color:#C6CFE4}
 
 /* ---------- a line of the job post, stamped ---------- */
-.ticket{flex:none;width:var(--w,34cqw);background:#FBF6EA;color:var(--ink);padding:1.8cqh 11cqh 2cqh 4.4cqh;rotate:var(--tilt,-2deg);
-  border:var(--line) solid var(--ink);border-radius:.9cqh;box-shadow:.6cqh 1.4cqh 0 rgba(10,14,30,.3),1cqh 3cqh 3.4cqh rgba(0,0,0,.28);
-  background-image:radial-gradient(circle at 0 50%,var(--ink) 0 .55cqh,transparent .6cqh);background-size:2.2cqh 2.6cqh;background-repeat:repeat-y;background-position:1.1cqh 0}
-.ticket small{display:block;font:600 var(--t-s)/1.2 var(--font);color:#5A6480;margin-bottom:.5cqh}
-.ticket p{margin:0;font:700 var(--t-m)/1.2 var(--font)}
-.ticket i{position:absolute;right:1.6cqh;top:50%;width:8cqh;height:8cqh;translate:0 -50%;rotate:-14deg;border-radius:50%;border:.8cqh solid var(--green);
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M10 21l7 7 14-17' fill='none' stroke='%233FB56B' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/78% no-repeat;opacity:.92}
-
-.bb > .ticket{position:absolute;left:-3.4cqh;top:calc(100% - 1.6cqh);z-index:1}   /* stuck to the board's lower corner */
+.ticket{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.6cqh;width:var(--w,44cqh);padding:1.6cqh 2cqh 1.6cqh 1.6cqh;
+  background:#fff;color:var(--ink);rotate:var(--tilt,-3deg);border:max(2px,.6cqh) solid var(--ink);border-radius:1.6cqh 1.6cqh 5cqh 1.6cqh;
+  box-shadow:.7cqh .9cqh 0 rgba(10,14,30,.4)}
+.ticket::after{content:"";position:absolute;right:-.6cqh;bottom:-.6cqh;width:5cqh;height:5cqh;border-radius:4.4cqh 0 1.2cqh 0;                 /* the corner that has come unstuck */
+  background:linear-gradient(135deg,#D9DEE9 0 50%,transparent 50%);border-left:max(2px,.6cqh) solid var(--ink);border-top:max(2px,.6cqh) solid var(--ink)}
+.ticket .tick{width:9cqh;height:9cqh;rotate:-8deg}
+.ticket .tick circle{fill:var(--green);stroke:var(--ink);stroke-width:4}
+.ticket .tick path{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.ticket small{display:block;font:italic 600 var(--t-s)/1.1 var(--font);color:#4A5470;margin-bottom:.4cqh}
+.ticket p{margin:0;font:900 max(calc(12.5 * var(--u)),3.5cqh)/1.08 var(--font);letter-spacing:-.015em}
+.ticket .pips{display:flex;align-items:center;gap:.7cqh;margin-top:.9cqh}
+.ticket .pips i{width:1.9cqh;height:1.9cqh;border:max(1.5px,.4cqh) solid var(--ink);border-radius:.4cqh}
+.ticket .pips i.on{background:var(--green)}
+.ticket .pips b{margin-left:.6cqh;font:700 var(--t-s)/1 var(--font);color:#4A5470}
+.bb > .ticket{position:absolute;right:-3.4cqh;top:calc(100% - 3cqh);z-index:4}   /* stuck over the board's lower right corner (the lower left is where a passenger's head can be) */
 
 /* ---------- a floor-standing screen ---------- */
 /* The totem is an ink drawing (kiosk.webp, tools/art.py) with its screen cut out; what it shows lies under it.
@@ -249,14 +255,23 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 
 /* CustomERP: a fair poster. Five hands on one tower; the award under the headline. */
 .ad.erp{--ground:#F6DAD1;--type:#23402B;--loud:#2F6B3F}
-.ad.erp .face{height:51cqh}
-.ad.erp h3{font-size:11.6cqh;margin-bottom:.6cqh}
-.ad.erp > .ticket{left:auto;right:-3cqh}                 /* under the picture: the board's left corner is where the child's head is */
-.ad.erp .sub{margin:0 0 1.2cqh;font:900 4.4cqh/1 var(--font);letter-spacing:-.02em;color:#E4573D}
+.ad.erp .face{height:50cqh}
+.ad.erp h3{font-size:10.6cqh;margin-bottom:.6cqh}
+.ad.erp .say{max-width:98cqh;margin-top:0}
+.ad.erp > .ticket{left:calc(67% - 27cqh);top:-1.6cqh;--w:40cqh}     /* on the poster itself, beside its headline, over the picture's empty corner */
+.ad.erp .sub{margin:0 0 1.2cqh;font:900 3.9cqh/1 var(--font);letter-spacing:-.02em;color:#E4573D;white-space:nowrap}
 .ad.erp .hero{background:#EDBB3C;border-left:max(2px,.6cqh) solid var(--type)}
 .ad.erp .hero img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.ad .prize{display:flex;align-items:center;gap:1.8cqh;margin:1.4cqh 1.6cqh 0 0;padding:1cqh 1.6cqh;background:#fff;color:#12241D;border-radius:.8cqh;font:700 var(--t-s)/1.25 var(--font);max-width:92cqh}
-.ad .prize img{height:6cqh;width:auto;flex:none}
+.ad .prize{position:relative;display:flex;align-items:center;gap:1.8cqh;margin:1.6cqh 2cqh 0 0;padding:1cqh 1.8cqh 1cqh 14.6cqh;min-height:8.4cqh;margin-top:auto;
+  background:#fff;color:#12241D;border:max(2px,.5cqh) solid var(--type);border-radius:.8cqh;font:600 var(--t-s)/1.25 var(--font);max-width:98cqh}
+.ad .prize b{display:block;font:900 var(--t-m)/1.1 var(--font)}
+.ad .prize img{height:5.6cqh;width:auto;flex:none;margin-left:auto}
+.ad .medal{position:absolute;left:1.8cqh;top:50%;width:10.6cqh;height:auto;translate:0 -50%;rotate:-7deg;overflow:visible;filter:drop-shadow(.4cqh .5cqh 0 rgba(35,64,43,.3))}
+.ad .medal .rib{fill:#E4573D;stroke:#23402B;stroke-width:3;stroke-linejoin:round}
+.ad .medal .rib2{fill:#2F6B3F}
+.ad .medal .disc{fill:#EDBB3C;stroke:#23402B;stroke-width:3.5}
+.ad .medal .ring{fill:none;stroke:#23402B;stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round}
+.ad .medal .star{fill:#FFF6DC;stroke:#23402B;stroke-width:2.5;stroke-linejoin:round}
 
 /* ---------- an exhibition: framed works on a wall, each with its label ---------- */
 .work{width:var(--w,24cqw);margin:0;color:var(--ink)}
@@ -300,7 +315,8 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .face .bars li{display:grid;grid-template-columns:5cqh 1fr;gap:1.4cqh;align-items:center;padding:0;margin:0 0 .9cqh}
 .face .bars li::before{display:none}
 .bars b{font:800 var(--t-l)/1 var(--font);text-align:right}
-.bars span{position:relative;display:block;padding:.9cqh 1.4cqh;font:600 var(--t-s)/1.2 var(--font);white-space:nowrap}
-.bars span::before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:calc(var(--part) * 100%);background:var(--accent,var(--red));opacity:.42;border-radius:.5cqh;outline:max(1.5px,.3cqh) solid var(--ink)}
+.bars span{display:block;padding:.9cqh 1.4cqh;font:600 var(--t-s)/1.2 var(--font);white-space:nowrap;border-radius:.5cqh;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent,var(--red)) 45%,transparent) 0 calc(var(--part) * 100%),rgba(22,27,46,.07) 0)}   /* the bar: how many of the first number are left */
+
 .plate .by{margin-top:1.6cqh;font:700 var(--t-l)/1.1 var(--font)}
 .work figcaption a{white-space:nowrap}

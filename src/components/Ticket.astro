@@ -1,12 +1,19 @@
 ---
-// One line of the job post, stamped where the page shows its proof. The words are Dream Games' own.
-// at, top: only for a ticket that hangs on a wall by itself (line.css).
+// One line of the job post, as a sticker stuck where the page shows its proof. The words are Dream Games' own.
+// The row of boxes counts along the ride: the lines shown up to here are ticked (content/facts.ts: asked).
+// at, top: only for a sticker that sits on a wall by itself (line.css).
+import { asked } from '../content/facts';
 interface Props { text: string; w?: string; tilt?: string; at?: number; top?: number }
-const { text, w = '36cqw', tilt = '-2deg', at, top } = Astro.props;
+const { text, w = '44cqh', tilt = '-3deg', at, top } = Astro.props;
 const place = at === undefined ? '' : `;--at:${at};--top:${top ?? 20}`;
+const n = asked.indexOf(text) + 1;
+if (!n) throw new Error(`Ticket: "${text}" is not one of the job post's lines in content/facts.ts`);
 ---
-<div class="ticket" style={`--w:${w};--tilt:${tilt}${place}`}>
-  <small>Product Specialist, requirements</small>
-  <p>{text}</p>
-  <i role="img" aria-label="shown here"></i>
-</div>
+<aside class="ticket" style={`--w:${w};--tilt:${tilt}${place}`} aria-label={`The job post asks for: ${text}. Shown here. ${n} of ${asked.length} so far.`}>
+  <svg class="tick" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" /><path d="M17 31l9 9l18-21" /></svg>
+  <div>
+    <small>The job post asks for</small>
+    <p>{text}</p>
+    <span class="pips" aria-hidden="true">{asked.map((_, i) => <i class={i < n ? 'on' : ''}></i>)}<b>{n} of {asked.length}</b></span>
+  </div>
+</aside>
