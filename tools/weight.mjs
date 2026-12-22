@@ -4,7 +4,7 @@
 // pictures, films and fonts travel as they are. Run `npm run build` first.
 //   node tools/weight.mjs            W, H in the environment set the window (default 1440 x 900); LIST=1 names every file on landing
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { serve } from './serve.mjs';
 
@@ -14,11 +14,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const MB = n => (n / 1048576).toFixed(2) + ' MB', KB = n => Math.round(n / 1024) + ' KB';
 
 mkdirSync(out, { recursive: true });
+const profile = join(out, 'profile-weight-' + process.pid);
 const asked = new Map();                                   // path -> size; a file asked for twice (a film in parts) counts once
 const server = serve(dist, PORT, (path, size) => asked.set(size < 0 ? path + ' (missing)' : path, Math.max(0, size)));
 
 const chrome = spawn('/snap/bin/chromium', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required',
-  '--remote-debugging-port=' + CDP, '--user-data-dir=' + join(out, 'profile-weight-' + process.pid), '--window-size=' + W + ',' + H, 'about:blank'], { stdio: 'ignore' });
+  '--remote-debugging-port=' + CDP, '--user-data-dir=' + profile, '--window-size=' + W + ',' + H, 'about:blank'], { stdio: 'ignore' });
 
 async function connect() {
   for (let i = 0; i < 80; i++) {
@@ -69,5 +70,7 @@ try {
   console.log('could not measure: ' + e.message); code = 1;
 } finally {
   chrome.kill(); server.close();
+  await sleep(500);
+  rmSync(profile, { recursive: true, force: true });       // a new, empty browser every run, and nothing of it left behind
 }
 process.exit(code);
