@@ -6,8 +6,8 @@ interface Props { kind: 'film' | 'video' | 'slide'; src?: string; title?: string
 const { kind, src, title = '', cap, power = 0.7, tint = '#BFD4FF', h = '82cqh', at = 0 } = Astro.props;
 ---
 <div class="kiosk" style={`--h:${h};--at:${at}`}>
-  {kind === 'film' && <div class="scr" data-big="film" data-light="screen" data-power={power} data-tint={tint}><iframe src={src} title={title} loading="lazy" tabindex="-1"></iframe></div>}
-  {kind === 'video' && <div class="scr" data-big="video" data-light="screen" data-power={power} data-tint={tint}><video src={src} muted loop playsinline preload="metadata" aria-label={title}></video></div>}
+  {kind === 'film' && <div class="scr" data-big="film" data-light="screen" data-power={power} data-tint={tint}><iframe data-src={src} title={title} tabindex="-1"></iframe></div>}
+  {kind === 'video' && <div class="scr" data-big="video" data-light="screen" data-power={power} data-tint={tint}><video data-src={src} muted loop playsinline preload="metadata" aria-label={title}></video></div>}
   {kind === 'slide' && <div class="scr slide" data-light="screen" data-power={power * 0.6} data-tint={tint}><slot /></div>}
   {cap && <p class="cap">{cap}</p>}
 </div>

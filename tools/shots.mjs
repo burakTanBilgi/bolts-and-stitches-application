@@ -16,7 +16,7 @@ const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist'),
 const [name = 'shot', ...places] = process.argv.slice(2);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.json': 'application/json', '.jpg': 'image/jpeg' };
+  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json', '.jpg': 'image/jpeg' };
 
 mkdirSync(out, { recursive: true });
 const server = createServer(async (req, res) => {

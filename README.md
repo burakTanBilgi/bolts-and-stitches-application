@@ -67,6 +67,7 @@ tools/
   firefox.mjs              the same stills in headless Firefox (WebDriver BiDi), for a second browser engine
   check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, clicks, the
                            passengers' blinking, breathing and small acts, links, a small window. Prints PASS or FAIL for each
+  weight.mjs               adds up what a visit downloads: on landing, and by the end of the whole ride
 ```
 
 ### The line
@@ -80,6 +81,12 @@ A thing is placed by two numbers: `--at`, its left edge in hundredths of the win
 and `--top`. The rule is in `styles/line.css`.
 
 To add to the ride: write a component in `components/line/`, add it to the list in `pages/index.astro`.
+
+Only what is near is there. Every section and spot starts switched off: not laid out, and nothing of it fetched. The
+ride (`scripts/ride.ts`) switches a spot on about one and a third window widths before it can be seen, and off again
+behind the train. Pictures, films and videos inside a spot carry their address in `data-src` and are fetched at that
+moment. On landing the page fetches 23 files, 2.0 MB; the whole ride fetches 15 MB, nearly half of it the game's
+opening film (`node tools/weight.mjs`, 1440 x 900, sizes on disk, 22 December).
 
 ### Light
 
@@ -128,9 +135,10 @@ Playfair Display on the project advertisements. All are under the SIL Open Font 
 
 ```sh
 npm run build
-node tools/check.mjs              # 25 checks in headless Chromium at 1440 x 900; W and H change the window
+node tools/check.mjs              # 26 checks in headless Chromium at 1440 x 900; W and H change the window
 node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
 node tools/firefox.mjs name 2.5 7 # the same in Firefox; prints script errors
+node tools/weight.mjs             # what a visit downloads, on landing and over the whole ride
 ```
 
 ## Not tested

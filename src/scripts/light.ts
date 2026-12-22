@@ -48,8 +48,11 @@ function boxOf(l: Light): Box | null {
   if (l.box) return l.box;
   const r = l.el.getBoundingClientRect(), L = l.layer.getBoundingClientRect(), G = glass.getBoundingClientRect();
   if (!r.width) return null;
-  return (l.box = { x: r.left - L.left, y: r.top - G.top, w: r.width, h: r.height });
+  const box = { x: r.left - L.left, y: r.top - G.top, w: r.width, h: r.height };
+  if (arrived(l.el)) l.box = box;           // a picture still on its way may change the size: measure again next time
+  return box;
 }
+const arrived = (el: HTMLElement) => (el instanceof HTMLImageElement ? [el] : Array.from(el.querySelectorAll('img'))).every(i => i.complete);
 function forget() { for (const l of lights) l.box = null; }
 
 function oval(cx: number, cy: number, rx: number, ry: number, colour: number[], power: number, hold = 0.4) {

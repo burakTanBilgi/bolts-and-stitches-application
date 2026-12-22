@@ -1,10 +1,11 @@
 ---
 // One composition on the line, `span` window widths long. Its things go into the layer they belong to:
 // slot "far" on the station's far wall, "mid" standing on the platform, "near" on a tunnel's wall.
+// It starts switched off (not laid out, nothing of it fetched); the ride switches it on as the train comes near.
 interface Props { span?: number; id?: string }
 const { span = 1, id } = Astro.props;
 ---
-<div class="spot" style={`--span:${span}`} id={id}>
+<div class="spot off" style={`--span:${span}`} id={id}>
   {Astro.slots.has('far') && <div class="far layer"><slot name="far" /></div>}
   {Astro.slots.has('mid') && <div class="mid layer"><slot name="mid" /></div>}
   {Astro.slots.has('near') && <div class="near layer"><slot name="near" /></div>}

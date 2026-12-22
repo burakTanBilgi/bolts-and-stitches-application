@@ -431,7 +431,7 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .pb.sky .panel{position:absolute;inset:0 70% 0 0;padding:3.4cqw 2.2cqw 3cqw 3.2cqw;border-right:.14cqw solid rgba(255,255,255,.14);background:#050505}
 .pb.sky h3{font:700 6.2cqw/1 'Playfair Display',Georgia,serif;text-transform:uppercase;color:rgb(255,240,200);margin-bottom:.9cqw}
 .pb.sky .desc{font:600 2.1cqw/1.2 var(--font);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:1.5cqw}
-.pb.sky .story{font:italic 400 2.3cqw/1.45 Georgia,serif;color:rgba(255,255,255,.7)}
+.pb.sky .story{font:italic 400 2.2cqw/1.4 Georgia,serif;color:rgba(255,255,255,.7)}
 .pb.sky .map{position:absolute;left:30%;top:0;width:70%;height:100%;object-fit:cover}
 .pb.sky .blurb{position:absolute;right:2cqw;bottom:2cqw;width:34.5cqw;padding:1.6cqw 1.8cqw 1.8cqw;border-radius:1.4cqw;background:rgba(20,20,30,.86);border:.14cqw solid rgba(255,255,255,.14)}
 .pb.sky .blurb b{display:block;font:700 3.3cqw/1.1 'Playfair Display',Georgia,serif;color:#fff;margin-bottom:.6cqw}

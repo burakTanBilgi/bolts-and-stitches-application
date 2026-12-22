@@ -7,14 +7,14 @@ interface Props { at: number; top: number; w: string; href: string }
 const { at, top, w, href } = Astro.props;
 const traits: [string, number][] = [['Openness', 70], ['Conscientiousness', 85], ['Extraversion', 60], ['Agreeableness', 75], ['Neuroticism', 40]];
 const cx = 145, cy = 94, R = 68;
-const at_ = (i: number, r: number) => {                 // the first axis points up, the rest follow clockwise
+const point = (i: number, r: number) => {                 // the first axis points up, the rest follow clockwise
   const a = -Math.PI / 2 + i * 2 * Math.PI / traits.length;
   return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
 };
-const ring = (r: number) => traits.map((_, i) => at_(i, r).map(v => v.toFixed(1)).join(',')).join(' ');
-const shape = traits.map(([, v], i) => at_(i, R * v / 100).map(n => n.toFixed(1)).join(',')).join(' ');
+const ring = (r: number) => traits.map((_, i) => point(i, r).map(v => v.toFixed(1)).join(',')).join(' ');
+const shape = traits.map(([, v], i) => point(i, R * v / 100).map(n => n.toFixed(1)).join(',')).join(' ');
 const labels = traits.map(([name], i) => {
-  const [x, y] = at_(i, R + 8);
+  const [x, y] = point(i, R + 8);
   return { name, x: x.toFixed(1), y: (y + (i === 0 ? -2 : y > cy ? 9 : 4)).toFixed(1), anchor: Math.abs(x - cx) < 4 ? 'middle' : x > cx ? 'start' : 'end' };
 });
 ---
@@ -22,7 +22,7 @@ const labels = traits.map(([name], i) => {
   <div class="in">
     <svg class="radar" viewBox="0 0 326 172" aria-hidden="true">
       {[1, 2, 3, 4, 5].map(n => <polygon points={ring(R * n / 5)} fill="none" stroke="#4d4d4d" stroke-width="1" />)}
-      {traits.map((_, i) => <line x1={cx} y1={cy} x2={at_(i, R)[0].toFixed(1)} y2={at_(i, R)[1].toFixed(1)} stroke="#4d4d4d" stroke-width="1" />)}
+      {traits.map((_, i) => <line x1={cx} y1={cy} x2={point(i, R)[0].toFixed(1)} y2={point(i, R)[1].toFixed(1)} stroke="#4d4d4d" stroke-width="1" />)}
       <polygon points={shape} fill="#c73a3a" fill-opacity=".35" stroke="#c73a3a" stroke-width="2" stroke-linejoin="round" />
       {labels.map(l => <text x={l.x} y={l.y} text-anchor={l.anchor}>{l.name}</text>)}
     </svg>

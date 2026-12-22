@@ -42,12 +42,12 @@ export function layLine() {
   let at = 0;
   for (const el of Array.from(world.children) as HTMLElement[]) {
     if (!el.matches('.tunnel,.station')) continue;
-    const sec: Section = { el, from: at, len: 0, dark: el.matches('.tunnel'), on: true, spots: [] };
+    const sec: Section = { el, from: at, len: 0, dark: el.matches('.tunnel'), on: !el.classList.contains('off'), spots: [] };
     for (const s of Array.from(el.querySelectorAll<HTMLElement>(':scope > .spot'))) {
       const span = parseFloat(s.style.getPropertyValue('--span')) || 1;
       s.style.setProperty('--from', at.toFixed(3));
       s.dataset.from = at.toFixed(3);              // read by the test tool
-      sec.spots.push({ el: s, from: at, span, on: true });
+      sec.spots.push({ el: s, from: at, span, on: !s.classList.contains('off') });
       at += span;
     }
     sec.len = at - sec.from;
@@ -81,6 +81,18 @@ function measure() {
 const toX = (y: number) => (y - LID - DESCENT) * size.vh * GEAR / view.gw;
 export const scrollFor = (x: number) => size.top + (LID + DESCENT) * size.vh + x * view.gw / GEAR;   // used by links and by the test tool
 
+/* A spot's pictures, films and videos carry their address in data-src, and a toy its script in data-script: they are
+   fetched when the spot is first switched on, a good window's width before it can be seen, and not on landing. */
+function bring(spot: HTMLElement) {
+  spot.querySelectorAll<HTMLElement>('[data-src]').forEach(m => { m.setAttribute('src', m.dataset.src!); m.removeAttribute('data-src'); });
+  spot.querySelectorAll<HTMLElement>('[data-script]').forEach(m => {
+    const script = document.createElement('script');
+    script.src = m.dataset.script!;
+    m.removeAttribute('data-script');
+    document.head.appendChild(script);
+  });
+}
+
 let still = 0;
 function place(x: number, speed: number) {
   view.x = x = clamp(x, 0, view.length - 1);
@@ -93,7 +105,7 @@ function place(x: number, speed: number) {
     if (on !== sec.on) { sec.on = on; sec.el.classList.toggle('off', !on); }
     for (const s of sec.spots) {
       const seen = x > s.from - MARGIN_IN && x < s.from + s.span + MARGIN_OUT;
-      if (seen !== s.on) { s.on = seen; s.el.classList.toggle('off', !seen); }
+      if (seen !== s.on) { s.on = seen; s.el.classList.toggle('off', !seen); if (seen) bring(s.el); }
     }
     if (!sec.dark) out = Math.max(out, clamp((mid - sec.from) / 0.5 + 0.5) * clamp((sec.from + sec.len - mid) / 0.5 + 0.5));   // 1 well inside a station, 0 in a tunnel
   }

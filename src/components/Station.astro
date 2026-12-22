@@ -9,7 +9,7 @@ interface Props { accent: string; stop: number; name: string; line: 1 | 2 | 3 | 
 const { accent, stop, name, line, cars } = Astro.props;
 const train = [...cars].map((who, i) => `--c${i + 1}:url(/img/train_${who}${line}.webp)`).join(';');
 ---
-<section class="station" style={`--accent:${accent}`} aria-label={name}>
+<section class="station off" style={`--accent:${accent}`} aria-label={name}>
   <div class="back layer" aria-hidden="true"></div>
   <div class="rail layer" style={`--stop:${stop};${train}`} aria-hidden="true"><div class="train"></div></div>
   <div class="deck layer" aria-hidden="true"></div>

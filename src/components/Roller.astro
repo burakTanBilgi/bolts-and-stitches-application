@@ -9,7 +9,7 @@ const { posters, h = '80cqh', at = 0, secs = 40 } = Astro.props;
   {posters
     ? <div class="win" data-big="img" data-light="screen" data-power="0.22" data-tint="#FFE9C4">
         <div class="reel">
-          {posters.concat(posters[0]).map(p => <img src={p.src} alt={p.alt} loading="lazy" />)}
+          {posters.concat(posters[0]).map(p => <img data-src={p.src} alt={p.alt} />)}
         </div>
       </div>
     : <div class="win still" data-light="screen" data-power="0.2" data-tint="#FFE9C4">

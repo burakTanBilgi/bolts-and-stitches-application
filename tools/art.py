@@ -235,7 +235,7 @@ full = Image.merge('RGB', [ImageChops.add(c, ImageChops.subtract(Image.new('L', 
 full = Image.composite(full, wind, paint.point(lambda v: 255 if v > 8 else 0))
 wind = full.convert('RGBA')
 wind.putalpha(paint)
-save(wind, 'windsurf', 1800, 88)
+save(wind, 'windsurf', 1400, 82)
 
 
 # ---- the passengers and the animals -----------------------------------------------------------------------------------

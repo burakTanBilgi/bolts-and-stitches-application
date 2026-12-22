@@ -12,15 +12,16 @@ const W = +process.env.W || 1440, H = +process.env.H || 900, PORT = 4398, CDP = 
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist'), out = join(root, '.shots');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.json': 'application/json', '.jpg': 'image/jpeg' };
+  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json', '.jpg': 'image/jpeg' };
 
 mkdirSync(out, { recursive: true });
-const missing = [];
+const missing = [], asked = [];
 const server = createServer(async (req, res) => {
   let path = normalize(decodeURIComponent(req.url.split('?')[0]));
   if (path.endsWith('/')) path += 'index.html';
   try {
     const body = await readFile(join(dist, path));
+    asked.push(path);
     res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
     res.end(body);
   } catch { missing.push(path); res.writeHead(404); res.end('not found'); }
@@ -76,6 +77,10 @@ try {
   // 1. the page starts dark on the street
   const start = await state();
   say(start.x === 0 && start.lamp < 0.05, 'starts at the head of the line with the car lamp off', `x ${start.x}, lamp ${start.lamp}`);
+
+  // 1b. on landing only the street, the car and the head of the line are fetched: nothing of what lies further on
+  const early = asked.filter(p => /^\/(film|vid)\/|\/img\/(windsurf|train_|work_|ad_|sit_|laptop)|capmug\.js|\.woff2$/.test(p));
+  say(early.length === 0, 'on landing nothing of the far line is fetched', `${asked.length} files` + (early.length ? ', among them ' + early.slice(0, 5).join(' ') : ''));
 
   // 2. the whole ride: the train only ever goes forward and reaches the end; the lamp comes on
   const tall = await run(`document.documentElement.scrollHeight - innerHeight`);
