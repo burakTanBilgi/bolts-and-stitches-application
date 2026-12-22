@@ -27,9 +27,9 @@ a{color:inherit}
 
 /* the ride: a tall strip of scroll (ride.ts sets its height from the length of the line), one stage pinned to the screen */
 .ride{position:relative;height:400vh;--open:0;--z:0;--k:12}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-user-select:none}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;user-select:none;-webkit-user-select:none}
 .stage img{-webkit-user-drag:none}
-.stage p,.stage li,.stage code,.stage h2,.stage h3,.stage dd,.stage dt{-webkit-user-select:text;user-select:text;-webkit-user-select:text}   /* a drag marks texts only, never pictures */
+.stage p,.stage li,.stage code,.stage h2,.stage h3,.stage dd,.stage dt{user-select:text;-webkit-user-select:text}   /* a drag marks texts only, never pictures */
 
 /* read by machines and screen readers, not drawn: the same facts as the ride, as plain text (see TextVersion.astro) */
 .unseen{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
