@@ -1,62 +1,48 @@
 ---
-// Station 3: other work, hung like an exhibition. Each frame holds a drawing of the idea (not a screenshot; made by
-// tools/art.py from the art folder) and a label: what it is, how far it got, and where to read it. Private work has no
-// link, and the label says why.
+// Station 3: other work. Each project has an advertising board of its own on the wall, in the look of the project
+// itself (Tan, 22 Dec); the boards are in components/works/, one file each. Private work has no link, and says why.
 import Station from '../Station.astro';
 import Spot from '../Spot.astro';
 import Sign from '../Sign.astro';
+import Uruk from '../works/Uruk.astro';
+import Aiden from '../works/Aiden.astro';
+import Kimera from '../works/Kimera.astro';
+import Gesturecore from '../works/Gesturecore.astro';
+import Doxa from '../works/Doxa.astro';
+import Hakoniwa from '../works/Hakoniwa.astro';
+import Sky from '../works/Sky.astro';
 const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
+const W = 'min(60cqw,120cqh)';     // a board's width: most of a window, and never taller than the wall has room for
+const TOP = 11.5;
+// The boards hang 70 apart along the wall (hundredths of a window), across two spots. The other train stands past the
+// last board, with a stretch of free wall between them where the bench is: so no board is ever behind the train.
 ---
-<Station name="Station 3: other work" accent="#7B5CD6" stop={5} line={3} cars="abb">
+<Station name="Station 3: other work" accent="#7B5CD6" stop={7.9} line={3} cars="abb">
 
-  <Spot span={2.2} id="works">
+  <Spot span={3.1} id="works">
     <Fragment slot="far">
-      <Sign at={-84} top={24} name="Other Work" sub="built outside the game" />
-      <figure class="work" style="--at:-44;--top:13;--bg:#16284F">
-        <div class="art" style="--pic:url(/img/work_uruk.webp)"></div>
-        <figcaption><b>Uruk</b>A plan to rebuild Aiden, Kimera and Prefrontal as one package: a small security core in Rust and a written rulebook. <span class="tag">plan only, nothing built</span></figcaption>
-      </figure>
-      <figure class="work" style="--at:-14;--top:13;--bg:#3A2A5E">
-        <div class="art" style="--pic:url(/img/work_aiden.webp)"></div>
-        <figcaption><b>Aiden</b>My assistant system: AI agents that work together across my laptops. 3,015 + 3,102 tests pass. <span class="tag">private: it holds my own hardware, account and network details</span></figcaption>
-      </figure>
-      <figure class="work" style="--at:16;--top:13;--bg:#1F5A4E">
-        <div class="art" style="--pic:url(/img/work_kimera.webp)"></div>
-        <figcaption><b>Kimera</b>A narrow, audited door that lets AI coding agents use idle low-end machines. It ran this game's bot tests on the old MacBook. <a href={gh('Kimera')}>On GitHub</a> <span class="tag open">public</span></figcaption>
-      </figure>
-    </Fragment>
-    <Fragment slot="mid">
-      <div class="bench" style="--at:50" aria-hidden="true"></div>
+      <Sign at={-121} top={24} name="Other Work" sub="built outside the game" />
+      <Uruk w={W} at={-91} top={TOP} />
+      <Aiden w={W} at={-21} top={TOP} />
+      <Kimera w={W} at={49} top={TOP} href={gh('Kimera')} />
     </Fragment>
   </Spot>
 
-  <Spot span={2.4} id="works-more">
+  <Spot span={3.6} id="works-more">
     <Fragment slot="far">
-      <figure class="work" style="--at:-90;--top:13;--bg:#0F3550">
-        <div class="art" style="--pic:url(/img/work_gesturecore.webp)"></div>
-        <figcaption><b>gesturecore</b>Turns hand-tracking points into clean gesture events: pinches, poses, movements. Gestures are declared as data. <a href={gh('gesturecore')}>On GitHub</a> <span class="tag open">public</span></figcaption>
-      </figure>
-      <figure class="work" style="--at:-60;--top:13;--bg:#2B1B3F">
-        <div class="art" style="--pic:url(/img/work_doxa.webp)"></div>
-        <figcaption><b>Doxa</b>A character profiler: radar and scatter charts of a person's traits. React and Recharts. <a href={gh('Doxa')}>On GitHub</a> <span class="tag open">public</span></figcaption>
-      </figure>
-      <figure class="work" style="--at:-30;--top:13;--bg:#284B63">
-        <div class="art" style="--pic:url(/img/work_hakoniwa.webp)"></div>
-        <figcaption><b>Hakoniwa</b>A visual tool for grid layouts with puzzle-tab connectors. Exports JSON or React. <a href={gh('Hakoniwa')}>On GitHub</a> <span class="tag open">public</span></figcaption>
-      </figure>
-      <figure class="work" style="--at:0;--top:13;--bg:#0E1430">
-        <div class="art" style="--pic:url(/img/work_yildizlar.webp)"></div>
-        <figcaption><b>Yıldızlar Projesi</b>A star-map and poster studio in p5.js, made because a friend wanted a star map. <a href={gh('yildizlarProjesi')}>On GitHub</a> <span class="tag open">public</span></figcaption>
-      </figure>
+      <Gesturecore w={W} at={-142.3} top={TOP} href={gh('gesturecore')} />
+      <Doxa w={W} at={-72.3} top={TOP} href={gh('Doxa')} />
+      <Hakoniwa w={W} at={-2.3} top={TOP} href={gh('Hakoniwa')} />
+      <Sky w={W} at={67.7} top={TOP} href={gh('yildizlarProjesi')} />
     </Fragment>
     <Fragment slot="mid">
-      <div class="bin" style="--at:38" aria-hidden="true"></div>
+      <div class="bin" style="--at:-150" aria-hidden="true"></div>
     </Fragment>
   </Spot>
 
-  <Spot span={2.8} id="works-end">
+  <Spot span={3.5} id="works-end">
     <Fragment slot="mid">
-      <div class="bench" style="--at:-4">
+      <div class="bench" style="--at:-150">
         <div class="sitter frog" style="--seat:62.2%" data-act="/img/sit_frog_act.webp,1300,5500,10000,1" role="img" aria-label="A frog in a duffle coat and a red scarf sits on the bench, an umbrella beside it, and sips coffee from a paper cup.">
           <span class="eyelid" data-blink="2600,6400,150,0.15" aria-hidden="true"></span><span class="eyelid r" aria-hidden="true"></span>
         </div>

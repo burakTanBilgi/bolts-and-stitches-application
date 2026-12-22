@@ -1,0 +1,24 @@
+---
+// The star map's billboard: a poster as the tool itself lays one out (its "side-split": a text panel beside the map),
+// showing what the tool shows when Orion is chosen: the name, the tool's own title and words for it, Orion's lines in
+// gold. The sky is drawn by tools/sky.py from the project's own star catalogue and constellation lines, with the
+// tool's projection and star colours. The box in the corner (the tool's frosted box) says what the project is.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string; href: string }
+const { at, top, w, href } = Astro.props;
+---
+<Board w={w} at={at} top={top} look="pb sky" power={0.9}>
+  <div class="in">
+    <img class="map" src="/img/work_sky.svg" alt="A star map around Orion: about a thousand stars at their catalogued places, coloured by their temperature; the constellations' lines in faint white, Orion's in gold." loading="lazy" decoding="async" />
+    <div class="panel">
+      <h3>Orion</h3>
+      <p class="desc">The Hunter</p>
+      <p class="story">Orion was a giant huntsman placed in the stars by Zeus. He faces the charging Taurus while being followed by his two dogs, Canis Major and Canis Minor.</p>
+    </div>
+    <div class="blurb">
+      <b>Yıldızlar Projesi</b>
+      <p>A star-map and poster studio in p5.js, made because a friend wanted a star map.</p>
+      <p class="links"><a href={href} aria-label="Yıldızlar Projesi on GitHub">On GitHub</a><span class="tag">public</span></p>
+    </div>
+  </div>
+</Board>

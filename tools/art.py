@@ -449,11 +449,22 @@ rat = Image.open(f'{SRC}/../../../assets/sprites/rat_reach.png').convert('RGBA')
 save(rat, 'rat_reach', 640, 92)
 
 
-# ---- the framed works at station 3 ------------------------------------------------------------------------------------
-# One drawing for each project, of its idea (not a screenshot), in the line's own ink look. They were flat icons before;
-# Tan asked (21 Dec, 19:49) whether every board had been made with care, and these seven had not. Each fills its frame.
-for name in ('uruk', 'aiden', 'kimera', 'gesturecore', 'doxa', 'hakoniwa', 'yildizlar'):
-    save(Image.open(f'{SRC}/works/{name}.png').convert('RGB'), f'work_{name}', 960, 84)
+# ---- the picture on Kimera's billboard at station 3 --------------------------------------------------------------------
+# Kimera's documentation is laid out as a children's picture book: flat inks on cream paper, each device an animal.
+# Its billboard is a spread of that book, and this is the picture on its light page: cut down to the printed part,
+# its edges faded out, so that the page's own paper (given the picture's paper colour) surrounds it without a seam.
+# (The seven ink drawings made on 21 Dec for the earlier frames stay in works/, unused: Tan did not like them.)
+book = Image.open(f'{SRC}/works/kimera_book.png').convert('RGB')
+paper = book.getpixel((40, 40))
+printed = ImageChops.difference(book, Image.new('RGB', book.size, paper)).convert('L').point(lambda v: 255 if v > 30 else 0)
+box = printed.filter(ImageFilter.MedianFilter(7)).getbbox()
+pad = round(book.width * 0.035)
+book = book.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(book.width, box[2] + pad), min(book.height, box[3] + pad)))
+edge = Image.new('L', book.size, 0)
+edge.paste(255, (pad, pad, book.width - pad, book.height - pad))
+book.putalpha(edge.filter(ImageFilter.GaussianBlur(pad / 2.2)))
+save(book, 'work_kimera_book', 720, 84)
+print('kimera book: paper colour #%02x%02x%02x' % paper)
 
 
 # ---- the street at the start ------------------------------------------------------------------------------------------

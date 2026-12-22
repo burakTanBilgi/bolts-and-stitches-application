@@ -1,0 +1,48 @@
+---
+// Hakoniwa's billboard, in its own dark theme (src/index.css in its repository: aubergine, warm orange, green; Space
+// Grotesk for the name). The board on it is drawn as the tool draws one: a grid of cells, cells merged into pieces,
+// each piece one closed path, and between two pieces a round tab on one side that is a socket on the other.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string; href: string }
+const { at, top, w, href } = Astro.props;
+const COLS = 5, ROWS = 3, C = 40;                        // the grid, and a cell's side
+const NECK = 4.2, KNOB = 6.2;                            // half the width of a tab's neck, and the radius of its knob
+// the pieces: [column, row, columns wide, rows tall, colour]
+const pieces: [number, number, number, number, string][] = [
+  [0, 0, 2, 1, '#d68b54'], [2, 0, 1, 2, '#3a3247'], [3, 0, 2, 1, '#5fb68f'],
+  [0, 1, 1, 2, '#3a3247'], [1, 1, 1, 1, '#f0bf9c'], [3, 1, 1, 1, '#2a2434'], [4, 1, 1, 2, '#e6a378'],
+  [1, 2, 2, 1, '#7fc9a6'], [3, 2, 1, 1, '#3a3247'],
+];
+// Which way the tab on a cell's edge points: +1 down or right, -1 up or left. Both pieces that share the edge ask the
+// same question, so one's tab is the other's socket.
+const way = (x: number, y: number, upright: boolean) => ((x * 7 + y * 13 + (upright ? 5 : 0)) % 3 === 0 ? -1 : 1);
+// One cell-long stretch of an outline, from (x, y) along (dx, dy), with a tab unless it lies on the board's rim.
+function stretch(x: number, y: number, dx: number, dy: number, rim: boolean, bulge: number) {
+  const end = `L${x + dx * C} ${y + dy * C}`;
+  if (rim) return end;
+  const [bx, by] = dx ? [0, bulge] : [bulge, 0];         // the tab's direction
+  const sweep = dx * by - dy * bx < 0 ? 1 : 0;
+  const a = [x + dx * (C / 2 - NECK), y + dy * (C / 2 - NECK)], b = [x + dx * (C / 2 + NECK), y + dy * (C / 2 + NECK)];
+  return `L${a[0]} ${a[1]}A${KNOB} ${KNOB} 0 1 ${sweep} ${b[0]} ${b[1]}${end}`;
+}
+function outline([px, py, pw, ph]: [number, number, number, number, string]) {
+  let d = `M${px * C} ${py * C}`;
+  for (let i = 0; i < pw; i++) d += stretch((px + i) * C, py * C, 1, 0, py === 0, way(px + i, py, false));                               // the top, rightwards
+  for (let j = 0; j < ph; j++) d += stretch((px + pw) * C, (py + j) * C, 0, 1, px + pw === COLS, way(px + pw, py + j, true));             // the right side, downwards
+  for (let i = pw - 1; i >= 0; i--) d += stretch((px + i + 1) * C, (py + ph) * C, -1, 0, py + ph === ROWS, way(px + i, py + ph, false));  // the bottom, leftwards
+  for (let j = ph - 1; j >= 0; j--) d += stretch(px * C, (py + j + 1) * C, 0, -1, px === 0, way(px, py + j, true));                       // the left side, upwards
+  return d + 'Z';
+}
+---
+<Board w={w} at={at} top={top} look="pb hako" power={0.9}>
+  <div class="in">
+    <svg class="board" viewBox={`-2 -2 ${COLS * C + 4} ${ROWS * C + 4}`} aria-hidden="true">
+      {pieces.map(p => <path d={outline(p)} fill={p[4]} />)}
+    </svg>
+    <div class="txt">
+      <h3>Hakoniwa</h3>
+      <p class="say">A visual tool for grid layouts with puzzle-tab connectors. Exports JSON or React.</p>
+      <p class="links"><a href={href}>Hakoniwa on GitHub</a><span class="tag">public</span></p>
+    </div>
+  </div>
+</Board>

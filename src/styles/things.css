@@ -329,16 +329,114 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .ad .medal .ring{fill:none;stroke:#23402B;stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round}
 .ad .medal .star{fill:#FFF6DC;stroke:#23402B;stroke-width:2.5;stroke-linejoin:round}
 
-/* ---------- an exhibition: framed works on a wall, each with its label ---------- */
-.work{width:var(--w,24cqw);margin:0;color:var(--ink)}
-.work .art{position:relative;aspect-ratio:16/9;background:var(--bg,#1D2A4D) var(--pic,none) 50% 50%/cover no-repeat;border:var(--line) solid var(--ink);
-  box-shadow:0 0 0 1.4cqh #F7F1E3,0 0 0 calc(1.4cqh + var(--line)) var(--ink),.8cqh 3cqh 0 1.2cqh rgba(10,14,30,.22),1.6cqh 6cqh 5cqh rgba(0,0,0,.3)}
-.work figcaption{margin:3.4cqh 0 0;padding:1.6cqh 2cqh 1.8cqh;background:#FBF6EA;border:var(--line) solid var(--ink);border-radius:.6cqh;font:500 var(--t-s)/1.3 var(--font);box-shadow:.4cqh 1.2cqh 0 rgba(10,14,30,.25)}
-.work figcaption b{display:block;font:800 var(--t-m)/1.15 var(--font);margin-bottom:.4cqh}
-.work figcaption a{font-weight:700}
-.work figcaption a:hover{background:var(--yellow)}
-.work .tag{display:inline-block;margin-top:.7cqh;padding:.4cqh 1cqh;border-radius:.5cqh;background:var(--ink);color:#F7F1E3;font:700 .9em/1.2 var(--font)}
-.work .tag.open{background:#2B8D50}
+/* ---------- the project billboards at station 3 ----------
+   Each project has an advertisement of its own, in the look of the project itself (Tan, 22 Dec: where the projects are
+   it should look like advertising boards; Aiden, Kimera and Uruk in the look of their documentation; the others less
+   like a stock picture). Aiden, Uruk and Kimera follow their documentation (from a written description of it); gesturecore,
+   Doxa, Hakoniwa and the star map follow the colours, faces and drawings of their own public code.
+   A billboard is a small page of its own: its face is a container, so inside it cqw is a hundredth of the BILLBOARD's
+   width, and the whole advertisement scales as one piece. (So no --t-* and no cqh of the window in here.)
+   Sizes: running text 2.9cqw, nothing under 2.1cqw. */
+.pb .face{container-type:size;aspect-ratio:23/10;padding:0;overflow:hidden;border-radius:.9cqh;background:var(--ground,#111);color:var(--type,#eee)}
+.pb .face::before{z-index:3;background:linear-gradient(rgba(255,238,196,.2),transparent 42%)}   /* the lamps' light lies on the print */
+.pb .face > .in{position:absolute;inset:0;font:500 2.9cqw/1.3 var(--font)}
+.pb .in::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--grain,.2);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}   /* paper grain */
+.pb .in p,.pb .in h3{margin:0}
+.pb .in svg{display:block;overflow:visible}
+.pb .say{font:500 2.9cqw/1.3 var(--font)}
+.pb .links{display:flex;align-items:center;gap:1.3cqw}
+.pb .links a{display:inline-block;padding:1cqw 1.9cqw .95cqw;border-radius:5cqw;background:var(--btn,var(--type));color:var(--btn-ink,var(--ground));font:800 2.3cqw/1 var(--font);text-decoration:none;white-space:nowrap}
+.pb .links a:hover{background:var(--btn,var(--type));filter:brightness(1.18)}
+.pb .tag{display:inline-block;padding:.6cqw 1.1cqw;border-radius:.6cqw;background:#2B8D50;color:#F7F1E3;font:700 2.1cqw/1.15 var(--font);white-space:nowrap}
+
+/* Aiden: its documentation is a dark art-deco night poster, gold on umber, with a stepped tower as its mark */
+.pb.aiden{--ground:#1f1508;--type:#f4ead2;--grain:.3}
+.pb.aiden .face{background:radial-gradient(70% 95% at 50% 0,#3a2710,transparent 72%),#1f1508}
+.pb.aiden .tower{position:absolute;left:-2.5cqw;bottom:0;height:100%;width:auto}
+.pb.aiden .txt{position:absolute;left:37.5cqw;right:3cqw;top:3.2cqw;bottom:3cqw;display:flex;flex-direction:column}
+.pb.aiden .eye{font:700 2.1cqw/1 'Josefin Sans',var(--font);letter-spacing:.26em;text-transform:uppercase;color:#e08a12;margin-bottom:1cqw}
+.pb.aiden h3{font:400 12.4cqw/.84 Limelight,var(--font);letter-spacing:.07em;text-transform:uppercase;color:#f2a531;text-shadow:.42cqw .42cqw 0 #6e3608;margin-bottom:1.3cqw}
+.pb.aiden .rule{display:block;flex:none;height:.62cqw;margin:1.2cqw 0;background:repeating-linear-gradient(90deg,#e08a12 0 .62cqw,transparent .62cqw 1.5cqw)}   /* its dashed rule of accent squares */
+.pb.aiden .chips{margin-top:auto;display:flex;align-items:center;gap:1.4cqw;font:700 2.1cqw/1.15 'Josefin Sans',var(--font);letter-spacing:.1em;text-transform:uppercase}
+.pb.aiden .chips b{flex:none;border:.24cqw solid #e08a12;padding:.8cqw 1cqw .5cqw;color:#f2a531;font-weight:700;white-space:nowrap}       /* a solid line: live */
+.pb.aiden .chips b.lock{border-style:double;border-width:.6cqw;rotate:-3deg;color:#f4ead2}
+.pb.aiden .why{margin-top:1cqw;font:500 2.2cqw/1.25 var(--font);color:#d9c9a4}
+
+/* Uruk: a plan, so it is drawn as its documentation draws what is planned: in dashed lines, on the light paper of a diagram page */
+.pb.uruk{--ground:#ece7dc;--type:#1f2230;--btn:#1f2230;--grain:.26}
+.pb.uruk .txt{position:absolute;left:3.4cqw;top:3.2cqw;bottom:3cqw;width:44cqw;display:flex;flex-direction:column}
+.pb.uruk .eye{font:700 2.1cqw/1 'Josefin Sans',var(--font);letter-spacing:.2em;text-transform:uppercase;color:#7a2f92;margin-bottom:.6cqw}
+.pb.uruk .name{width:36cqw;height:auto;margin:0 0 .5cqw -.4cqw}
+.pb.uruk .name text{font:400 60px Limelight,var(--font);letter-spacing:.07em;fill:#ecd4f3;stroke:#7a2f92;stroke-width:1.5;stroke-dasharray:5 3.2}
+.pb.uruk .key{margin-top:auto;display:flex;align-items:center;gap:1cqw;font:700 2.1cqw/1 'Josefin Sans',var(--font);letter-spacing:.12em;text-transform:uppercase;color:#4a4d5c}
+.pb.uruk .key svg{width:5.4cqw;height:.9cqw}
+.pb.uruk .key span + svg{margin-left:1.6cqw}
+.pb.uruk .plan{position:absolute;right:2.6cqw;top:50%;translate:0 -50%;width:47cqw;height:auto}
+.pb.uruk .plan text{font:700 9.4px 'Josefin Sans',var(--font);text-anchor:middle;fill:#1f2230}
+.pb.uruk .plan .cap{letter-spacing:.2em}
+.pb.uruk .plan .sm{font-weight:600;font-size:8.9px;fill:#4a4d5c}
+.pb.uruk .is{fill:#fbf3df;stroke:#1f2230;stroke-width:1.5}
+.pb.uruk .will{fill:#ecd4f3;stroke:#7a2f92;stroke-width:1.6;stroke-dasharray:5 3.4}
+.pb.uruk .will.in2{fill:#f6e9f9}
+.pb.uruk .to{fill:none;stroke:#1f2230;stroke-width:1.5;stroke-dasharray:4 3;stroke-linecap:round;stroke-linejoin:round}
+.pb.uruk .to.tip{stroke-dasharray:none}
+
+/* Kimera: its documentation is a children's picture book, one page dark, the facing page light, a fold between them */
+.pb.kimera{--ground:#26303a;--type:#eef2f4;--btn:#e0672c;--btn-ink:#1d1a12;--grain:.22}
+.pb.kimera .night{position:absolute;inset:0 50% 0 0;padding:2.6cqw 3.2cqw 3cqw 3.6cqw;display:flex;flex-direction:column;background:#26303a}
+.pb.kimera h3{font:400 11.4cqw/.82 'Caveat Brush',var(--font);color:#f2c53d;margin-bottom:.4cqw}
+.pb.kimera .sub{font:400 4.2cqw/1 'Caveat Brush',var(--font);color:#f7dc7e;margin-bottom:1.4cqw;white-space:nowrap}
+.pb.kimera .links{margin-top:auto}
+.pb.kimera .day{position:absolute;inset:0 0 0 50%;background:#faecdb}
+.pb.kimera .day img{position:absolute;inset:1.2cqw 1.6cqw 1.2cqw 2.4cqw;width:calc(100% - 4cqw);height:calc(100% - 2.4cqw);object-fit:contain}
+.pb.kimera .fold{position:absolute;left:50%;top:0;bottom:0;width:9cqw;translate:-50% 0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 38%,rgba(0,0,0,.42) 50%,rgba(60,40,10,.2) 53%,rgba(60,40,10,.07) 72%,transparent)}
+
+/* gesturecore: its own bench is a dark instrument panel: measurements in grey, colour kept for state */
+.pb.gesture{--ground:#04080c;--type:#cfe3e8;--btn:#4fd1e0;--btn-ink:#04080c;--grain:0}
+.pb.gesture .face{background:linear-gradient(rgba(126,209,224,.055) .12cqw,transparent .12cqw) 0 0/4.6cqw 4.6cqw,linear-gradient(90deg,rgba(126,209,224,.055) .12cqw,transparent .12cqw) 0 0/4.6cqw 4.6cqw,#04080c}
+.pb.gesture .hand{position:absolute;left:2.4cqw;top:2.4cqw;height:38.6cqw;width:auto}
+.pb.gesture .txt{position:absolute;left:37cqw;right:3cqw;top:3.2cqw;bottom:3cqw;display:flex;flex-direction:column}
+.pb.gesture h3{font:300 7cqw/1 Bahnschrift,'DIN Alternate','Segoe UI',system-ui,sans-serif;letter-spacing:.015em;margin-bottom:1.3cqw}
+.pb.gesture .claim{font:300 3.9cqw/1.16 Bahnschrift,'DIN Alternate','Segoe UI',system-ui,sans-serif;color:#eef7f9;margin-bottom:1.2cqw}
+.pb.gesture .say{color:#9fbcc4}
+.pb.gesture .log{margin-top:auto;display:flex;flex-wrap:wrap;gap:.8cqw;font:400 2.1cqw/1 'Cascadia Mono',Consolas,'SF Mono','DejaVu Sans Mono',ui-monospace,monospace}
+.pb.gesture .log span{border:.16cqw solid rgba(104,158,172,.45);border-radius:.6cqw;padding:.7cqw .9cqw;color:#7b9aa4}
+.pb.gesture .log .on{border-color:#35e08a;color:#35e08a}
+.pb.gesture .links{margin-top:1.3cqw}
+
+/* Doxa: its own screen is charcoal with silver text and one red; the chart is its Big Five template with the template's values */
+.pb.doxa{--ground:#1a1a1a;--type:#d0d0d0;--btn:#c73a3a;--btn-ink:#fff;--grain:.3}
+.pb.doxa .radar{position:absolute;left:1.6cqw;top:2.4cqw;width:56cqw;height:auto}
+.pb.doxa .radar text{font:500 12.3px var(--font);fill:#b8b8b8}
+.pb.doxa .what{position:absolute;left:1.6cqw;width:56cqw;bottom:2.6cqw;text-align:center;font:500 2.1cqw/1.2 var(--font);color:#888}
+.pb.doxa .txt{position:absolute;left:60cqw;right:3cqw;top:3.4cqw;bottom:3cqw;display:flex;flex-direction:column}
+.pb.doxa h3{font:700 10cqw/.9 Cinzel,serif;letter-spacing:.04em;color:#d0d0d0;margin-bottom:.7cqw}
+.pb.doxa .sub{font:700 2.3cqw/1 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#e05555;padding-bottom:1.4cqw;margin-bottom:1.4cqw;border-bottom:.2cqw solid #4d4d4d;white-space:nowrap}
+.pb.doxa .say{color:#b8b8b8}
+.pb.doxa .links{margin-top:auto}
+
+/* Hakoniwa: its own dark theme (aubergine, warm orange, green), and a board of pieces joined by round tabs as it draws them */
+.pb.hako{--ground:#15121b;--type:#ede8de;--btn:#d68b54;--btn-ink:#15121b;--grain:.22}
+.pb.hako .board{position:absolute;left:3cqw;top:50%;translate:0 -50%;width:52cqw;height:auto}
+.pb.hako .board path{stroke:#15121b;stroke-width:1.5;stroke-linejoin:round}
+.pb.hako .txt{position:absolute;left:59cqw;right:3cqw;top:3.6cqw;bottom:3cqw;display:flex;flex-direction:column}
+.pb.hako h3{font:700 6.9cqw/1 'Space Grotesk',var(--font);letter-spacing:-.02em;color:#ede8de;margin-bottom:1.6cqw}
+.pb.hako .say{color:#b9b2c4}
+.pb.hako .links{margin-top:auto}
+
+/* The star map: the billboard is a poster as the tool itself lays one out (its "side-split": a text panel, the map),
+   with the tool's frosted box for what the project is. The sky is drawn from its own star catalogue (tools/sky.py). */
+.pb.sky{--ground:#050505;--type:#e6e6e6;--btn:#086375;--btn-ink:#fff;--grain:0}
+.pb.sky .panel{position:absolute;inset:0 70% 0 0;padding:3.4cqw 2.2cqw 3cqw 3.2cqw;border-right:.14cqw solid rgba(255,255,255,.14);background:#050505}
+.pb.sky h3{font:700 6.2cqw/1 'Playfair Display',Georgia,serif;text-transform:uppercase;color:rgb(255,240,200);margin-bottom:.9cqw}
+.pb.sky .desc{font:600 2.1cqw/1.2 var(--font);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:1.5cqw}
+.pb.sky .story{font:italic 400 2.3cqw/1.45 Georgia,serif;color:rgba(255,255,255,.7)}
+.pb.sky .map{position:absolute;left:30%;top:0;width:70%;height:100%;object-fit:cover}
+.pb.sky .blurb{position:absolute;right:2cqw;bottom:2cqw;width:34.5cqw;padding:1.6cqw 1.8cqw 1.8cqw;border-radius:1.4cqw;background:rgba(20,20,30,.86);border:.14cqw solid rgba(255,255,255,.14)}
+.pb.sky .blurb b{display:block;font:700 3.3cqw/1.1 'Playfair Display',Georgia,serif;color:#fff;margin-bottom:.6cqw}
+.pb.sky .blurb p{font:500 2.4cqw/1.3 var(--font);color:rgba(255,255,255,.88)}
+.pb.sky .blurb .links{margin-top:1.2cqw}
 
 /* ---------- a film poster: what did not make it ---------- */
 .poster .face{background:#0D0F1F;color:#F6EBD2;padding:0;height:54cqh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 31%;border-radius:1.2cqh;
@@ -374,4 +472,3 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
   background:linear-gradient(90deg,color-mix(in srgb,var(--accent,var(--red)) 45%,transparent) 0 calc(var(--part) * 100%),rgba(22,27,46,.07) 0)}   /* the bar: how many of the first number are left */
 
 .plate .by{margin-top:1.6cqh;font:700 var(--t-l)/1.1 var(--font)}
-.work figcaption a{white-space:nowrap}

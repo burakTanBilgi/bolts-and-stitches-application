@@ -1,0 +1,49 @@
+---
+// Aiden's billboard. Aiden's documentation is laid out as a dark art-deco night poster: gold on umber, a stepped tower
+// as its mark, labels in spaced capitals (known here from a written description). The poster is drawn here from
+// that description; no file of the documentation is used. Aiden is private, so the board has no link and says why.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+// thin rays that fan out behind the tower, from its middle
+const rays = Array.from({ length: 17 }, (_, i) => Math.PI * (1 + i / 16)).map(a => [100 + 175 * Math.cos(a), 124 + 175 * Math.sin(a)]);
+// the tower's windows, row by row: [top, lefts]. The lit ones show a prompt: an agent at work.
+const rows: [number, number[]][] = [
+  [62, [96]],
+  [86, [84, 96, 108]], [99, [84, 96, 108]],
+  [119, [71, 84, 96, 108, 121]], [133, [71, 84, 96, 108, 121]],
+  [158, [58, 71, 84, 96, 108, 121, 134]], [172, [58, 71, 121, 134]], [186, [58, 71, 121, 134]],
+];
+const lit = new Set(['96,62', '108,86', '84,99', '71,119', '108,133', '121,133', '84,158', '134,158', '58,172', '121,186']);
+const windows = rows.flatMap(([y, lefts]) => lefts.map(x => ({ x, y, on: lit.has(`${x},${y}`) })));
+---
+<Board w={w} at={at} top={top} look="pb aiden" power={0.9}>
+  <div class="in">
+    <svg class="tower" viewBox="0 0 200 220" aria-hidden="true">
+      <filter id="wob-aiden"><feTurbulence type="fractalNoise" baseFrequency=".038" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="3" /></filter>
+      <g stroke="#e08a12" stroke-width="1" opacity=".35">
+        {rays.map(([x, y]) => <line x1="100" y1="124" x2={x.toFixed(1)} y2={y.toFixed(1)} />)}
+      </g>
+      <g filter="url(#wob-aiden)">
+        <path d="M52 200V150H66V112H78V80H88V54H112V80H122V112H134V150H148V200Z" fill="#1a1106" stroke="#f4ead2" stroke-width="2.4" />
+        <path d="M66 150H134M78 112H122M88 80H112" fill="none" stroke="#f4ead2" stroke-width="1.3" />
+        <path d="M100 54V28" stroke="#f4ead2" stroke-width="2.4" />
+        <path d="M100 14l5 7-5 7-5-7z" fill="#f2a531" stroke="#f4ead2" stroke-width="1.4" />
+        {windows.map(({ x, y, on }) => on
+          ? <g><rect x={x} y={y} width="8" height="8" fill="#f2a531" /><path d={`M${x + 1.6} ${y + 2.3}l2.1 1.7-2.1 1.7M${x + 4.5} ${y + 6}h2.1`} fill="none" stroke="#1f1508" stroke-width=".9" /></g>
+          : <rect x={x} y={y} width="8" height="8" fill="none" stroke="#f4ead2" stroke-width=".9" opacity=".5" />)}
+        <path d="M91 200V180a9 9 0 0 1 18 0V200" fill="#120d06" stroke="#f4ead2" stroke-width="1.8" />
+        <path d="M14 200H186" stroke="#f4ead2" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M34 207H166M58 213H142" stroke="#e08a12" stroke-width="1.2" stroke-linecap="round" opacity=".6" />
+      </g>
+    </svg>
+    <div class="txt">
+      <p class="eye">A company of agents</p>
+      <h3>Aiden</h3>
+      <i class="rule"></i>
+      <p class="say">My assistant system: AI agents that work together across my laptops.</p>
+      <p class="chips"><b>3,015 + 3,102 tests pass</b><b class="lock">Private</b></p>
+      <p class="why">It holds my own hardware, account and network details.</p>
+    </div>
+  </div>
+</Board>

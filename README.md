@@ -20,7 +20,7 @@ owners; they are shown only to say who the page is written to and who gave an aw
 | Tunnel | Earlier work as three advertisements (two internships, one team project) and the university courses |
 | Station 2 | The lab: what the game writes down, what it does not, what the numbers say so far, what players' letters changed |
 | Tunnel | The summers: a windsurf instructor |
-| Station 3 | Other projects, with links to the public ones |
+| Station 3 | Other projects, each on an advertisement in its own look, with links to the public ones |
 | Station 4 | What is not done yet, and what comes next |
 
 The same content is in the page once more as plain text in reading order (`src/components/Plain.astro`). It is hidden
@@ -53,6 +53,7 @@ src/
     Sign, Ticket             a scrolling ad box, a station sign, a requirement sticker
     Plain.astro            the page as plain text
     line/                  the sections, one file each, in ride order
+    works/                 the seven project advertisements at station 3, one file each
   content/facts.ts         every number and list the page shows, with where it comes from
   scripts/
     ride.ts                scroll -> where the train is; the spring that makes it glide
@@ -61,6 +62,7 @@ src/
   styles/                  base, car, street, line (layers and placement), things (everything in a spot)
 tools/
   art.py                   cuts the drawings into the files in public/img
+  sky.py                   draws the star map on one advertisement from a star catalogue
   shots.mjs                takes stills of any place on the line (headless Chromium), for checking by eye
   firefox.mjs              the same stills in headless Firefox (WebDriver BiDi), for a second browser engine
   check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, clicks, the
@@ -93,7 +95,25 @@ and fitted by `tools/art.py`. The source drawings are large and live in the game
 holds what the script wrote. The game screens, the gameplay film and the rat on the "coming soon" poster are the
 game's own.
 
-Fonts: Figtree and Sedgwick Ave Display, both under the SIL Open Font License.
+### The project advertisements
+
+At station 3 each project has an advertisement in the look of the project itself, built in HTML, CSS and SVG
+(`components/works/`, styles in `styles/things.css`). An advertisement is a small page of its own: its sizes are parts
+of its own width, so it scales as one piece.
+
+- Aiden, Uruk and Kimera follow the look of their documentation: an art-deco night poster, a diagram page where
+  dashed lines mean "planned", a children's picture book. Kimera's picture was made with an image model, in a named
+  print style; the rest is drawn in SVG.
+- gesturecore, Doxa and Hakoniwa use the colours and typefaces of their own code. The hand is the 21 tracked points
+  joined as gesturecore joins them (the pose is drawn by hand, not recorded). The chart is Doxa's own "Big Five"
+  template with the template's values. The puzzle board is drawn the way Hakoniwa draws one.
+- The star map is real: `tools/sky.py` draws it from the data in the
+  [star map project](https://github.com/burakTanBilgi/yildizlarProjesi), with that project's projection and star
+  colours. The stars are the Yale Bright Star Catalog. The constellation lines are from
+  [d3-celestial](https://github.com/ofrohn/d3-celestial), Copyright (c) 2015, Olaf Frohn, BSD 3-Clause License.
+
+Fonts: Figtree and Sedgwick Ave Display for the page; Limelight, Josefin Sans, Caveat Brush, Cinzel, Space Grotesk and
+Playfair Display on the project advertisements. All are under the SIL Open Font License.
 
 ## Decisions
 

@@ -1,0 +1,22 @@
+---
+// Kimera's billboard. Kimera's documentation is laid out as a children's picture book (known here from a written
+// description of it): two-page spreads, one page dark with light words, the facing page light with one picture, a fold between
+// them; flat inks, brush headings, and words never inside a picture. The board is one such spread. Its picture (a
+// doorkeeper at a narrow door, an old machine resting behind it) was made with an image model in a named print style
+// and cut by tools/art.py.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string; href: string }
+const { at, top, w, href } = Astro.props;
+---
+<Board w={w} at={at} top={top} look="pb kimera" power={0.9}>
+  <div class="in">
+    <div class="day"><img src="/img/work_kimera_book.webp" alt="A picture-book page: a hedgehog doorkeeper in a cap stamps a ledger at a desk beside a narrow door; through the door an old fox naps in an armchair by a lamp." loading="lazy" decoding="async" /></div>
+    <div class="night">
+      <h3>Kimera</h3>
+      <p class="sub">a narrow, audited door</p>
+      <p class="say">It lets AI coding agents use idle low-end machines. It ran this game's bot tests on the old MacBook.</p>
+      <p class="links"><a href={href}>Kimera on GitHub</a><span class="tag">public</span></p>
+    </div>
+    <i class="fold"></i>
+  </div>
+</Board>

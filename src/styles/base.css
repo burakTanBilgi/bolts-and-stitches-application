@@ -2,6 +2,14 @@
    Look: between an ink-and-hatching illustration and cut paper. Cobalt car, cream paper, dark ink outlines. */
 @font-face{font-family:Figtree;src:url(/fonts/Figtree.ttf);font-weight:300 900;font-display:swap}
 @font-face{font-family:Tag;src:url(/fonts/SedgwickAveDisplay-Regular.ttf);font-display:swap}
+/* the project billboards at station 3 wear the looks of the projects themselves; these are those looks' display faces.
+   Each is fetched only when its billboard is first shown. */
+@font-face{font-family:Limelight;src:url(/fonts/Limelight.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Josefin Sans';src:url(/fonts/JosefinSans.woff2) format('woff2');font-weight:600 700;font-display:swap}
+@font-face{font-family:'Caveat Brush';src:url(/fonts/CaveatBrush.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(/fonts/PlayfairDisplay-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Cinzel;src:url(/fonts/Cinzel-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(/fonts/SpaceGrotesk-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{
   --cobalt:#1D4B97; --cobalt-deep:#153A7A; --ink:#161B2E; --paper:#F3EBDD; --tile:#E9E2D0; --slate:#2B3552;
   --postit:#F6D86B; --red:#D94545; --pink:#FF4E9A; --cyan:#35D6FF; --yellow:#FFD23C; --green:#3FB56B;

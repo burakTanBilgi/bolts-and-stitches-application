@@ -1,0 +1,37 @@
+---
+// Uruk's billboard. Uruk is a plan, and nothing of it is built. Its family's documentation draws what is planned in
+// dashed lines and what exists in solid ones (known here from a written description), so the board is a diagram
+// page that says "planned" with its lines: the three parts that exist, solid, go into one package, dashed.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+const parts: [string, number][] = [['Aiden', 8], ['Kimera', 61], ['Prefrontal', 114]];
+---
+<Board w={w} at={at} top={top} look="pb uruk" power={0.9}>
+  <div class="in">
+    <div class="txt">
+      <p class="eye">Plan only, nothing built</p>
+      <svg class="name" viewBox="0 0 200 62" role="img" aria-label="Uruk"><text x="3" y="53">URUK</text></svg>
+      <p class="say">A plan to rebuild Aiden, Kimera and Prefrontal as one package: a small security core in Rust and a written rulebook.</p>
+      <p class="key">
+        <svg viewBox="0 0 50 8" aria-hidden="true"><path d="M1 4H49" stroke="#1f2230" stroke-width="2" /></svg><span>exists</span>
+        <svg viewBox="0 0 50 8" aria-hidden="true"><path d="M1 4H49" stroke="#7a2f92" stroke-width="2" stroke-dasharray="7 5" /></svg><span>planned</span>
+      </p>
+    </div>
+    <svg class="plan" viewBox="0 0 200 152" aria-hidden="true">
+      <filter id="wob-uruk"><feTurbulence type="fractalNoise" baseFrequency=".036" numOctaves="2" seed="9" /><feDisplacementMap in="SourceGraphic" scale="2.4" /></filter>
+      <g filter="url(#wob-uruk)">
+        <rect class="will" x="87" y="4" width="111" height="144" rx="3" />
+        <rect class="will in2" x="95" y="32" width="95" height="48" rx="2" />
+        <rect class="will in2" x="95" y="90" width="95" height="48" rx="2" />
+        {parts.map(([, y]) => <rect class="is" x="2" y={y} width="60" height="30" rx="2" />)}
+        <path class="to" d="M62 23C78 23 72 58 86 60M62 76H86M62 129C78 129 72 94 86 92" />
+        <path class="to tip" d="M80 55l6 5-7 3M80 71l6 5-6 5M79 89l7 3-6 5" />
+      </g>
+      {parts.map(([name, y]) => <text x="32" y={y + 18.4}>{name}</text>)}
+      <text class="cap" x="143.5" y="22.5">URUK</text>
+      <text x="142.5" y="54">Security core</text><text class="sm" x="142.5" y="67.5">in Rust</text>
+      <text x="142.5" y="112">Rulebook</text><text class="sm" x="142.5" y="125.5">written down</text>
+    </svg>
+  </div>
+</Board>

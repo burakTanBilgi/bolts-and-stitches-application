@@ -122,7 +122,7 @@ try {
   // 6. the other train moves by itself: its place is read twice while our own train stands still
   const where = `(()=>{const ts=[...document.querySelectorAll('.train')].map(t=>t.getBoundingClientRect()).filter(r=>r.width>0);return ts.length?ts[0].left:null})()`;
   let t1 = null, t2 = null;
-  for (const x of [5.6, 10.2, 37.1, 47.8]) {          // the ends of platforms, where the other train stands
+  for (const x of [5.6, 10.2, 37.1, 50.7]) {          // the ends of platforms, where the other train stands
     await goto('#x=' + x, 3200);
     t1 = await run(where); await sleep(2500); t2 = await run(where);
     if (t1 !== null && Math.abs(t2 - t1) > 3) break;
@@ -150,7 +150,7 @@ try {
   //      little (it breathes: more than a fifth of a pixel, less than `most` of its height), it is whole inside the
   //      window when the train rests there, and who has an act (Tan, 19:49: who sits shows a movement) is seen in it
   //      within 15 s, with the act's own drawing loaded and shown, and comes back out of it
-  for (const [who, x, most] of [['dog', 17.598, 0.03], ['cat', 37.098, 0.03], ['frog', 47.798, 0.03], ['bear', 53.448, 0.045]]) {
+  for (const [who, x, most] of [['dog', 17.598, 0.03], ['cat', 37.098, 0.03], ['frog', 48.9, 0.03], ['bear', 56.248, 0.045]]) {
     await goto('#x=' + x, 3200);
     const b = JSON.parse(await run(`(async()=>{const e=document.querySelector('.sitter.${who}'),g=document.querySelector('.glass');if(!e||!g)return 'null';
       const hs=[],has=!!e.dataset.act;let acted=0,drawn=0,back=false;

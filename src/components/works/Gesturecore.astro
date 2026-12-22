@@ -1,0 +1,37 @@
+---
+// gesturecore's billboard, in the look of its own test bench (bench/theme.css in its repository): a near-black panel
+// with a faint grid, measurements in grey, and colour kept for state (green: engaged).
+// The hand is the 21 points of a tracked hand joined as the bench joins them (CONNECTIONS in bench/bench.ts). Where
+// the points lie is drawn by hand for this board: it is a picture of a pinch, not a recording of one.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string; href: string }
+const { at, top, w, href } = Astro.props;
+const points: [number, number][] = [
+  [106, 212],                                        // 0      the wrist
+  [74, 198], [48, 174], [36, 144], [48, 118],        // 1-4    the thumb
+  [72, 130], [60, 94], [44, 94], [44, 112],          // 5-8    the index finger, bent to meet the thumb
+  [100, 124], [102, 80], [103, 50], [104, 24],       // 9-12   the middle finger
+  [127, 129], [136, 88], [142, 61], [146, 38],       // 13-16  the ring finger
+  [151, 143], [166, 112], [175, 91], [181, 73],      // 17-20  the little finger
+];
+const bones = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+const pinching = new Set([4, 8]);
+const events = ['engage', 'pinch:start', 'pose', 'motion'];   // four of the event types it sends
+---
+<Board w={w} at={at} top={top} look="pb gesture" power={0.9}>
+  <div class="in">
+    <svg class="hand" viewBox="14 8 184 220" aria-hidden="true">
+      {bones.map(([a, b]) => <line x1={points[a][0]} y1={points[a][1]} x2={points[b][0]} y2={points[b][1]} stroke="#55747e" stroke-width="3" stroke-linecap="round" />)}
+      <circle cx="46" cy="115" r="17" fill="none" stroke="#35e08a" stroke-width="1.8" stroke-dasharray="4 4" />
+      {points.map(([x, y], i) => <circle cx={x} cy={y} r={pinching.has(i) ? 5.6 : 4.6} fill={pinching.has(i) ? '#35e08a' : '#04080c'} stroke={pinching.has(i) ? '#35e08a' : '#cfe3e8'} stroke-width="2" />)}
+    </svg>
+    <div class="txt">
+      <h3>gesturecore</h3>
+      <p class="claim">Hand-tracking points in, clean gesture events out.</p>
+      <p class="say">Gestures are declared as data. Geometry, not machine learning.</p>
+      <p class="log">{events.map(e => <span class={e === 'pinch:start' ? 'on' : undefined}>{e}</span>)}</p>
+      <p class="links"><a href={href}>gesturecore on GitHub</a><span class="tag">public</span></p>
+    </div>
+  </div>
+</Board>
