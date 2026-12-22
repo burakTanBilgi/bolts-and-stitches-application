@@ -3,28 +3,17 @@
 // Options (environment): W, H the window (default 1440 x 900). Stills go to .shots/name_NN.png; script errors are printed.
 // It speaks WebDriver BiDi over a WebSocket (Firefox has no Chromium debugging port). Run `npm run build` first.
 import { spawn } from 'node:child_process';
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { join } from 'node:path';
+import { serve } from './serve.mjs';
 
 const W = +process.env.W || 1440, H = +process.env.H || 900, PORT = 4397, BIDI = 9346;
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist'), out = join(root, '.shots');
 const [name = 'ff', ...places] = process.argv.slice(2);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json', '.jpg': 'image/jpeg' };
 
 mkdirSync(join(out, 'ffprofile'), { recursive: true });
-const server = createServer(async (req, res) => {
-  let path = normalize(decodeURIComponent(req.url.split('?')[0]));
-  if (path.endsWith('/')) path += 'index.html';
-  try {
-    const body = await readFile(join(dist, path));
-    res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
-    res.end(body);
-  } catch { res.writeHead(404); res.end('not found'); }
-}).listen(PORT);
+const server = serve(dist, PORT);
 
 const firefox = spawn('/usr/bin/firefox', ['--headless', '--no-remote', '--remote-debugging-port=' + BIDI, '--profile', join(out, 'ffprofile'),
   '--window-size=' + W + ',' + H, 'about:blank'], { stdio: 'ignore' });

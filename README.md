@@ -68,6 +68,7 @@ tools/
   check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, clicks, the
                            passengers' blinking, breathing and small acts, links, a small window. Prints PASS or FAIL for each
   weight.mjs               adds up what a visit downloads: on landing, and by the end of the whole ride
+  serve.mjs                the small web server these four tools use: one folder, to this machine only
 ```
 
 ### The line

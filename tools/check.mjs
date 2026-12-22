@@ -3,29 +3,17 @@
 // with what it saw, and leaves with code 1 if anything failed. Run `npm run build` first.
 //   node tools/check.mjs            W, H in the environment set the window (default 1440 x 900)
 import { spawn } from 'node:child_process';
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
 import { mkdirSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { join } from 'node:path';
+import { serve } from './serve.mjs';
 
 const W = +process.env.W || 1440, H = +process.env.H || 900, PORT = 4398, CDP = 9345;
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist'), out = join(root, '.shots');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json', '.jpg': 'image/jpeg' };
 
 mkdirSync(out, { recursive: true });
 const missing = [], asked = [];
-const server = createServer(async (req, res) => {
-  let path = normalize(decodeURIComponent(req.url.split('?')[0]));
-  if (path.endsWith('/')) path += 'index.html';
-  try {
-    const body = await readFile(join(dist, path));
-    asked.push(path);
-    res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
-    res.end(body);
-  } catch { missing.push(path); res.writeHead(404); res.end('not found'); }
-}).listen(PORT);
+const server = serve(dist, PORT, (path, size) => (size < 0 ? missing : asked).push(path));
 
 const chrome = spawn('/snap/bin/chromium', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required',
   '--remote-debugging-port=' + CDP, '--user-data-dir=' + join(out, 'profile-check'), '--window-size=' + W + ',' + H, 'about:blank'], { stdio: 'ignore' });

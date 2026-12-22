@@ -6,28 +6,17 @@
 // Options (environment): W, H the window (default 1280 x 860); GLASS=1 only the car window; LIVE=1 with glide and motion
 // (default is ?still: no glide, so a still is exact); Q=shut adds to the address (here: every eye closed, to check the lids). Stills go to .shots/name_NN.png. Run `npm run build` first.
 import { spawn } from 'node:child_process';
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { join } from 'node:path';
+import { serve } from './serve.mjs';
 
 const W = +process.env.W || 1280, H = +process.env.H || 860, PORT = 4399, CDP = 9344;
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist'), out = join(root, '.shots');
 const [name = 'shot', ...places] = process.argv.slice(2);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.mp4': 'video/mp4', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json', '.jpg': 'image/jpeg' };
 
 mkdirSync(out, { recursive: true });
-const server = createServer(async (req, res) => {
-  let path = normalize(decodeURIComponent(req.url.split('?')[0]));
-  if (path.endsWith('/')) path += 'index.html';
-  try {
-    const body = await readFile(join(dist, path));
-    res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
-    res.end(body);
-  } catch { res.writeHead(404); res.end('not found'); }
-}).listen(PORT);
+const server = serve(dist, PORT);
 
 const chrome = spawn('/snap/bin/chromium', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required',
   '--remote-debugging-port=' + CDP, '--user-data-dir=' + join(out, 'profile'), '--window-size=' + W + ',' + H, 'about:blank'], { stdio: 'ignore' });
