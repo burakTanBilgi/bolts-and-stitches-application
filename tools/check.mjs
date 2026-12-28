@@ -193,13 +193,17 @@ try {
   //     stops (a thing: a board, a screen, sprayed words, a note; what is wider than the window is left out); the left
   //     arrow goes back to a stop passed before.
   const press = async (key, code) => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: code }); };
+  /* Waits until the ride has come to rest after a key: nothing has moved for 0.8 s, and at least 1.3 s have passed. (A
+     large window draws slowly here: at 1920 x 1080 the scroll had sometimes not begun a third of a second after the key,
+     and a shorter wait took that for the end of the line.) */
   const settle = async () => {
-    let last = null;
-    for (let i = 0; i < 50; i++) {
+    let last = null, still = 0;
+    for (let i = 0; i < 60; i++) {
       await sleep(160);
       const now = JSON.parse(await run(`JSON.stringify([Math.round(scrollY),+document.getElementById('world').style.getPropertyValue('--x')])`));
-      if (last && Math.abs(now[0] - last[0]) < 1 && Math.abs(now[1] - last[1]) < 0.002) return now;
+      still = last && Math.abs(now[0] - last[0]) < 1 && Math.abs(now[1] - last[1]) < 0.002 ? still + 1 : 0;
       last = now;
+      if (still >= 5 && i >= 7) return now;
     }
     return last;
   };
