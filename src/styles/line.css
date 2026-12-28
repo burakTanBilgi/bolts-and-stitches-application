@@ -40,8 +40,14 @@
 
 /* The other train (Tan: it stops at the station, slows down and speeds up gently, its windows are see-through and
    its inside is like ours). Three cars: one car drawing with two sets of passengers, in the order the station gives
-   (--c1 to --c3), its stripe in the line's colour. It arrives when its part of the platform comes into view,
-   stands, leaves, and comes again. --stop is where it stands, in window widths from the station's start. */
+   (--c1 to --c3), its stripe in the line's colour. It comes out of the tunnel on the right, brakes, stands at its stop,
+   pulls away to the left, and comes again. --stop is where it stands, in window widths from the station's start.
+   Its run has to end where it cannot be seen from any place this station is shown from. The stops lie deep in the
+   stations (up to 16.8 windows in), so after pulling away it rides on at the speed it has reached (304cqw a second),
+   far past the station's start, to -2500cqw. That must stay more than (stop + 1.35) x 86cqw plus the train's own
+   length: now at most 1561 + about 400. Before 28 Dec it stopped again 420cqw from its stop: seen from two to five
+   windows before the stop it stood there for eleven seconds and then jumped away (Tan: it teleports).
+   tools/train.mjs watches for both, standing away from the stop and jumping. */
 .rail{pointer-events:none;width:0;transform:translateX(calc(var(--pv) * (1 - var(--f)) + (var(--from) + var(--stop,1) - var(--x)) * var(--f) * 100cqw))}
 .train{position:absolute;left:0;top:22.5cqh;height:66cqh;width:calc(66cqh * 3.663 * 3);
   background:var(--c1) 0 0/calc(100% / 3) 100% no-repeat,var(--c2) 50% 0/calc(100% / 3) 100% no-repeat,var(--c3) 100% 0/calc(100% / 3) 100% no-repeat;
@@ -50,7 +56,8 @@
   0%{translate:360cqw 0;animation-timing-function:cubic-bezier(.12,.62,.3,1)}      /* comes in fast, brakes for a long time */
   19%{translate:0 0;animation-timing-function:linear}
   58%{translate:0 0;animation-timing-function:cubic-bezier(.6,0,.9,.4)}            /* stands, then pulls away slowly at first */
-  76%,100%{translate:-420cqw 0}
+  76%{translate:-420cqw 0;animation-timing-function:linear}                        /* up to speed: it keeps it until it is long gone */
+  90.87%,100%{translate:-2500cqw 0}
 }
 
 /* ---- a tunnel ---- */

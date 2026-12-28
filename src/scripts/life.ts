@@ -4,7 +4,8 @@
      reader   the fish on the seat turns a page now and then, and taps a foot
      blinks   the passengers blink, each in its own time
      acts     those who sit on the platform benches do something now and then
-     bigview  a screen's picture, film or clip opens large when clicked; Escape or a click closes it */
+     bigview  a screen's picture, film or clip opens large when clicked; Escape or a click closes it
+     tried    the cap mug stops asking to be tried once it has been touched */
 import { view } from './ride';
 
 const ROLL_MS = 3200;
@@ -146,7 +147,7 @@ function bigview() {
       node = v;
     } else {
       const reel = scr.querySelector<HTMLElement>('.reel'), all = scr.querySelectorAll('img');
-      const from = all[reel ? Number(reel.style.getPropertyValue('--at')) || 0 : 0], img = document.createElement('img');
+      const from = all[reel ? Number(reel.style.getPropertyValue('--turn')) || 0 : 0], img = document.createElement('img');
       img.src = from.dataset.full || from.src; img.alt = from.alt;
       node = img;
     }
@@ -155,6 +156,12 @@ function bigview() {
   });
 }
 
+/* The cap mug asks to be tried (its buttons rise, things.css) until it is first touched. */
+function tried() {
+  const mug = document.getElementById('capmug');
+  mug?.addEventListener('pointerdown', () => mug.classList.add('used'), { once: true });
+}
+
 export function startLife() {
-  rollers(); films(); bigview(); fitFilms(); reader(); blinks(); acts();
+  rollers(); films(); bigview(); fitFilms(); reader(); blinks(); acts(); tried();
 }

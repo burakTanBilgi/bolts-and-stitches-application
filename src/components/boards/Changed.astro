@@ -1,0 +1,23 @@
+---
+// The lab's second billboard: the changes made in the game from the data that was gathered and looked at (Tan, 28 Dec,
+// his title; and at its end his sentence that the game has changed a lot since and has not been played by people again).
+// Each row says what was seen and what was changed. Where the "data" is what players said, the row says so (Claude:
+// two of the three came from what four players told Tan, not from counted numbers).
+import Board from '../Board.astro';
+import { lab } from '../../content/facts';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+---
+<Board w={w} at={at} top={top} look="pb changed" power={0.9}>
+  <div class="in">
+    <h3>Changes made in the game</h3>
+    <p class="from">from the data we gathered and looked at</p>
+    <ol class="rows">
+      <li><p class="saw"><b>{lab.warnings.followed} of {lab.warnings.shown}</b> warnings from the rat were followed.</p><p class="did">The warning works. <b>It stays.</b></p></li>
+      <li><p class="saw"><b>4 players</b> said the rat talks too much.</p><p class="did">An arrow and a glow teach now. The rat waits <b>21 seconds</b> before it speaks.</p></li>
+      <li><p class="saw">The same players said the <b>wires are hard to hold</b>.</p><p class="did">Wire ends can be grabbed from further away. <i>Not measured yet whether it helped.</i></p></li>
+    </ol>
+    <p class="since"><b>Big changes have been made in the game since.</b> As of the date of this application, it has not been played by people again yet.</p>
+    <p class="caveat">{lab.players} players, most of them friends: enough to see where to look, not enough to prove anything.</p>
+  </div>
+</Board>

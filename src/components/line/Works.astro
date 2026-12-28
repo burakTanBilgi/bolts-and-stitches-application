@@ -1,6 +1,8 @@
 ---
 // Station 3: other work. Each project has an advertising board of its own on the wall, in the look of the project
 // itself (Tan, 22 Dec); the boards are in components/works/, one file each. Private work has no link, and says why.
+// The station ends with the "coming soon" poster: what did not make it in time and what comes after (Tan, 28 Dec: no
+// fourth station; it is pressed into the end of this one).
 import Station from '../Station.astro';
 import Spot from '../Spot.astro';
 import Sign from '../Sign.astro';
@@ -11,20 +13,21 @@ import Gesturecore from '../works/Gesturecore.astro';
 import Doxa from '../works/Doxa.astro';
 import Hakoniwa from '../works/Hakoniwa.astro';
 import Sky from '../works/Sky.astro';
+import Soon from '../boards/Soon.astro';
 const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
 const W = 'min(60cqw,120cqh)';     // a board's width: most of a window, and never taller than the wall has room for
 const TOP = 11.5;
-// The boards hang 70 apart along the wall (hundredths of a window), across two spots. The other train stands past the
+// The boards hang 70 apart along the wall (hundredths of a window), across three spots. The other train stands past the
 // last board, with a stretch of free wall between them where the bench is: so no board is ever behind the train.
 ---
-<Station name="Station 3: other work" accent="#7B5CD6" stop={7.9} line={3} cars="abb">
+<Station name="Station 3: other work" accent="#7B5CD6" stop={9.2} line={3} cars="abb">
 
   <Spot span={3.1} id="works">
     <Fragment slot="far">
       <Sign at={-121} top={24} name="Other Work" sub="built outside the game" />
-      <Uruk w={W} at={-91} top={TOP} />
-      <Aiden w={W} at={-21} top={TOP} />
-      <Kimera w={W} at={49} top={TOP} href={gh('Kimera')} />
+      <Aiden w={W} at={-91} top={TOP} />
+      <Kimera w={W} at={-21} top={TOP} href={gh('Kimera')} />
+      <Uruk w={W} at={49} top={TOP} />
     </Fragment>
   </Spot>
 
@@ -34,6 +37,12 @@ const TOP = 11.5;
       <Doxa w={W} at={-72.3} top={TOP} href={gh('Doxa')} />
       <Hakoniwa w={W} at={-2.3} top={TOP} href={gh('Hakoniwa')} />
       <Sky w={W} at={67.7} top={TOP} href={gh('yildizlarProjesi')} />
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.3} id="soon">
+    <Fragment slot="far">
+      <Soon w={W} at={-34} top={TOP} />
     </Fragment>
   </Spot>
 

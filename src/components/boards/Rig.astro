@@ -1,0 +1,44 @@
+---
+// The three laptops the work ran on, as plain icons, and how they are joined: Mamut to Tilki, Tilki to Caretta
+// (Tan, 28 Dec: the sprayed laptops looked too much like AI drawings; redraw them as simpler icons and draw their
+// topology). Each icon is a laptop with its animal on the screen: a mammoth, a fox (tilki), a sea turtle (caretta).
+// Drawn here in a few shapes. The facts under them are unchanged.
+---
+<div class="rig">
+  <svg class="net" viewBox="0 0 900 190" role="img" aria-label="Three laptops in a row, joined by two lines: Mamut is joined to Tilki, and Tilki to Caretta.">
+    <g stroke="#161B2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- the two links -->
+      <path d="M238 96h124M538 96h124" fill="none" stroke-dasharray="1 15" />
+      <circle cx="238" cy="96" r="8" fill="#FFD23C" /><circle cx="362" cy="96" r="8" fill="#FFD23C" /><circle cx="538" cy="96" r="8" fill="#FFD23C" /><circle cx="662" cy="96" r="8" fill="#FFD23C" />
+      {[150, 450, 750].map(x => (
+        <g transform={`translate(${x} 0)`}>
+          <rect x="-78" y="22" width="156" height="112" rx="12" fill="#2B3552" />
+          <rect x="-66" y="34" width="132" height="88" rx="5" fill="#F3EBDD" stroke-width="4" />
+          <path d="M-104 166l14-26h180l14 26z" fill="#C9D0E0" />
+        </g>
+      ))}
+      <!-- Mamut: a mammoth's head, two tusks, the trunk -->
+      <g transform="translate(150 78)" stroke-width="4">
+        <path d="M-24 2a24 26 0 0 1 48 0v10a10 10 0 0 1-10 10h-6v10q0 8-8 8v-18h-14a10 10 0 0 1-10-10z" fill="#9A6B4B" />
+        <path d="M-20 18q-16 8-12 22q10-2 16-14M22 18q16 8 12 22q-10-2-16-14" fill="#FFF6E0" />
+        <circle cx="-9" cy="2" r="3" fill="#161B2E" stroke="none" /><circle cx="11" cy="2" r="3" fill="#161B2E" stroke="none" />
+      </g>
+      <!-- Tilki: a fox's face -->
+      <g transform="translate(450 78)" stroke-width="4">
+        <path d="M-30-30l16 12h28l16-12l2 26L0 38L-32-4z" fill="#FF8A3D" />
+        <path d="M-14 14L0 36l14-22l-14 6z" fill="#FFF6E0" />
+        <circle cx="-11" cy="2" r="3" fill="#161B2E" stroke="none" /><circle cx="11" cy="2" r="3" fill="#161B2E" stroke="none" />
+      </g>
+      <!-- Caretta: a sea turtle from above -->
+      <g transform="translate(750 78)" stroke-width="4">
+        <path d="M-26-10l-16-12M26-10l16-12M-22 22l-12 12M22 22l12 12" fill="none" stroke-width="9" stroke="#3FA36B" />
+        <ellipse cx="0" cy="-34" rx="9" ry="10" fill="#7BD389" />
+        <ellipse cx="0" cy="4" rx="27" ry="31" fill="#3FA36B" />
+        <path d="M0-12l11 8v14l-11 8l-11-8v-14z" fill="#7BD389" stroke-width="3" />
+      </g>
+    </g>
+  </svg>
+  <figure><b>Mamut</b><span>The game was built here. ASUS VivoBook, i7-1165G7, no graphics card.</span><small><mark class="r">8 GB RAM</mark>, one heavy job at a time</small></figure>
+  <figure><b>Tilki</b><span>The assistant: research and secretary.</span><small><mark class="r">7.8 GB RAM</mark></small></figure>
+  <figure><b>Caretta</b><span>Runs the bot tests since 26 November. MacBook Air, 2013.</span><small><mark class="r">4 GB RAM</mark></small></figure>
+</div>

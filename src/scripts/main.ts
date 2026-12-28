@@ -3,8 +3,10 @@
 import { layLine, startRide } from './ride';
 import { startLight } from './light';
 import { startLife } from './life';
+import { startKeys } from './keys';
 
 layLine();
 startLight();
 startRide();
 startLife();
+startKeys();

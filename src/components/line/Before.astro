@@ -1,6 +1,8 @@
 ---
 // Between station 1 and 2: what came before the game. Three earlier jobs, each as an advertisement in a look of its own
 // on the tunnel wall (Tan), and between them the courses, stencilled: code, arrow, name (what it gave).
+// After the first internship, sprayed small: the game jam Peak Games held at Tan's school (Tan, 28 Dec, his words; the
+// link is to the one post about it he could find, a friend's).
 import Tunnel from '../Tunnel.astro';
 import Spot from '../Spot.astro';
 import Board from '../Board.astro';
@@ -28,6 +30,17 @@ import { courses } from '../../content/facts';
           <span class="burst">20<small>days</small></span>
         </div>
       </Board>
+    </Fragment>
+  </Spot>
+
+  <Spot span={1} id="jam">
+    <Fragment slot="near">
+      <div class="jam" style="--at:-33;--top:20;--w:66cqw" data-light="lamp" data-power="0.7">
+        <svg viewBox="0 0 220 150" aria-hidden="true"><g class="edge"><path d="M48 46h124c24 0 34 22 38 52c3 24-6 40-22 40c-14 0-22-12-32-26H64c-10 14-18 26-32 26c-16 0-25-16-22-40c4-30 14-52 38-52z" /></g>
+          <path class="pad" d="M48 46h124c24 0 34 22 38 52c3 24-6 40-22 40c-14 0-22-12-32-26H64c-10 14-18 26-32 26c-16 0-25-16-22-40c4-30 14-52 38-52z" />
+          <path class="in" d="M62 66v28M48 80h28" /><circle class="in dot" cx="150" cy="70" r="7" /><circle class="in dot" cx="168" cy="88" r="7" /><path class="in" d="M96 30c4-12 24-12 28 0" /></svg>
+        <p class="graf" style="--size:5.4cqh;--paint:#FFF6DC;--paint2:#FFD23C;--edge:#161B2E;--o:.075em;--tilt:-1.5deg"><b>Peak Games</b> held a game jam at my school in February 2024. My friends and I attended it, but I couldn't find anything other than <a href="https://www.linkedin.com/posts/selim-alpkirisci_from-february-16-to-19-2024-i-participated-ugcPost-7166797972343570432-im6h/">this post my friend made</a>.</p>
+      </div>
     </Fragment>
   </Spot>
 

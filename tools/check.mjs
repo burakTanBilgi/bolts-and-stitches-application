@@ -1,5 +1,5 @@
 // check.mjs: opens the built page (dist/) in headless Chromium as a visitor would (with glide and motion) and tries it:
-// rides the whole line, clicks what can be clicked, looks at a small window. Prints one line for each check, PASS or FAIL
+// rides the whole line by scroll and by the arrow keys, clicks what can be clicked, looks at a small window. Prints one line for each check, PASS or FAIL
 // with what it saw, and leaves with code 1 if anything failed. Run `npm run build` first.
 //   node tools/check.mjs            W, H in the environment set the window (default 1440 x 900)
 import { spawn } from 'node:child_process';
@@ -36,6 +36,17 @@ const run = async js => (await send('Runtime.evaluate', { expression: js, return
 const say = (ok, what, saw = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${what}${saw === '' ? '' : '   [' + saw + ']'}`); };
 const state = async () => JSON.parse(await run(`JSON.stringify({x:+document.getElementById('world').style.getPropertyValue('--x'),lamp:+document.getElementById('car').style.getPropertyValue('--lamp')})`));
 const goto = async (hash, wait = 2600) => { await run(`location.hash=${JSON.stringify(hash)}`); await sleep(wait); };
+/* Goes to a spot and then brings one thing in it to the middle of what can be seen of the window. Places on the line are
+   not written down here: they move whenever a spot is added or resized. */
+const centre = async (selector, hash) => {
+  await goto(hash, 3200);
+  for (let i = 0; i < 5; i++) {
+    const off = await run(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return null;const r=e.getBoundingClientRect(),g=document.getElementById('glass').getBoundingClientRect();
+      if(!r.width)return null;const mid=(Math.max(0,g.left)+Math.min(innerWidth,g.right))/2;return (r.left+r.width/2-mid)/g.width})()`);
+    if (off === null || Math.abs(off) < 0.04) break;
+    await goto('#x=' + ((await state()).x + off / 0.9).toFixed(3));
+  }
+};
 /* a real click (mouse down and up at a point), so that anything lying over the thing is found out */
 const clickOn = async selector => {
   const at = JSON.parse(await run(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)return 'null';const r=e.getBoundingClientRect();
@@ -98,13 +109,7 @@ try {
   // 5. a screen opens large and closes again. The first screen on the line is brought to the middle of the window first:
   //    at a spot's rest it can stand half behind the car wall, and then a click rightly does not reach it.
   const box = `(()=>{const b=document.querySelector('.bigview');return !!b&&!b.hidden&&b.childElementCount>0})()`;
-  await goto('#x=2.5');
-  for (let i = 0; i < 4; i++) {
-    const off = await run(`(()=>{const e=document.querySelector('[data-big]').getBoundingClientRect(),g=document.getElementById('glass').getBoundingClientRect();
-      const mid=(Math.max(0,g.left)+Math.min(innerWidth,g.right))/2;return (e.left+e.width/2-mid)/g.width})()`);
-    if (Math.abs(off) < 0.04) break;
-    await goto('#x=' + ((await state()).x + off / 0.9).toFixed(3));
-  }
+  await centre('[data-big]', '#ingame');
   const tap = await clickOn('[data-big]');
   say(tap.ok && await run(box), 'a click on a screen opens it large', tap.ok ? '' : tap.why);
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
@@ -115,8 +120,8 @@ try {
   // 6. the other train moves by itself: its place is read twice while our own train stands still
   const where = `(()=>{const ts=[...document.querySelectorAll('.train')].map(t=>t.getBoundingClientRect()).filter(r=>r.width>0);return ts.length?ts[0].left:null})()`;
   let t1 = null, t2 = null;
-  for (const x of [5.6, 10.2, 37.1, 50.7]) {          // the ends of platforms, where the other train stands
-    await goto('#x=' + x, 3200);
+  for (const end of ['#platform-end', '#lab-end', '#works-end']) {          // the ends of platforms, where the other train stands
+    await goto(end, 3200);
     t1 = await run(where); await sleep(2500); t2 = await run(where);
     if (t1 !== null && Math.abs(t2 - t1) > 3) break;
   }
@@ -143,8 +148,8 @@ try {
   //      little (it breathes: more than a fifth of a pixel, less than `most` of its height), it is whole inside the
   //      window when the train rests there, and who has an act (Tan, 19:49: who sits shows a movement) is seen in it
   //      within 15 s, with the act's own drawing loaded and shown, and comes back out of it
-  for (const [who, x, most] of [['dog', 17.598, 0.03], ['cat', 37.098, 0.03], ['frog', 48.9, 0.03], ['bear', 56.248, 0.045]]) {
-    await goto('#x=' + x, 3200);
+  for (const [who, end, most] of [['dog', '#platform-end', 0.03], ['cat', '#lab-end', 0.03], ['frog', '#works-end', 0.03]]) {
+    await centre('.sitter.' + who, end);
     const b = JSON.parse(await run(`(async()=>{const e=document.querySelector('.sitter.${who}'),g=document.querySelector('.glass');if(!e||!g)return 'null';
       const hs=[],has=!!e.dataset.act;let acted=0,drawn=0,back=false;
       for(let i=0;i<100;i++){hs.push(e.getBoundingClientRect().height);
@@ -182,6 +187,45 @@ try {
   const odd = links.filter(h => !/^https:\/\//.test(h) && !(h.startsWith('#') && h.length > 1));
   say(odd.length === 0, `${links.length} different links, all https or a place in the page`, odd.join(' '));
   console.log('LINKS ' + links.filter(h => h.startsWith('https://')).join(' '));
+
+  // 7b. the arrow keys (Tan, 28 Dec): the right arrow rides from the street to the end of the line, always forward, one
+  //     thing or group of things at a time; every thing set on the line has been whole in the window at one of the
+  //     stops (a thing: a board, a screen, sprayed words, a note; what is wider than the window is left out); the left
+  //     arrow goes back to a stop passed before.
+  const press = async (key, code) => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: code }); };
+  const settle = async () => {
+    let last = null;
+    for (let i = 0; i < 50; i++) {
+      await sleep(160);
+      const now = JSON.parse(await run(`JSON.stringify([Math.round(scrollY),+document.getElementById('world').style.getPropertyValue('--x')])`));
+      if (last && Math.abs(now[0] - last[0]) < 1 && Math.abs(now[1] - last[1]) < 0.002) return now;
+      last = now;
+    }
+    return last;
+  };
+  const mark = `(()=>{const g=document.getElementById('glass').getBoundingClientRect(),a=Math.max(0,g.left)-1,b=Math.min(innerWidth,g.right)+1;
+    document.querySelectorAll('.spot:not(.off) > .layer > *:not([aria-hidden="true"])').forEach(t=>{const r=t.getBoundingClientRect();if(r.width&&r.left>=a&&r.right<=b)t.dataset.whole='1'})})()`;
+  await run(`window.scrollTo({top:0,behavior:'instant'})`); await sleep(3000);
+  const stops = [];
+  for (let i = 0; i < 90; i++) {
+    await press('ArrowRight', 39);
+    const at = await settle();
+    await run(mark);
+    if (stops.length && at[0] <= stops[stops.length - 1][0]) break;       // no further: the end
+    stops.push(at);
+  }
+  const rideEnd = (await state()).x;
+  say(stops.length > 12 && stops.length < 90 && rideEnd > length - 1.6, 'the right arrow key rides from the street to the end of the line', `${stops.length} stops, the last at ${rideEnd.toFixed(2)} of ${length.toFixed(2)}`);
+  const unseen = JSON.parse(await run(`(()=>{const off=[...document.querySelectorAll('.off')];off.forEach(e=>e.classList.remove('off'));
+    const g=document.getElementById('glass').getBoundingClientRect(),room=Math.min(innerWidth,g.right)-Math.max(0,g.left);
+    const all=[...document.querySelectorAll('.spot > .layer > *:not([aria-hidden="true"])')].filter(t=>{const w=t.getBoundingClientRect().width;return w>0&&w<=room});
+    const bad=all.filter(t=>!t.dataset.whole).map(t=>(t.closest('.spot').id||'?')+': '+(t.className||t.tagName).toString().slice(0,24));
+    off.forEach(e=>e.classList.add('off'));return JSON.stringify({n:all.length,bad})})()`));
+  say(unseen.n > 30 && unseen.bad.length === 0, `each of the ${unseen.n} things on the line was whole in the window at one of the stops`, unseen.bad.slice(0, 8).join(' | '));
+  await press('ArrowLeft', 37);
+  const back = await settle();
+  const last = stops[stops.length - 1], came = !!back && stops.slice(0, -1).some(s => Math.abs(s[0] - back[0]) < 3);      // an empty stretch is ridden in steps on the way out: those are not stops to come back to
+  say(came && back[0] < last[0], 'the left arrow key goes back to a stop passed before', back ? `from scroll ${last[0]} back to ${back[0]}` : '');
 
   // 8. a small window gets the note, not a broken ride
   await send('Emulation.setDeviceMetricsOverride', { width: 420, height: 860, deviceScaleFactor: 2, mobile: true });

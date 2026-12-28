@@ -1,0 +1,32 @@
+---
+// The lab's first billboard: what the game writes down, what it does not, how it is kept, and the counts so far
+// (Tan, 28 Dec: the lab station was too long; two big billboards, plainer and shorter). The long list of everything
+// that is written down is no longer on the page: the board names its kinds in one sentence.
+import Board from '../Board.astro';
+import { lab } from '../../content/facts';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+---
+<Board w={w} at={at} top={top} look="pb collected" power={0.9}>
+  <div class="in">
+    <h3>The game writes down the play, <mark>not the player.</mark></h3>
+    <div class="cols">
+      <div class="yes">
+        <b><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 56l22 22L88 16" /></svg>Written down</b>
+        <p>What is played, every mistake, how each patient ends, what is bought.</p>
+      </div>
+      <div class="no">
+        <b><svg viewBox="0 0 100 92" aria-hidden="true"><path class="tri" d="M50 6l44 80H6z" /><path d="M50 36v24M50 72v2" /></svg>Not collected</b>
+        <p>Real name, phone number, location, IP address.</p>
+      </div>
+    </div>
+    <p class="kept">Kept under a random id, two months at most. Entry is by invitation: <b>{lab.codes.made}</b> codes made, <b>{lab.codes.used}</b> used.</p>
+    <div class="count">
+      <p class="when">As of {lab.pulled}</p>
+      <p><b>{lab.players}</b><span>players</span></p>
+      <p><b>{lab.patients}</b><span>patients started</span></p>
+      <p><b>{lab.events.toLocaleString('en')}</b><span>events</span></p>
+      <p class="reach"><b>{lab.funnel[2].n} of {lab.funnel[0].n}</b><span>{lab.funnel[2].what}</span></p>
+    </div>
+  </div>
+</Board>

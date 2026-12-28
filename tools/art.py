@@ -12,7 +12,10 @@ wall.webp     the station's far wall, as a strip that repeats (the drawing follo
 floor.webp    the platform floor, the same way
 tunnel.webp   the tunnel wall, the same way
 train_a1.webp … train_b4.webp   the other train's car (passengers a or b, line 1 to 4), the paper keyed out: we look through its windows
+game_*.webp   the game's own sprites for station 1's billboards; concept_01..10.webp  ten of the game's concept drawings for a screen
+ad_*.webp     the pictures on the advertisements (three earlier jobs and the legal side), cut out of their flat backdrop
 """
+import os
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 
@@ -444,9 +447,51 @@ def ad(name, source, cast=False):
 ad('ad_brew', 'ad_brew1')        # balls merging, a grappling hook: the ball-merge puzzle and the grapple at Brew Games
 ad('ad_map', 'ad_map1', cast=True)        # a town map with one corner still in pencil: the map app at BELSİS that was left unfinished
 ad('ad_team', 'ad_team1')        # five hands, one tower, a cup on top: CustomERP's team of five and its award
-# The rat on the film poster is the game's own sprite, as it is in the game.
+ad('ad_legal', 'ad_legal4', cast=True)        # a fanned stack of notices, the top one marked in red pen, reading glasses on it: the privacy notices read for the game (station 1's board, not a job). ad_legal1 to 3 are the other tries, kept
+# The rat on the "coming soon" poster is the game's own sprite, as it is in the game.
 rat = Image.open(f'{SRC}/../../../assets/sprites/rat_reach.png').convert('RGBA')
 save(rat, 'rat_reach', 640, 92)
+
+# ---- station 1's billboards: the game's own pictures, as they are in the game ------------------------------------------
+# The menu's wall (one strip of it, behind the game's billboard and the cap mug), the rat, the score button, the stall
+# and the cross screwdriver. (banner.webp, the game's title banner, is the game's menu/banner.png as it is.)
+GAME = f'{SRC}/../../../assets/sprites'
+save(Image.open(f'{GAME}/menu/wall_wide.png').convert('RGB').crop((0, 520, 960, 940)), 'game_wall', 960, 60)
+for name, source, width in (('game_rat', 'rat_idle.png', 360), ('game_score', 'menu/score_icon.png', 270),
+                            ('game_stall', 'menu/stall.png', 210), ('game_driver', 'tools/cross.png', 640)):
+    save(Image.open(f'{GAME}/{source}').convert('RGBA'), name, width, 90)
+
+# ---- the concept pictures on a screen at station 1 ---------------------------------------------------------------------
+# Ten of the game's concept drawings (art/concepts in the game's repository; content/concepts.ts says which were used).
+# Each is fitted whole and centred on the screen's dark ground, nothing added. A cut-out (transparent ground) is trimmed
+# to its drawing and keeps a margin. The quality goes down until a poster is under 50 KB.
+def poster(n, source, cutout=False, size=(480, 800), ground=(0x0C, 0x11, 0x22), margin=20):
+    im = Image.open(f'{SRC}/../{source}').convert('RGBA')
+    room = size
+    if cutout:
+        im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
+        room = (size[0] - 2 * margin, size[1] - 2 * margin)
+    scale = min(room[0] / im.width, room[1] / im.height)
+    w, h = max(1, round(im.width * scale)), max(1, round(im.height * scale))
+    im = im.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
+    page = Image.new('RGBA', size, ground + (255,))
+    page.alpha_composite(im, ((size[0] - w) // 2, (size[1] - h) // 2))
+    page = page.convert('RGB')
+    quality = 80
+    while True:
+        page.save(f'{OUT}/concept_{n:02d}.webp', quality=quality, method=6)
+        if os.path.getsize(f'{OUT}/concept_{n:02d}.webp') <= 50 * 1024 or quality <= 28:
+            break
+        quality -= 2
+    print(f'concept_{n:02d}.webp', source, f'q{quality}')
+
+
+for n, (source, cutout) in enumerate((
+        ('patients-v1/robot-belly.png', False), ('tools-v2/sheet_a_hf.png', True), ('styles-v1/clay-puppets.png', False),
+        ('styles-v2/lineless.png', False), ('patients-v2/robot-print.png', False), ('office-v2/tall_2.png', False),
+        ('characters-v1/rat-coat.png', False), ('shop/shop_c.png', False), ('table-v1/c.png', True),
+        ('styles-v4/bin-poses.png', False)), 1):
+    poster(n, source, cutout)
 
 
 # ---- the picture on Kimera's billboard at station 3 --------------------------------------------------------------------

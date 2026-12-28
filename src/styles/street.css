@@ -34,6 +34,22 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}
 .cue svg{width:42%;height:auto;overflow:visible}
 .cue .wheel{animation:wheel 1.7s steps(7) infinite}
 @media (prefers-reduced-motion:reduce){.cue .wheel{animation:none}}
+/* the same cue in words, painted on the paving to the right of the manhole: what to do, large, in road-marking yellow with
+   arrows that run downward; under it, soft and in italics, the arrow keys (Tan, 28 Dec). It goes as the lid starts to slide. */
+.how{position:absolute;left:calc(var(--mx) + var(--r) * 1.5);top:calc(var(--my) - var(--r) * .62);width:min(27em,calc(50vw - var(--r) * 1.5 - 20px));
+  opacity:calc(1 - var(--open) * 6);pointer-events:none;rotate:-1.2deg}
+.how p{margin:0}
+.how .scroll{display:flex;align-items:center;gap:.36em;font:900 clamp(30px,3.7vw,50px)/1 var(--font);letter-spacing:-.01em;color:#FFD23C;white-space:nowrap;
+  text-shadow:0 2px 0 rgba(12,10,22,.65),0 0 14px rgba(12,10,22,.45)}
+.how .scroll svg{flex:none;height:.92em;width:auto;overflow:visible;fill:none;stroke:#FFD23C;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 0 rgba(12,10,22,.65))}
+.how .scroll path{animation:down 1.5s ease-in-out infinite}
+.how .scroll path:nth-child(2){animation-delay:.18s}
+.how .scroll path:nth-child(3){animation-delay:.36s}
+.how .keys{margin-top:.75em;font:500 clamp(14px,1.45vw,19px)/1.6 var(--font);color:rgba(246,236,214,.86);text-shadow:0 1px 0 rgba(12,10,22,.7),0 0 10px rgba(12,10,22,.5)}
+.how kbd{display:inline-block;min-width:1.55em;padding:0 .3em;margin:0 .06em;border:1.5px solid rgba(246,236,214,.7);border-bottom-width:3px;border-radius:.34em;
+  font:700 .92em/1.45 var(--font);font-style:normal;text-align:center;color:#F6ECD6;background:rgba(18,16,30,.38)}
+@keyframes down{0%,100%{opacity:.25}35%{opacity:1}70%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.how .scroll path{animation:none}}
 .rain{position:absolute;inset:0;pointer-events:none}
 .rain i{position:absolute;width:44px;height:44px;margin:-22px}
 .rain i::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#eaf3ff 0 16%,#a9c8ee 17% 100%);box-shadow:4px 5px 0 rgba(0,0,0,.35);animation:dropfall 2.4s steps(12) infinite;animation-delay:inherit}

@@ -6,7 +6,7 @@
      .ticket   one line of the job post, stamped where its proof is
      .graf     words sprayed on a wall
      .stencil  a line stencilled on a tunnel wall (the courses)
-     .note     a post-it; .letter a letter with a stamp; .warn a warning triangle
+     .note     a post-it
    All sizes are parts of the window (cqw, cqh). Ink outlines are --line wide. */
 
 /* ---------- a board on a wall ---------- */
@@ -89,7 +89,6 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
   background:radial-gradient(120% 80% at 50% 0,#1F3B7C,#0C1122 70%)}
 .scr.slide p{margin:0}
 .scr.slide b{color:var(--yellow)}
-.num{display:block;font:800 max(calc(26 * var(--u)),10cqh)/1 var(--font);color:#fff}
 .scr pre{margin:0;font:max(calc(9.5 * var(--u)),2.5cqh)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9FE08C;white-space:pre-wrap;word-break:break-word}
 
 /* ---------- a floor-standing ad box: paper posters behind glass, sliding upward ---------- */
@@ -103,6 +102,12 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .reel{display:flex;flex-direction:column;height:calc(var(--n,1) * 100%);transform:translateY(calc(var(--turn,0) * -100% / var(--n,1)));transition:transform 1.2s cubic-bezier(.55,0,.2,1)}
 .reel.jump{transition:none}
 .reel > *{flex:1 1 0;min-height:0;width:100%;object-fit:contain}
+/* a poster with a word on it (the concept pictures: used in the game, or not) */
+.reel > figure{position:relative;margin:0}
+.reel > figure > img{display:block;width:100%;height:100%;object-fit:contain}
+.reel figcaption{position:absolute;left:4%;top:2.4%;padding:.25em .6em .3em;border-radius:.3em;font:800 max(calc(11 * var(--u)),3.1cqh)/1 var(--font);rotate:-3deg;box-shadow:.12em .18em 0 rgba(4,6,16,.55)}
+.reel figcaption.yes{background:#FFD23C;color:#161B2E}
+.reel figcaption.no{background:#F5E8C8;color:#161B2E}
 /* a reel that never stops: long papers run upward fast (the privacy notices) */
 .reel.run{height:auto;transform:none;transition:none;animation:run var(--secs,40s) linear infinite}
 .reel.run > *{flex:none}
@@ -111,14 +116,27 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 
 /* ---------- sprayed words ---------- */
 /* Paint with an outline around every letter (Tan, 21 Dec: easier to read). --paint is the fill, --edge the outline,
-   --o how thick the outline is. The outline is a ring of hard shadows: it stays round at any size and works everywhere. */
+   --o how thick the outline is. The outline is a ring of hard shadows: it stays round at any size and works everywhere.
+   The letters cast no shadow on the wall: one did until 28 Dec and made them hard to read (Tan). */
 .graf{flex:none;margin:0;max-width:var(--w,60cqw);font:400 var(--size,7cqh)/1.1 Tag,var(--font);color:var(--paint,#F7F1E3);rotate:var(--tilt,-2deg);
   --edge:#0B0F1E;--o:.06em;letter-spacing:.035em;
-  text-shadow:calc(var(--o) * 1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * 0.00) calc(var(--o) * 1.00) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * -1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * -0.00) calc(var(--o) * -1.00) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * 2.4) calc(var(--o) * 2.6) 0 rgba(4,6,16,.5)}
+  text-shadow:calc(var(--o) * 1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * 0.00) calc(var(--o) * 1.00) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * -1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * -0.00) calc(var(--o) * -1.00) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * -0.38) 0 var(--edge)}
 .graf small{display:block;font-size:.7em;line-height:1.2;margin-top:.5em;color:var(--paint2,var(--cyan));font-style:italic}
 .graf b{font-weight:400;font-size:1.16em;color:var(--paint2,var(--yellow))}       /* the tag font has one weight: its bold is bigger and in the second paint */
 .graf i{font-style:italic}
+.graf b.head{display:block;font-size:1.55em;line-height:1;margin-bottom:.12em}       /* a question sprayed large over its answer */
 .graf em{font-style:normal;color:var(--paint2,var(--yellow))}
+.graf a{color:var(--paint2,var(--yellow));text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.graf.last b{display:block;font-size:.62em;line-height:1.1;margin-top:.18em}       /* the name under the last words, as a tag */
+.graf.last small{font-size:.3em;margin-top:.9em;color:#C9D2E8}
+/* sprayed words with a small sprayed drawing to their left (the game jam) */
+.jam{width:var(--w,60cqw);display:grid;grid-template-columns:15cqw 1fr;column-gap:3cqw;align-items:center}
+.jam .graf{max-width:none}
+.jam svg{width:100%;height:auto;overflow:visible;rotate:-8deg;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.jam svg .edge{stroke:#161B2E;stroke-width:17}
+.jam svg .pad{stroke:#FFD23C;stroke-width:8}
+.jam svg .in{stroke:#FFF6DC;stroke-width:8}
+.jam svg .dot{fill:#FFF6DC;stroke:none}
 
 /* ---------- stencilled on the tunnel wall ---------- */
 .stencil{flex:none;margin:0;padding:0;list-style:none;font:800 var(--t-m)/1.2 var(--font);color:#F2F5FF;width:var(--w,46cqw);--edge:#080B18;--o:.075em;
@@ -136,27 +154,7 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
   box-shadow:.3cqh .5cqh 0 rgba(20,16,10,.35),.8cqh 1.8cqh 2.4cqh rgba(0,0,0,.28)}
 .note::before{content:"";position:absolute;top:-1.5cqh;left:50%;width:9cqh;height:3cqh;translate:-50% 0;rotate:-3deg;background:rgba(240,236,220,.72);box-shadow:0 0 0 1px rgba(0,0,0,.06)}   /* tape */
 .note p{margin:0}
-.note.s{width:var(--w,15cqw);padding:1.5cqh 1.6cqh 1.7cqh;font-size:var(--t-s)}
 .note.c2{background:#BFE6A8}.note.c3{background:#A9D8F2}.note.c4{background:#FFB8C0}
-.pin{display:flex;flex-wrap:wrap;gap:1.6cqh 1.4cqh;align-content:flex-start;justify-content:center;width:var(--w,60cqw);flex:none}
-.pin .note{width:auto;max-width:17cqw;rotate:var(--tilt,0deg)}
-.pin .note::before{display:none}
-.pin .note:nth-child(3n+1){--tilt:-2.5deg}.pin .note:nth-child(3n+2){--tilt:1.6deg}.pin .note:nth-child(4n){--tilt:-1deg;background:#BFE6A8}.pin .note:nth-child(5n+3){background:#A9D8F2}
-
-.letter{flex:none;width:var(--w,24cqw);margin:0;background:#FBF6EA;color:var(--ink);padding:2.4cqh 2.6cqh 2.8cqh;rotate:var(--tilt,-3deg);font:500 var(--t-s)/1.3 var(--font);
-  border:var(--line) solid var(--ink);box-shadow:.5cqh 1.2cqh 0 rgba(10,14,30,.3),1cqh 3cqh 3.4cqh rgba(0,0,0,.3)}
-.letter h3{margin:0 0 .8cqh;font:800 var(--t-m)/1.15 var(--font)}
-.letter p{margin:0 0 .8cqh}
-.letter .ref{font:500 .92em/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:#5A6480;margin:0}
-.stamp{position:absolute;right:-2.4cqh;bottom:-2cqh;rotate:-11deg;padding:.7cqh 1.6cqh;border:.6cqh solid var(--red);border-radius:.8cqh;color:var(--red);font:800 var(--t-s)/1 var(--font);letter-spacing:.06em;background:rgba(251,246,234,.78)}
-.stamp.go{border-color:var(--green);color:#2B8D50}
-
-.warn{flex:none;width:var(--w,26cqw);text-align:center;color:var(--ink);font:700 var(--t-s)/1.25 var(--font);filter:drop-shadow(0 1.4cqh 0 rgba(10,14,30,.3))}
-.warn .tri{position:relative;width:19cqh;height:16.6cqh;margin:0 auto 1cqh;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.warn .tri::before{content:"";position:absolute;inset:0;background:#FBF6EA;clip-path:polygon(50% 17%,86% 91%,14% 91%)}
-.warn .tri b{position:absolute;left:0;right:0;top:36%;font:900 9cqh/1 var(--font)}
-.warn p{margin:0;background:#FBF6EA;border:var(--line) solid var(--ink);padding:1.2cqh 1.6cqh;border-radius:.6cqh}
-.warn p b{display:block;font:800 var(--t-m)/1.2 var(--font);color:var(--red)}
 
 /* a place still to be filled: plainly marked, never dressed up as content */
 .todo{outline:max(2px,.6cqh) dashed var(--yellow);outline-offset:.6cqh}
@@ -185,9 +183,7 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .sitter.dog{--tall:133%;--ar:.8135;--cx:42%;background-image:url(/img/sit_dog.webp)}
 .sitter.cat{--tall:140%;--ar:.6203;--cx:37%;background-image:url(/img/sit_cat.webp);animation-duration:4.7s}
 .sitter.frog{--tall:153%;--ar:.7882;--cx:36%;background-image:url(/img/sit_frog.webp);animation-duration:4.2s}
-.sitter.bear{--tall:166%;--ar:.651;--cx:49%;background-image:url(/img/sit_bear.webp);animation:snore 5.4s ease-in-out infinite alternate}
 @keyframes breathe{from{scale:1 1}to{scale:1 1.013}}
-@keyframes snore{from{scale:1 1}to{scale:1.012 1.03}}                      /* asleep: slower and deeper */
 /* Each of them does something (Tan, 19:49). The second drawing of the figure, in the act, takes the place of the first
    for a moment (life.ts sets --act and the class); while it shows, the lids of the first drawing stay away. */
 .sitter.act{background-image:var(--act)}
@@ -205,13 +201,7 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .tune.b{left:3%;top:7%;width:7.5%;animation-delay:1.8s;animation-name:tune-b}
 @keyframes tune{0%{opacity:0;translate:0 0;rotate:-10deg}14%{opacity:1}70%{opacity:.9}100%{opacity:0;translate:90% -190%;rotate:16deg}}
 @keyframes tune-b{0%{opacity:0;translate:0 0;rotate:8deg}14%{opacity:1}70%{opacity:.9}100%{opacity:0;translate:-110% -170%;rotate:-14deg}}
-/* the bear sleeps: a z leaves its cap now and then */
-.zz{position:absolute;left:60%;top:6%;pointer-events:none;opacity:0;font:italic 800 3.4cqh/1 Figtree,system-ui,sans-serif;color:#17120F;
-  text-shadow:0 0 .35cqh #F4E9D0,0 0 .35cqh #F4E9D0,0 0 .2cqh #F4E9D0;animation:zz 5.4s ease-out infinite}
-.zz.b{animation-delay:1.8s}
-.zz.c{animation-delay:3.6s}
-@keyframes zz{0%{opacity:0;translate:0 0;scale:.55}18%{opacity:1}75%{opacity:.85}100%{opacity:0;translate:170% -330%;scale:1.5}}
-@media (prefers-reduced-motion:reduce){.sitter,.tune,.zz{animation:none}}
+@media (prefers-reduced-motion:reduce){.sitter,.tune{animation:none}}
 
 /* ---------- the plate on the tunnel wall at the start: one line, large, in italics ---------- */
 .plate .face{padding:4.4cqh 5cqh 5cqh;text-align:center}
@@ -230,7 +220,6 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .runs b.ready{background:var(--yellow)}
 .departures .fine{color:#AEB8D2}
 .departures .fine b{color:#F3EBDD}
-
 
 /* ---------- a drawing sprayed on a wall: the code's structure ---------- */
 .diagram{width:var(--w,58cqw);margin:0;rotate:var(--tilt,-1deg)}
@@ -259,16 +248,31 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .capbox .face{padding:2.4cqh 2.6cqh 2.6cqh}
 #capmug{display:grid;grid-template-columns:232px 262px;width:494px;max-width:none;zoom:calc(var(--ghn,400) * .5 / 300)}
 #capmug .capmug-stage,#capmug .capmug-panel{box-shadow:none}
+/* The board is the game's own wall, the mug lies on a sheet of its paper, and the buttons are light on the dark: so the
+   toy reads as a thing to use, not as a form. Until it is first touched the cap buttons rise one after another, and a
+   sticker on the corner says so in words (Tan, 28 Dec: prettier, and it was not clear that it can be used). */
+.capbox .face{background:#1B2550 url(/img/game_wall.webp) 50% 50%/cover;padding:2.6cqh 2.8cqh 2.8cqh}
+.capbox .face::before{background:linear-gradient(rgba(255,238,196,.16),transparent 40%)}
+#capmug{column-gap:10px;color:#F5E8C8}
+#capmug .capmug-stage{background-color:#F5E8C8;border-radius:6px}
+#capmug .capmug-panel{background:none;padding:2px 0 0 4px;color:#F5E8C8}
+#capmug .capmug-seed,#capmug .capmug-note{color:#F5E8C8}
+#capmug .capmug-slip{color:#1E212E}
+#capmug .capmug-note{opacity:.85}
+#capmug .capmug-btn{color:#1B2550;background:#F5E8C8;border-color:#0E1430;box-shadow:2px 3px 0 #0E1430}
+#capmug .capmug-red{background:#D5402F;color:#FFF6E0}
+#capmug:not(.used) .capmug-add{animation:rise 2.8s ease-in-out infinite}
+#capmug:not(.used) .capmug-add:nth-child(2){animation-delay:.14s}#capmug:not(.used) .capmug-add:nth-child(3){animation-delay:.28s}
+#capmug:not(.used) .capmug-add:nth-child(4){animation-delay:.42s}#capmug:not(.used) .capmug-add:nth-child(5){animation-delay:.56s}
+#capmug:not(.used) .capmug-add:nth-child(6){animation-delay:.7s}#capmug:not(.used) .capmug-add:nth-child(7){animation-delay:.84s}
+@keyframes rise{0%,22%,100%{translate:0 0;box-shadow:2px 3px 0 #0E1430}9%{translate:0 -5px;box-shadow:2px 8px 0 #0E1430}}
+.tryit{position:absolute;z-index:3;left:-7cqh;top:-7.4cqh;width:15.5cqh;aspect-ratio:1;display:grid;place-content:center;justify-items:center;gap:.4cqh;rotate:-11deg;
+  background:#FFD23C;color:#161B2E;font:900 3.8cqh/1 var(--font);letter-spacing:-.02em;filter:drop-shadow(.5cqh .7cqh 0 rgba(10,14,30,.45));animation:tryit 2.8s ease-in-out infinite;
+  clip-path:polygon(100.0% 50.0%,88.0% 58.7%,95.0% 71.7%,80.5% 74.3%,81.2% 89.1%,66.9% 85.1%,61.1% 98.7%,50.0% 89.0%,38.9% 98.7%,33.1% 85.1%,18.8% 89.1%,19.5% 74.3%,5.0% 71.7%,12.0% 58.7%,0.0% 50.0%,12.0% 41.3%,5.0% 28.3%,19.5% 25.7%,18.8% 10.9%,33.1% 14.9%,38.9% 1.3%,50.0% 11.0%,61.1% 1.3%,66.9% 14.9%,81.2% 10.9%,80.5% 25.7%,95.0% 28.3%,88.0% 41.3%)}
+.tryit svg{width:3.6cqh;height:auto;fill:#FFF6E0;stroke:#161B2E;stroke-width:3;stroke-linejoin:round}
+@keyframes tryit{0%,100%{rotate:-11deg;scale:1}50%{rotate:-6deg;scale:1.07}}
+@media (prefers-reduced-motion:reduce){#capmug .capmug-add,.tryit{animation:none}}
 
-/* ---------- three laptops on a board ---------- */
-.rig{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:2.4cqh;align-items:end;margin:0 0 1.6cqh}
-.rig figure{margin:0;text-align:center}
-.rig img{width:100%;height:auto;margin:0 auto 1cqh;filter:drop-shadow(0 1cqh 0 rgba(10,14,30,.28));animation:rock 3.6s ease-in-out infinite alternate}
-.rig figure:nth-child(2) img{animation-delay:-1.2s}.rig figure:nth-child(3) img{animation-delay:-2.3s}
-@keyframes rock{from{rotate:-2.2deg}to{rotate:2.2deg}}
-.rig b{display:block;font:800 var(--t-l)/1.1 var(--font)}
-.rig span{display:block;font:500 var(--t-s)/1.25 var(--font)}
-.rig small{display:block;margin-top:.5cqh;font:600 var(--t-s)/1.25 var(--font);color:#4A5470}
 
 /* ---------- a paper that runs upward in an ad box: the privacy notices ---------- */
 .paper{padding:1.6cqh 1.8cqh 2.4cqh;background:#FBF6EA;color:var(--ink);font:500 max(calc(7.5 * var(--u)),1.9cqh)/1.3 var(--font);border-bottom:.5cqh dashed #9AA3B8}
@@ -309,6 +313,14 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .ad.belsis .slip{position:absolute;z-index:3;left:-34%;bottom:7%;width:27cqh;margin:0;padding:1.6cqh 1.8cqh 1.8cqh;background:#fff;color:#16284F;rotate:-4deg;
   font:600 var(--t-s)/1.28 var(--font);box-shadow:.5cqh .7cqh 0 rgba(22,40,79,.25);border:max(1.5px,.4cqh) solid #16284F}
 .ad.belsis .slip b{display:block;font-weight:900;color:#D92B1F}
+
+/* The legal side (station 1): a legal pad. Paper, one red pen, the marked-up stack as the picture. */
+.ad.legal{--ground:#F2D36B;--type:#1E2433;--loud:#B3201A}       /* the yellow of a legal pad: the cream sheets stand off it */
+.ad.legal h3{font-size:8.6cqh;white-space:normal}
+.ad.legal .say{margin-top:auto}
+.ad.legal .fine{margin:1.2cqh 0 0;max-width:86cqh;font:500 var(--t-s)/1.3 var(--font);color:#3A3520}
+.ad.legal .hero img{left:-30%;top:-8%;width:136%;rotate:-4deg}
+.ad.legal .burst{left:-22%;bottom:6%;rotate:9deg;background:#B3201A;color:#FFF6E0}
 
 /* CustomERP: a fair poster. Five hands on one tower; the award under the headline. */
 .ad.erp{--ground:#F6DAD1;--type:#23402B;--loud:#2F6B3F}
@@ -438,37 +450,162 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .pb.sky .blurb p{font:500 2.4cqw/1.3 var(--font);color:rgba(255,255,255,.88)}
 .pb.sky .blurb .links{margin-top:1.2cqw}
 
-/* ---------- a film poster: what did not make it ---------- */
-.poster .face{background:#0D0F1F;color:#F6EBD2;padding:0;height:54cqh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 31%;border-radius:1.2cqh;
-  background-image:conic-gradient(from 214deg at 100% 0%,transparent 0deg,rgba(255,214,130,.34) 4deg,rgba(255,214,130,.34) 38deg,transparent 42deg)}   /* a flashlight's beam from the upper right: lesson 8 is the flashlight */
-.poster .face::before{display:none}
-.poster .copy{position:relative;z-index:2;display:flex;flex-direction:column;padding:3cqh 0 2.6cqh 4cqh;min-width:0}
-.poster .sub{order:-1;font:italic 600 var(--t-s)/1.2 var(--font);color:#C9BFA8;margin:0 0 .8cqh}
-.poster h3{font:900 12.6cqh/.84 var(--font);letter-spacing:-.03em;color:var(--accent,#E0A021);margin:0 0 1.8cqh;white-space:nowrap}
-.poster ul{columns:2;column-gap:3cqh;margin:0;max-width:96cqh}
-.poster li{break-inside:avoid;margin-bottom:.9cqh;font:800 var(--t-m)/1.15 var(--font)}
-.poster li::before{background:var(--accent,#E0A021)}
-.poster li small{display:block;font:italic 500 var(--t-s)/1.2 var(--font);color:#B9AF9A}
-.poster .credits{margin:auto 0 0;padding-top:1.2cqh;border-top:max(1px,.3cqh) solid rgba(246,235,210,.3);font:700 var(--t-s)/1.3 var(--font);letter-spacing:.04em;color:#E9DFC8;max-width:100cqh}
-.poster .hero{position:relative;min-width:0}
-.poster .hero img{position:absolute;right:-6%;bottom:-9%;width:112%;max-width:none;height:auto;filter:drop-shadow(-.8cqh 1cqh 0 rgba(0,0,0,.5))}
-
 /* ---------- a picture sprayed on a dark wall (tools/art.py turns its black into transparency) ---------- */
 .spray{width:var(--w,60cqw);height:auto;max-width:none;pointer-events:none}
-/* the spiral that the last dot of a sentence becomes: it runs on and underlines what comes next */
-.swirl{width:var(--w,70cqw);height:auto;overflow:visible;pointer-events:none}
-.swirl path{fill:none;stroke:var(--paint,#F7F1E3);stroke-width:7;stroke-linecap:round}
-.swirl .edge{stroke:#0B0F1E;stroke-width:13}
-.swirl circle{stroke:#0B0F1E;stroke-width:3}
 
-/* the stencilled list's heading line; the bars of the lab's funnel; the name under the last plate */
+/* the stencilled list's heading line */
 .stencil .head{display:block;font:800 var(--t-l)/1.1 var(--font);color:#F7F1E3;margin-bottom:2.2cqh;letter-spacing:.02em}
 .stencil li{font-size:max(calc(13 * var(--u)),3.7cqh)}
-.bars{margin:0 0 1.6cqh;padding:0;list-style:none}
-.face .bars li{display:grid;grid-template-columns:5cqh 1fr;gap:1.4cqh;align-items:center;padding:0;margin:0 0 .9cqh}
-.face .bars li::before{display:none}
-.bars b{font:800 var(--t-l)/1 var(--font);text-align:right}
-.bars span{display:block;padding:.9cqh 1.4cqh;font:600 var(--t-s)/1.2 var(--font);white-space:nowrap;border-radius:.5cqh;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--accent,var(--red)) 45%,transparent) 0 calc(var(--part) * 100%),rgba(22,27,46,.07) 0)}   /* the bar: how many of the first number are left */
 
-.plate .by{margin-top:1.6cqh;font:700 var(--t-l)/1.1 var(--font)}
+
+/* ---------- the job post's lines on one billboard, before the first station ----------
+   The stickers' own print at billboard size (see .ticket): dark ground with grain, cream type, one yellow. The boxes are
+   empty: a line is ticked on its sticker, where the ride shows it. Sizes are parts of the billboard (see .pb). */
+.pb.asked{--ground:#17141F;--type:#F6EAD0;--acc:#F2C12E;--grain:.34}
+.pb.asked .face{aspect-ratio:100/39}
+.pb.asked .in{box-shadow:inset 0 0 0 1cqw #17141F,inset 0 0 0 1.22cqw rgba(246,234,208,.7)}
+.pb.asked h3{position:absolute;left:4.2cqw;top:3.5cqw;font:900 6.5cqw/1 var(--font);letter-spacing:-.022em;white-space:nowrap}
+.pb.asked .from{position:absolute;left:4.3cqw;top:11.3cqw;padding:.45cqw 1.2cqw .55cqw;border:.2cqw solid rgba(246,234,208,.7);font:600 2.2cqw/1.1 var(--font)}
+.pb.asked .lines{position:absolute;left:4.2cqw;right:4.2cqw;top:16.6cqw;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.3cqw 2.2cqw}
+.pb.asked .lines li{display:grid;grid-template-columns:7cqw minmax(0,1fr);align-items:center;gap:1.7cqw;height:7cqw;padding:0;margin:0;border:.2cqw solid rgba(246,234,208,.5)}
+.pb.asked .lines li::before{display:none}
+.pb.asked .box{position:relative;align-self:stretch;border-right:.2cqw solid rgba(246,234,208,.5);background:var(--acc);clip-path:polygon(0 30%,34% 12%,46% 26%,100% 0,100% 100%,0 100%)}
+.pb.asked .box svg{position:absolute;z-index:1;left:8%;top:6%;width:84%;height:84%;overflow:visible;fill:none;stroke:var(--ground);stroke-width:9;stroke-dasharray:1 15;stroke-linecap:round}   /* where the tick will be: dotted, not yet made */
+.pb.asked .box::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--ground) 0 44%,transparent 47%) 0 0/.62cqw .62cqw;opacity:.5;      /* print dots, coarser towards the lower left */
+  -webkit-mask:linear-gradient(35deg,#000 0,rgba(0,0,0,.5) 42%,rgba(0,0,0,.16) 100%);mask:linear-gradient(35deg,#000 0,rgba(0,0,0,.5) 42%,rgba(0,0,0,.16) 100%)}
+.pb.asked .lines b{padding-right:1cqw;font:900 2.7cqw/1.08 var(--font);letter-spacing:-.012em;text-wrap:balance}
+.pb.asked .foot{position:absolute;left:4.3cqw;right:4.2cqw;bottom:3.1cqw;display:flex;align-items:center;gap:1.6cqw;font:600 2.3cqw/1.1 var(--font);color:rgba(246,234,208,.9)}
+.pb.asked .foot::after{content:"";order:1;flex:1;height:.2cqw;background:rgba(246,234,208,.45)}
+.pb.asked .pips{order:2;display:flex;align-items:center;gap:.7cqw}
+.pb.asked .pips i{width:1.5cqw;height:1.5cqw;border-radius:50%;border:.3cqw solid var(--acc);box-sizing:border-box}
+.pb.asked .pips b{margin-left:.5cqw;font:800 2.2cqw/1 var(--font);color:var(--acc)}
+
+/* ---------- the game's own billboard at station 1 ----------
+   The game's menu, as an advertisement: its wall, its title banner hanging on it, a note in the menu's cream paper and
+   blue ink, and the rat. All pictures are the game's own sprites. */
+.pb.bolts{--ground:#1B2550;--type:#1B2550;--grain:.12}
+.pb.bolts .face{aspect-ratio:100/35;background:#1B2550 url(/img/game_wall.webp) 50% 50%/cover}   /* low and wide: the sticker under its corner has to end above the platform */
+.pb.bolts .in::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 0,transparent 40%,rgba(8,10,30,.5))}
+.pb.bolts h3{position:absolute;left:3cqw;top:1.9cqw;width:54cqw;rotate:-1.6deg;filter:drop-shadow(.5cqw .8cqw 0 rgba(6,8,26,.45))}
+.pb.bolts h3 img{width:100%;height:auto}
+.pb.bolts .sheet{position:absolute;left:4cqw;top:14.6cqw;width:70cqw;bottom:2.8cqw;padding:1.6cqw 2.8cqw 1.6cqw;rotate:.6deg;background:#F5E8C8;color:#1C2B66;
+  box-shadow:inset 0 0 0 .55cqw #F5E8C8,inset 0 0 0 .85cqw #2C48A6,.6cqw .9cqw 0 rgba(6,8,26,.45);display:flex;flex-direction:column;justify-content:center;gap:.8cqw}
+.pb.bolts .sheet .lead{font:800 3.2cqw/1.1 var(--font);letter-spacing:-.015em;white-space:nowrap}
+.pb.bolts .sheet p{font:500 2.75cqw/1.28 var(--font)}
+.pb.bolts .rat{position:absolute;right:.6cqw;bottom:-2.6cqw;width:25cqw;height:auto;rotate:5deg;filter:drop-shadow(.6cqw .9cqw 0 rgba(6,8,26,.5))}
+
+/* ---------- what is in the game, as an advertisement ----------
+   The menu banner's colours: a red band over cream. Four points, each with the game's own picture on a disc of its wall's blue. */
+.pb.ingame{--ground:#F5E8C8;--type:#1B2550;--grain:.2}
+.pb.ingame .face{aspect-ratio:100/41}
+.pb.ingame h3{position:absolute;left:0;right:0;top:0;height:8.6cqw;padding:0 4cqw;display:flex;align-items:center;background:#D5402F;color:#FFF6E0;font:900 5cqw/1 var(--font);letter-spacing:-.02em;
+  box-shadow:0 .5cqw 0 #9E2A1E}
+.pb.ingame ul{position:absolute;left:3cqw;right:3cqw;top:11.8cqw;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
+.pb.ingame li{padding:0;margin:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pb.ingame li::before{display:none}
+.pb.ingame .pic{position:relative;width:13.2cqw;aspect-ratio:1;border-radius:50%;background:#1F2B63;box-shadow:inset 0 0 0 .5cqw #1B2550,0 .5cqw 0 rgba(27,37,80,.28);margin-bottom:1.3cqw}
+.pb.ingame .pic img{position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none;height:auto;filter:drop-shadow(.25cqw .4cqw 0 rgba(6,8,26,.45))}
+.pb.ingame .game_driver img{width:15.4cqw;rotate:-38deg}
+.pb.ingame .game_rat img{width:10.6cqw}
+.pb.ingame .game_score img{width:13.9cqw}
+.pb.ingame .game_stall img{width:8.6cqw;top:47%}
+.pb.ingame li b{display:block;font:900 3.15cqw/1.06 var(--font);letter-spacing:-.015em;text-wrap:balance}
+.pb.ingame li small{display:block;margin-top:.6cqw;font:600 2.25cqw/1.2 var(--font);color:#46507A;text-wrap:balance}
+
+/* ---------- who made the game, as a drawn advertisement ("Implementation Process") ---------- */
+.pb.process{--ground:#1D4B97;--type:#F6EAD0;--grain:.22}
+.pb.process .face{aspect-ratio:100/49;background:radial-gradient(90% 120% at 100% 0,#2A62BE,transparent 60%),#1D4B97}
+.pb.process h3{position:absolute;left:3.6cqw;top:2.6cqw;font:900 5.9cqw/1 var(--font);letter-spacing:-.022em;color:#FFD23C;white-space:nowrap}
+.pb.process .say{position:absolute;left:3.7cqw;top:9.3cqw;font:600 2.5cqw/1.2 var(--font)}
+.pb.process .team{position:absolute;left:0;top:12.6cqw;width:100%;height:auto}
+.pb.process .names text{font:800 23px var(--font);fill:#F6EAD0;text-anchor:middle}
+.pb.process .names .note{font:italic 600 20px var(--font);fill:#BFD0F2}
+.pb.process .also{position:absolute;left:3.6cqw;bottom:2.2cqw;width:50cqw;display:flex;align-items:center;gap:1.4cqw;font:500 2.25cqw/1.25 var(--font)}
+.pb.process .also svg{flex:none;width:5.6cqw;height:auto}
+.pb.process .also b{font-weight:800;color:#FFD23C}
+.pb.process .course{position:absolute;right:3.2cqw;bottom:2.2cqw;width:37cqw;padding:1.1cqw 1.6cqw 1.2cqw;border-radius:.8cqw;background:#F6EAD0;color:#12203F;font:600 2.25cqw/1.25 var(--font);rotate:-1.2deg;
+  box-shadow:.4cqw .6cqw 0 rgba(8,16,40,.45)}
+.pb.process .course a{font-weight:800}
+/* the rules on a screen beside it: three, large, numbered */
+.scr.slide.rules{justify-content:flex-start;gap:1.8cqh;padding:3.4cqh 2.8cqh}
+.scr.slide.rules h4{margin:0 0 .6cqh;font:800 var(--t-m)/1.1 var(--font);color:#9FD0FF}
+.scr.slide.rules ol{margin:0;padding:0;list-style:none;counter-reset:rule;display:flex;flex-direction:column;gap:2.4cqh}
+.scr.slide.rules li{counter-increment:rule;display:grid;grid-template-columns:auto 1fr;column-gap:1.8cqh;align-items:start}
+.scr.slide.rules li::before{content:counter(rule);grid-row:1 / 3;font:900 max(calc(26 * var(--u)),9cqh)/.86 var(--font);color:var(--yellow)}
+.scr.slide.rules li b{font:800 max(calc(14 * var(--u)),4cqh)/1.05 var(--font);color:#fff}
+.scr.slide.rules li span{font:500 var(--t-s)/1.25 var(--font);color:#C6CFE4}
+
+/* ---------- sprayed words with an arrow to what they speak of ---------- */
+.point{width:var(--w,30cqw)}
+.point .graf{max-width:none}
+.point .arrow{display:block;width:44%;height:auto;margin:.6cqh 0 0 -8%;overflow:visible;fill:none;stroke:#FFD23C;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.point .arrow .edge{stroke:#161B2E;stroke-width:17}
+
+/* a caption too long for the screen's own width runs the whole width of the totem */
+.cap.wide{left:3%;right:4%}
+
+/* ---------- three laptops as plain icons, joined by their links ---------- */
+.rig{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqh 2.4cqh;align-items:start;margin:0}
+.rig .net{grid-column:1 / -1;width:100%;height:auto;overflow:visible}
+.rig figure{margin:0;text-align:center}
+.rig b{display:block;font:800 var(--t-l)/1.1 var(--font)}
+.rig span{display:block;font:500 var(--t-s)/1.25 var(--font)}
+.rig small{display:block;margin-top:.5cqh;font:600 var(--t-s)/1.25 var(--font);color:#4A5470}
+
+/* ---------- the lab's two billboards ---------- */
+/* what is written down and what is not: deep teal print, the counts on a dark slip at its right */
+.pb.collected{--ground:#0F5A57;--type:#F2F6EE;--grain:.22}
+.pb.collected .face{aspect-ratio:100/41;background:radial-gradient(80% 120% at 0 0,#17807A,transparent 62%),#0F5A57}
+.pb.collected h3{position:absolute;left:3.4cqw;top:2.7cqw;width:62cqw;font:900 4.5cqw/1.06 var(--font);letter-spacing:-.022em}
+.pb.collected h3 mark{background:#FFD23C;color:#0B2B2A;padding:0 .3em;border-radius:.12em}
+.pb.collected .cols{position:absolute;left:3.4cqw;top:14.2cqw;width:62cqw;display:grid;grid-template-columns:1.3fr 1fr;gap:2.6cqw}
+.pb.collected .cols b{display:flex;align-items:center;gap:.9cqw;font:800 2.9cqw/1 var(--font);margin-bottom:.9cqw}
+.pb.collected .cols svg{flex:none;width:3.2cqw;height:auto;fill:none;stroke:#7BE0B0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.pb.collected .no svg{stroke:#12203F;stroke-width:9}
+.pb.collected .no .tri{fill:#FF6B5E;stroke:#FF6B5E;stroke-width:10}
+.pb.collected .cols p{font:500 2.35cqw/1.27 var(--font);color:#DCEBE4}
+.pb.collected .kept{position:absolute;left:3.4cqw;bottom:2.6cqw;width:62cqw;padding-top:1.2cqw;border-top:.25cqw dashed rgba(242,246,238,.45);font:500 2.15cqw/1.3 var(--font);color:#DCEBE4}
+.pb.collected .kept b{color:#FFD23C;font-weight:800}
+.pb.collected .count{position:absolute;right:2.6cqw;top:2.6cqw;bottom:2.6cqw;width:27.6cqw;padding:1.9cqw 2cqw;border-radius:1cqw;background:#0B2B2A;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 0 0 0 .25cqw rgba(123,224,176,.35)}
+.pb.collected .count .when{font:700 2.1cqw/1 var(--font);color:#7BE0B0}
+.pb.collected .count p{display:flex;align-items:center;gap:1.2cqw}
+.pb.collected .count b{flex:none;font:900 5.6cqw/.9 var(--font);letter-spacing:-.03em;color:#FFD23C;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb.collected .count span{font:600 2.2cqw/1.1 var(--font);color:#DCEBE4}
+.pb.collected .count .reach b{font-size:4cqw;color:#F2F6EE}
+/* what was changed from it: cream paper, what was seen on the left, an arrow, what was done on the right */
+.pb.changed{--ground:#F5EAD2;--type:#16202E;--grain:.28}
+.pb.changed .face{aspect-ratio:100/41}
+.pb.changed h3{position:absolute;left:3.4cqw;top:2.3cqw;font:900 4.7cqw/1 var(--font);letter-spacing:-.025em;white-space:nowrap}
+.pb.changed .from{position:absolute;left:3.5cqw;top:7.6cqw;font:italic 600 2.4cqw/1 var(--font);color:#0F6F6A}
+.pb.changed .caveat{position:absolute;right:3.4cqw;top:2.6cqw;width:30cqw;text-align:right;font:italic 500 2.1cqw/1.18 var(--font);color:#5A6072}
+.pb.changed .rows{position:absolute;left:3.4cqw;right:3.4cqw;top:10.9cqw;margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.pb.changed .rows li{display:grid;grid-template-columns:35cqw 1fr;column-gap:6.4cqw;align-items:center;position:relative;height:6.9cqw;border-top:.22cqw solid rgba(22,32,46,.16)}
+.pb.changed .rows li::before{display:none}
+.pb.changed .rows li::after{content:"";position:absolute;left:36.4cqw;top:50%;width:3.6cqw;height:2.2cqw;translate:0 -50%;background:#0F8F88;clip-path:polygon(0 34%,62% 34%,62% 0,100% 50%,62% 100%,62% 66%,0 66%)}
+.pb.changed .rows p{font:500 2.25cqw/1.2 var(--font)}
+.pb.changed .rows .saw{font-weight:600}
+.pb.changed .rows .saw b{font-weight:900}
+.pb.changed .rows .did b{font-weight:800;color:#0B6A65}
+.pb.changed .rows .did i{color:#8A4B12;font-weight:600}
+.pb.changed .since{position:absolute;left:0;right:0;bottom:0;padding:1.1cqw 3.4cqw 1.25cqw;background:#16202E;color:#F5EAD2;font:500 2.25cqw/1.2 var(--font)}
+.pb.changed .since b{color:#FFD23C;font-weight:800}
+
+/* ---------- "coming soon": a film poster, and beside it the plan for after ---------- */
+.pb.soon{--ground:#0D0F1F;--type:#F6EBD2;--grain:.24}
+.pb.soon .face{background:radial-gradient(70% 110% at 0 0,#242A52,transparent 64%),#0D0F1F}
+.pb.soon .more{position:absolute;left:3.6cqw;top:2.3cqw;font:400 3.8cqw/1 Tag,var(--font);color:#F6EBD2;rotate:-2deg;transform-origin:0 50%}
+.pb.soon h3{position:absolute;left:3.4cqw;top:7.2cqw;font:900 7.5cqw/.84 var(--font);letter-spacing:-.035em;text-transform:uppercase;color:#E0A021;white-space:nowrap}
+.pb.soon .sub{position:absolute;left:3.6cqw;top:14.6cqw;font:italic 600 2.3cqw/1 var(--font);color:#C9BFA8}
+.pb.soon ul{position:absolute;left:3.6cqw;top:19cqw;width:53cqw;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1.2fr;gap:1.5cqw 2.4cqw}
+.pb.soon li{position:relative;padding-left:2.4cqw;font:800 2.5cqw/1.1 var(--font)}
+.pb.soon li::before{content:"";position:absolute;left:0;top:.6cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:#E0A021}
+.pb.soon li small{display:block;margin-top:.25cqw;font:italic 500 2.1cqw/1.15 var(--font);color:#B9AF9A;white-space:nowrap}
+.pb.soon .then{position:absolute;right:2.6cqw;top:2.6cqw;bottom:2.6cqw;width:37cqw;padding:2cqw 2.2cqw;border-radius:1cqw;background:#E0A021;color:#1B1408;rotate:1.2deg;box-shadow:.5cqw .7cqw 0 rgba(0,0,0,.45)}
+.pb.soon .then .eye{font:800 2.1cqw/1 var(--font);color:#5C3D00;margin-bottom:.8cqw}
+.pb.soon .then h4{margin:0 0 1cqw;font:900 3.5cqw/1 var(--font);letter-spacing:-.025em}
+.pb.soon .then p{font:600 2.2cqw/1.24 var(--font);width:19.6cqw}
+.pb.soon .then p b{font-weight:900}
+.pb.soon .then .plan{position:absolute;z-index:2;left:2.2cqw;bottom:1.8cqw;width:auto;padding:.6cqw 1.1cqw .65cqw;border-radius:.5cqw;background:#1B1408;color:#FFD79A;font:800 2.1cqw/1 var(--font);rotate:-3deg;white-space:nowrap}
+.pb.soon .phone{position:absolute;right:1.8cqw;bottom:1.6cqw;width:10.6cqw;height:19cqw;border-radius:1.6cqw;background:#12162C;border:.55cqw solid #1B1408;rotate:7deg;box-shadow:inset 0 0 0 .35cqw #2A3160}
+.pb.soon .then img{position:absolute;right:-2.4cqw;bottom:3.4cqw;width:16.5cqw;height:auto;rotate:7deg;filter:drop-shadow(-.4cqw .6cqw 0 rgba(0,0,0,.4))}

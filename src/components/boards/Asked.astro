@@ -1,0 +1,21 @@
+---
+// The billboard before the first station: every line of the job post that the ride answers, on one board (Tan, 28 Dec:
+// the tick stickers, all of them, on a big billboard at the start, headed "Your role's requirements").
+// It is the stickers' own print (Ticket.astro): dark ground, cream type, one yellow. The ticks are only outlined here:
+// each line gets its tick on the sticker where the ride shows its proof (Claude's choice: nothing is ticked before it is shown).
+import Board from '../Board.astro';
+import { asked } from '../../content/facts';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+---
+<Board w={w} at={at} top={top} look="pb asked" power={0.95}>
+  <div class="in">
+    <h3>Your role's requirements</h3>
+    <p class="from"><i>Product Specialist, in the job post's own words</i></p>
+    <ol class="lines">
+      {asked.map(line => <li><span class="box" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M17 56l22 22L88 16" /></svg></span><b>{line}</b></li>)}
+    </ol>
+    <p class="foot"><i>Each one gets its tick where the ride shows it.</i>
+      <span class="pips" aria-hidden="true">{asked.map(() => <i></i>)}<b>0 of {asked.length}</b></span></p>
+  </div>
+</Board>

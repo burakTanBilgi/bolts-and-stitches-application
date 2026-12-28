@@ -1,0 +1,30 @@
+---
+// "Coming soon": what did not make it in time and what comes after, on one film poster at the end of the other-work
+// station (Tan, 28 Dec: the fourth station is not needed; press it into the end of this one; in what I want to do, no
+// talk of code, say the Instagram and TikTok idea; on a billboard, good to look at). Its first line is Tan's sprayed
+// sentence from the tunnel that led to the old station. The accounts idea is Tan's own (3 Dec): run by the rat, still
+// by invitation, the link by direct message. It is a plan: nothing has been opened or posted.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+const late = [
+  ['Lesson 8', 'the flashlight'], ['Lesson 9', 'rust and the spray'], ['The forecast page', 'designed, not built'],
+  ['Score boards with other players', ''], ['An A/B test', 'designed, not run'], ['Sound and music', 'with two musician friends'],
+];
+---
+<Board w={w} at={at} top={top} look="pb soon" power={0.9} tint="#FFD79A">
+  <div class="in">
+    <p class="more">I wanted to do more..</p>
+    <h3>Coming soon</h3>
+    <p class="sub">Wanted before applying. Not ready. Said plainly.</p>
+    <ul>{late.map(([what, how]) => <li><b>{what}</b>{how && <small>{how}</small>}</li>)}</ul>
+    <div class="then">
+      <p class="eye">And after that</p>
+      <h4>The rat goes on Instagram and TikTok</h4>
+      <p>Accounts for the game, <b>run by the rat</b>. Still by invitation: the link comes in a DM.</p>
+      <p class="plan">A plan, not started</p>
+      <span class="phone" aria-hidden="true"></span>
+      <img data-src="/img/rat_reach.webp" alt="The game's rat, goggles on its head, reaching out of a phone." />
+    </div>
+  </div>
+</Board>

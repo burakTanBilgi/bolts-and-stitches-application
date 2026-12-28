@@ -1,0 +1,23 @@
+---
+// What is in the game today, as an advertisement (Tan, 28 Dec: in place of the list of releases, a plainer board that
+// says better what the game has; his four points). Each point has the game's own picture: a tool, the rat, the score
+// button, the shop stall. The score boards show a player's own results; other players' rows are not in the game yet
+// (station 4 says so), so the board does not claim them.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+const has = [
+  { pic: 'game_driver', alt: 'A cross-head screwdriver from the game.', name: 'A solid core mechanic', what: 'open a robot, fix it, close it up' },
+  { pic: 'game_rat', alt: "The game's rat.", name: 'Teaching levels', what: 'the tutorial, lesson by lesson' },
+  { pic: 'game_score', alt: "The game's score button: a winners' stand.", name: 'Score boards', what: 'your last 8, 13 and 21 patients' },
+  { pic: 'game_stall', alt: "The game's shop stall.", name: 'A shop', what: 'spend the bottle caps you earn' },
+];
+---
+<Board w={w} at={at} top={top} look="pb ingame" power={0.9}>
+  <div class="in">
+    <h3>In the game today</h3>
+    <ul>
+      {has.map(h => <li><span class={`pic ${h.pic}`}><img data-src={`/img/${h.pic}.webp`} alt={h.alt} /></span><b>{h.name}</b><small>{h.what}</small></li>)}
+    </ul>
+  </div>
+</Board>

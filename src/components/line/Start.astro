@@ -1,11 +1,16 @@
 ---
-// The first stretch: we have just come down the manhole. It is dark, the car's lamp comes up slowly, and before any
-// station the tunnel wall carries one plate that says what the ride is about.
+// The first stretch: we have just come down the manhole. It is dark, the car's lamp comes up slowly. Before any station
+// the tunnel wall carries two things: a billboard with the lines of the job post that the ride answers (Tan, 28 Dec),
+// and the plate that says what the ride is about. First what is asked, then what was done (the order is Claude's).
 import Tunnel from '../Tunnel.astro';
 import Spot from '../Spot.astro';
+import Asked from '../boards/Asked.astro';
 ---
 <Tunnel>
   <Spot span={1.2} />
+  <Spot span={1.3} id="asked">
+    <Fragment slot="near"><Asked w="64cqw" at={-32} top={14} /></Fragment>
+  </Spot>
   <Spot span={1.4} id="start">
     <Fragment slot="near">
       <figure class="bb one plate" style="--w:58cqw;--at:-29;--top:17" data-light="lamp" data-power="0.95" data-tint="#FFE2B0">

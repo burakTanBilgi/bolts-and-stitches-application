@@ -2,7 +2,9 @@
 // The street above, seen from above: wet paving, a name tag, a post-it, the manhole. Scrolling slides the lid away
 // and takes us down the hole (ride.ts sets --open and --z; the styles in street.css do the rest).
 // The post-it's words are Tan's (22 Dec): "hello dream this is my cover letter", cover letter in italics, no punctuation.
-// The plate on the lid with the mouse is the cue to scroll (Tan, 22 Dec).
+// The plate on the lid with the mouse is the cue to scroll (Tan, 22 Dec). Beside the manhole the same is said in words,
+// painted on the paving: "Scroll down" with arrows that run downward, and under it, soft and in italics, that the arrow
+// keys ride from one thing to the next (Tan, 28 Dec: the cue was not clear enough; keys.ts does the riding).
 ---
 <div class="top" id="top">
   <div class="street" aria-hidden="true"></div>
@@ -15,6 +17,10 @@
       <p>Hello <span class="dg"><img src="/img/dreamgames.webp" alt="Dream Games" /></span><br />this is my<br /><mark class="g"><i>cover letter</i></mark></p>
     </div>
     <p class="fineprint"><span>My own application page, written to Dream Games. It is not made or endorsed by Dream Games.</span></p>
+  </div>
+  <div class="how">
+    <p class="scroll"><span>Scroll down</span><svg viewBox="0 0 30 44" aria-hidden="true"><path d="M4 5l11 11L26 5" /><path d="M4 17l11 11l11-11" /><path d="M4 29l11 11l11-11" /></svg></p>
+    <p class="keys"><i>or ride with the arrow keys: <kbd>→</kbd> or <kbd>↓</kbd> goes to the next thing, <kbd>←</kbd> or <kbd>↑</kbd> back</i></p>
   </div>
   <div class="manhole" aria-hidden="true"><img class="rim" src="/img/ring.webp" alt="" /><img class="lid" src="/img/manhole_lid.webp" alt="" />
     <i class="cue"><svg viewBox="0 0 28 44"><rect x="2.5" y="2.5" width="23" height="39" rx="11.5" fill="none" stroke="#F4E9D0" stroke-width="3.4"/><rect class="wheel" x="11.6" y="9" width="4.8" height="9.5" rx="2.4" fill="#FFD23C"/></svg></i>

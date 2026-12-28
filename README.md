@@ -4,7 +4,7 @@ Burak Tan Bilgi's application page for the Product Specialist role at Dream Game
 
 The page is a ride in a metro car, seen flat from the side. The window is the screen: tunnels are dark, stations are
 lit, and every piece of text is a thing that could really be there (a billboard, a sticker, graffiti, a departures
-board). Scrolling moves the train.
+board). Scrolling moves the train; the right and down arrow keys ride on to the next thing, left and up go back.
 
 Live: https://bolts-and-stitches-application.malpractice.workers.dev
 
@@ -16,12 +16,13 @@ owners; they are shown only to say who the page is written to and who gave an aw
 | Stretch | What it shows |
 | --- | --- |
 | Street | A greeting, then a manhole down into the metro |
-| Station 1 | The game made for this application, Bolts & Stitches: what shipped, how the code is laid out, how it was written, levels and test bots, hardware, privacy notices |
-| Tunnel | Earlier work as three advertisements (two internships, one team project) and the university courses |
-| Station 2 | The lab: what the game writes down, what it does not, what the numbers say so far, what players' letters changed |
+| Tunnel | The job post's four requirements on one billboard; each gets its tick further on, where the ride shows it |
+| Station 1 | The game made for this application, Bolts & Stitches: what is in it today, its concept art, how the code is laid out, who built it and by which rules, the cap mug to try, generated patients and test bots, hardware, privacy notices |
+| Tunnel | Earlier work as three advertisements (two internships, one team project), a game jam, and the university courses |
+| Station 2 | The lab on two billboards: what the game writes down and what it does not; what was changed in the game from that data |
 | Tunnel | The summers: a windsurf instructor |
-| Station 3 | Other projects, each on an advertisement in its own look, with links to the public ones |
-| Station 4 | What is not done yet, and what comes next |
+| Station 3 | Other projects, each on an advertisement in its own look, with links to the public ones; then "coming soon": what is not done yet, and what comes next |
+| Tunnel | End of the line |
 
 The same content is in the page once more as plain text in reading order (`src/components/Plain.astro`). It is hidden
 from the eye and there for screen readers and for programs that read pages. It says nothing the visible page does not.
@@ -53,22 +54,27 @@ src/
     Sign, Ticket             a scrolling ad box, a station sign, a requirement sticker
     Plain.astro            the page as plain text
     line/                  the sections, one file each, in ride order
+    boards/                billboards with a look of their own (the requirements, the game, the team, the lab's two, ...), one file each
     works/                 the seven project advertisements at station 3, one file each
-  content/facts.ts         every number and list the page shows, with where it comes from
+  content/                 facts.ts: every number and list the page shows, with where it comes from; concepts.ts: the concept
+                           pictures on a screen and which were used; notices.ts: the privacy notices in the ad box
   scripts/
     ride.ts                scroll -> where the train is; the spring that makes it glide
     light.ts               the car's lamp and the light map (canvas) that darkens tunnels and lets lamps and screens glow
     life.ts                small moving things: ad boxes rolling, the reader turning a page, films
+    keys.ts                the arrow keys: ride on to the next thing, or back
   styles/                  base, car, street, line (layers and placement), things (everything in a spot)
 tools/
   art.py                   cuts the drawings into the files in public/img
   sky.py                   draws the star map on one advertisement from a star catalogue
   shots.mjs                takes stills of any place on the line (headless Chromium), for checking by eye
   firefox.mjs              the same stills in headless Firefox (WebDriver BiDi), for a second browser engine
-  check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, clicks, the
+  check.mjs                rides the whole line as a visitor would and tries it: scroll, glide, the arrow keys, clicks, the
                            passengers' blinking, breathing and small acts, links, a small window. Prints PASS or FAIL for each
+  train.mjs                watches the other train through its whole cycle from many places in every station: it must
+                           never be seen standing away from its stop, or jumping
   weight.mjs               adds up what a visit downloads: on landing, and by the end of the whole ride
-  serve.mjs                the small web server these four tools use: one folder, to this machine only
+  serve.mjs                the small web server these tools use: one folder, to this machine only
 ```
 
 ### The line
@@ -87,7 +93,7 @@ Only what is near is there. Every section and spot starts switched off: not laid
 ride (`scripts/ride.ts`) switches a spot on about one and a third window widths before it can be seen, and off again
 behind the train. Pictures, films and videos inside a spot carry their address in `data-src` and are fetched at that
 moment. On landing the page fetches 23 files, 2.0 MB; the whole ride fetches 15 MB, nearly half of it the game's
-opening film (`node tools/weight.mjs`, 1440 x 900, sizes on disk, 22 December).
+opening film (`node tools/weight.mjs`, 1440 x 900, sizes on disk, 28 December).
 
 ### Light
 
@@ -100,7 +106,8 @@ comes up as the ride starts, and flickers now and then.
 
 The drawings were made with an image model (Higgsfield) from my directions and reference sketches, then cut, cleaned
 and fitted by `tools/art.py`. The source drawings are large and live in the game's repository, not here; `public/img`
-holds what the script wrote. The game screens, the gameplay film and the rat on the "coming soon" poster are the
+holds what the script wrote. The game screens, the gameplay film, the pictures on station 1's billboards (title banner,
+wall, rat, score button, stall, screwdriver), the ten concept pictures and the rat on the "coming soon" poster are the
 game's own.
 
 ### The project advertisements

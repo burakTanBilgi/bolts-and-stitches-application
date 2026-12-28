@@ -5,39 +5,55 @@
 // and nothing here is addressed to the reader's software.
 // Keep it in step with the sections in components/line/: the numbers come from content/facts.ts, the sentences are
 // repeated here by hand.
-import { facts, releases, lab, tracked, courses, asked } from '../content/facts';
+import { lab, courses, asked } from '../content/facts';
+import { concepts } from '../content/concepts';
 const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
 ---
 <article class="plain" id="plain" aria-label="This page as plain text">
   <h1>Burak Tan Bilgi: application page for the Product Specialist role at Dream Games</h1>
-  <p>This is a personal page that goes with a job application. It is written to Dream Games. It is not made or endorsed by Dream Games. On screen it is a ride in a metro car: the window shows tunnels and four stations. The same content follows as plain text.</p>
+  <p>This is a personal page that goes with a job application. It is written to Dream Games. It is not made or endorsed by Dream Games. On screen it is a ride in a metro car: the window shows tunnels and three stations. Scrolling moves the train; the right and down arrow keys go to the next thing, the left and up arrow keys go back. The same content follows as plain text.</p>
   <p>Hello Dream Games, this is my cover letter.</p>
 
-  <h2>What I did for your application</h2>
-  <p>Before applying I made three things: a game, a lab that reads how it is played, and changes that came from what players said.</p>
+  <h2>Your role's requirements</h2>
+  <p>Product Specialist, in the job post's own words:</p>
+  <ul>{asked.map(line => <li>{line}</li>)}</ul>
+  <p>Each one gets its tick where the ride shows it.</p>
+
+  <p>What I did for your application:</p>
 
   <h2>Station 1: the game, Bolts &amp; Stitches</h2>
-  <p>Bolts &amp; Stitches is a phone and web game where you repair robot patients. It is made with Godot 4.5.1.</p>
-  <p>Since {facts.since}: {facts.commits} commits and {facts.tags} tagged releases. The last releases:</p>
-  <ul>{releases.map(r => <li>{r.tag}: {r.what} ({r.state === 'live' ? 'live on the public web game' : 'ready: built, waiting to be tried on a phone, not live'})</li>)}</ul>
+  <p>Bolts &amp; Stitches: a phone game where you repair robots. I made it to see that I could and also practice how to use the data I gather from it.</p>
+  <p>The job post asks for: {asked[0]}. Shown at this station.</p>
+  <h3>In the game today</h3>
+  <ul>
+    <li>A solid core mechanic: open a robot, fix it, close it up.</li>
+    <li>Teaching levels: the tutorial, lesson by lesson.</li>
+    <li>Score boards: your last 8, 13 and 21 patients.</li>
+    <li>A shop: spend the bottle caps you earn.</li>
+  </ul>
+  <p>On one screen a recording of the game is played, twice as fast. On the screen beside it, concept art from along the way slides by; some of it was used, some was not. Started implementation on Nov 17. The pictures:</p>
+  <ul>{concepts.map(c => <li>{c.alt}</li>)}</ul>
   <p>In my plan I was going to be done with this application, and the work I put into it, in a week. But I got hooked and it took me a month to get it ready. (Even this page was supposed to be a generic page, 30 min of work.)</p>
   <h3>How the code is laid out</h3>
   <p>A finger's touch goes to room/, the hub that runs one patient at a time. The room asks rules/ what a move does. Patients come from levels: plain text files, hand-made and random. The room hands over to pages/ (clinic, belt, shop, mail, scores), to state/ (progress, saves) and to net/ (web only: play data to the lab). bots/ play all of it.</p>
-  <h3>How it was written</h3>
-  <p>I did not type this code by hand. I directed AI agents and held them to rules: small parts, each doing one thing; plain text in and out (every patient is a text file); easy to unplug (nothing that cannot be replaced). These are UNIX-like principles, with the patterns from CTIS 417, Software Design Patterns. One pattern as it is in the game, Observer: the rules only say what happened (rules/operation.gd emits the signal "jolted"), the room decides what to show (room/surgery.gd connects to it and shakes the screen).</p>
+  <h3>Implementation Process</h3>
+  <p>I did not type this code by hand. The team was myself and five AI agents: the lead AI, the graphic designer (used Higgsfield), the builder, the lab assistant, and the one for Cloudflare. Sometimes we also talked to Tilki's secretary. (More on that down the road.) The patterns come from <a href="https://catalog.bilkent.edu.tr/course/c62417.html">CTIS 417, Software Design Patterns</a>.</p>
+  <p>The rules we held to, UNIX-like: small parts, each does one thing; plain text in and out: every patient is a text file; easy to unplug: nothing that cannot be replaced. One pattern as it is in the game, Observer: the rules only say what happened (rules/operation.gd emits the signal "jolted"), the room decides what to show (room/surgery.gd connects to it and shakes the screen).</p>
   <h3>Bottle caps are the money</h3>
-  <p>Caps are worth 1, 2, 3, 5, 8, 13, 21. On the page there is a mug to shake: the caps fall as they do in the game, and the same seed always gives the same mug. (It is made for the web, but it is the same system.)</p>
-  <h3>Hand-made and random</h3>
-  <p>In the lessons every patient is made by hand. In the emergency room patients are made at random. The robot of the day is the same for everyone. Before every change, three bots play the real game: a beginner, a careless one, and one that follows the arrows. The web game goes online only if they pass.</p>
+  <p>Caps are worth 1, 2, 3, 5, 8, 13, 21. On the page there is a mug to try: press a cap to drop it in the mug, press Shuffle to shake it. The caps fall as they do in the game, and the same seed always gives the same mug. (For the web, but the same system.)</p>
+  <h3>Patients grow with the player</h3>
+  <p>In the emergency room patients are generated. As the game goes on, each one is made out of what the player has learned so far: nothing shows up before its lesson.</p>
+  <p>Three test bots play the real game before every change: a beginner, a careless one, and one that follows the arrows. The web game goes online only if they pass.</p>
   <h3>Why Godot, not Unity?</h3>
-  <p>I made this to show with a job application, but the hardware I had could not carry Unity. Three laptops: Tilki (the assistant: research and secretary, 7.8 GB RAM), Mamut (the game was built here: ASUS VivoBook, i7-1165G7, no graphics card, 8 GB RAM, one heavy job at a time), Caretta (runs the bot tests since 26 November: MacBook Air, 2013, 4 GB RAM).</p>
+  <p>I have 4 laptops but none of them can run Unity smoothly. I worked on Unity on one of my prior internships. (More on that down the road.)</p>
+  <p>Three of them, drawn as icons and joined in a line: Mamut is linked to Tilki, Tilki is linked to Caretta. Mamut: the game was built here; ASUS VivoBook, i7-1165G7, no graphics card, 8 GB RAM, one heavy job at a time. Tilki: the assistant, research and secretary; 7.8 GB RAM. Caretta: runs the bot tests since 26 November; MacBook Air, 2013, 4 GB RAM.</p>
   <h3>The legal side</h3>
-  <p>I got to take a small look at the legal side. 8 privacy notices written, 7 published (v0.13.2 to v0.17), in Turkish and English. The questions were researched with an AI research assistant under KVKK, the Turkish data protection law. Research, not legal advice.</p>
-  <p>The job post asks for: {asked[0]}. Shown at this station.</p>
+  <p>I had a look at the legal side. I had to read and comment on 8 different privacy notices, because I was gathering data. 7 of them were published (v0.13.2 to v0.17), in Turkish and English, under KVKK, the Turkish data protection law. Research, not legal advice.</p>
 
   <h2>Before the game: two internships, one team project, four years of courses</h2>
   <ul>
     <li>Brew Games, Game Developer intern, Ankara, June to July 2024, 20 days. I designed a ball-merge puzzle in Unity: obstacles, a tutorial, a menu. Then I tried a grapple ability: launch, pull, swing, rope. <a href={gh('Ball-Game')}>Ball-Game on GitHub</a>, <a href={gh('GrappleProject')}>GrappleProject on GitHub</a>.</li>
+    <li>Peak Games held a game jam at my school in February 2024. My friends and I attended it, but I couldn't find anything other than <a href="https://www.linkedin.com/posts/selim-alpkirisci_from-february-16-to-19-2024-i-participated-ugcPost-7166797972343570432-im6h/">this post my friend made</a>.</li>
     <li>BELSİS, Software Engineer intern, Ankara, January to May 2025. BELSİS Net v2: with the team, I renewed 20-year-old legacy websites (Kendo UI for the screens, Jira for the work). Left unfinished: an AI-assisted map app for the Edremit district, started with a teammate.</li>
     <li>CustomERP, Bilkent CTIS senior project, 2025 to 2026. Five people, one product, one year. My part: the AI gateway and the planning. This is where I learned to work with people. An award from VC Ally, May 2026. Accepted into the CTIS Startup Studio, one of 7 senior projects that year.</li>
   </ul>
@@ -46,20 +62,16 @@ const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
   <ul>{[...courses.data, ...courses.build].map(c => <li>{c.code}: <a href={c.href}>{c.name}</a> ({c.why})</li>)}</ul>
 
   <h2>Station 2: the lab</h2>
-  <p>The game writes down what happens in play. Not who plays. The web game sends play events to a small server. Every night they are pulled into a database on my laptop, and I read them there. As of {lab.pulled}: {lab.players} players, {lab.patients} patients started, {lab.events} events.</p>
-  <p>What is written down:</p>
-  <ul>{tracked.map(t => <li>{t}</li>)}</ul>
-  <p>Not collected: real name, phone number, location, IP address. How it is kept: under a random id, no name; two months at most, then deleted.</p>
-  <h3>What the data says so far</h3>
-  <p>{lab.funnel.map(f => `${f.n} ${f.what}`).join('; ')}. Half of the players are gone by the fourth patient. With {lab.players} players I can see where people stop, not yet why. So the next step is more players and a test, not a guess. Small numbers: {lab.players} players, most of them friends. Enough to find where to look. Not enough to prove anything.</p>
-  <p>{lab.warnings.followed} of {lab.warnings.shown} warnings from the rat were followed. So the warning works. It stays.</p>
-  <h3>Players write letters. Two of them changed the game.</h3>
+  <p>The game writes down the play, not the player. Written down: what is played, every mistake, how each patient ends, what is bought. Not collected: real name, phone number, location, IP address. Kept under a random id, two months at most. Entry is by invitation: {lab.codes.made} codes made, {lab.codes.used} used.</p>
+  <p>As of {lab.pulled}: {lab.players} players, {lab.patients} patients started, {lab.events.toLocaleString('en')} events, {lab.funnel[2].n} of {lab.funnel[0].n} {lab.funnel[2].what}.</p>
+  <h3>Changes made in the game, from the data we gathered and looked at</h3>
   <ul>
-    <li>"The rat talks too much." Four friends told me the same thing: it keeps cutting in. Now an arrow and a glow teach, and the rat waits 21 seconds before it speaks (13 December, commit bd98135).</li>
-    <li>"The wires are hard to hold." The same friends, the same week. Now the wire ends can be grabbed from further away. Not measured yet whether it helped (15 December, commit ce1c89c).</li>
+    <li>{lab.warnings.followed} of {lab.warnings.shown} warnings from the rat were followed. So: the warning works. It stays.</li>
+    <li>4 players said the rat talks too much. So: an arrow and a glow teach now. The rat waits 21 seconds before it speaks.</li>
+    <li>The same players said the wires are hard to hold. So: wire ends can be grabbed from further away. Not measured yet whether it helped.</li>
   </ul>
-  <h3>By invitation</h3>
-  <p>You enter with a code. A code works once. Every doctor gets 3 codes to give away. So I can see how the game spreads: who invited whom, by test id only. {lab.codes.made} codes made, {lab.codes.used} used.</p>
+  <p>{lab.players} players, most of them friends: enough to see where to look, not enough to prove anything.</p>
+  <p>Big changes have been made in the game since. As of the date of this application, it has not been played by people again yet.</p>
   <p>The job post asks for: {asked[2]}. Shown at this station.</p>
 
   <h2>What I've been doing since I graduated?</h2>
@@ -68,18 +80,17 @@ const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
 
   <h2>Station 3: other work</h2>
   <ul>
-    <li>Uruk: a plan to rebuild Aiden, Kimera and Prefrontal as one package, with a small security core in Rust and a written rulebook. Plan only, nothing built.</li>
     <li>Aiden, a company of agents: my assistant system, AI agents that work together across my laptops. 3,015 + 3,102 tests pass. Private: it holds my own hardware, account and network details.</li>
     <li>Kimera: a narrow, audited door that lets AI coding agents use idle low-end machines. It ran this game's bot tests on the old MacBook. <a href={gh('Kimera')}>Kimera on GitHub</a>.</li>
+    <li>Uruk: a plan to rebuild Aiden, Kimera and Prefrontal as one package, with a small security core in Rust and a written rulebook. Plan only, nothing built.</li>
     <li>gesturecore: turns hand-tracking points into clean gesture events (pinches, poses, movements). Gestures are declared as data. Geometry, not machine learning. <a href={gh('gesturecore')}>gesturecore on GitHub</a>.</li>
     <li>Doxa: a character profiler with radar and scatter charts of a person's traits. React and Recharts. <a href={gh('Doxa')}>Doxa on GitHub</a>.</li>
     <li>Hakoniwa: a visual tool for grid layouts with puzzle-tab connectors. Exports JSON or React. <a href={gh('Hakoniwa')}>Hakoniwa on GitHub</a>.</li>
     <li>Yıldızlar Projesi: a star-map and poster studio in p5.js, made because a friend wanted a star map. Its advertisement shows a real star map around Orion, drawn from the project's own star catalogue. <a href={gh('yildizlarProjesi')}>Yıldızlar Projesi on GitHub</a>.</li>
   </ul>
+  <h3>Coming soon</h3>
+  <p>I wanted to do more. Wanted before applying, not ready, said plainly: lesson 8 (the flashlight); lesson 9 (rust and the spray); the forecast page (designed, not built); score boards with other players; an A/B test (designed, not run); sound and music (with two musician friends).</p>
+  <p>And after that: the rat goes on Instagram and TikTok. Accounts for the game, run by the rat. Still by invitation: the link comes in a DM. A plan, not started.</p>
 
-  <h2>Station 4: coming soon</h2>
-  <p>I wanted to do more. Wanted before applying, not ready, said plainly: lesson 8 (the flashlight and dark rooms); lesson 9 (rust and the spray); the forecast page (designed, not built); score boards with other players; an A/B test (designed, not run); sound and music (the game is silent today). Sound and music: with two friends who make music. We will make it together.</p>
-  <p>Next on the list: split the biggest file further (surgery.gd: 380 KB before this page, 305 KB now); prepare the game's repository to be opened; one shared list of events for the lab, and a funnel for every lesson; a recovery code, for players whose browser loses its data.</p>
-
-  <p>End of the line. Thank you for riding along. Burak Tan Bilgi</p>
+  <p>End of the line. Burak Tan Bilgi. Thank you for riding along.</p>
 </article>

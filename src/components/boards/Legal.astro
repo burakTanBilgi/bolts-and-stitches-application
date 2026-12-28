@@ -1,0 +1,20 @@
+---
+// The legal side, as an advertisement with a picture (Tan, 28 Dec: his sentences, and a nice billboard made with
+// Higgsfield). The picture is tools/art.py's ad_legal, made with Higgsfield: a stack of marked-up notices, in the look
+// of the three job advertisements in the tunnel. The facts under it are the game's own: 8 notices written, 7 of them published.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+---
+<Board w={w} at={at} top={top} look="ad legal" power={0.95}>
+  <div class="copy">
+    <p class="who"><b>Privacy</b>KVKK, the Turkish data protection law</p>
+    <h3>I had a look at<br />the legal side.</h3>
+    <p class="say">I had to read and comment on <b>8 different privacy notices</b>, because I was gathering data.</p>
+    <p class="fine"><b>7</b> of them were published (v0.13.2 to v0.17), in Turkish and English. <b>Research, not legal advice.</b></p>
+  </div>
+  <div class="hero">
+    <img data-src="/img/ad_legal.webp" alt="A stack of printed notices; the top sheet is marked with a red pen and a yellow highlighter. A pair of round glasses and the red pen lie on it." />
+    <span class="burst">8<small>notices</small></span>
+  </div>
+</Board>

@@ -1,0 +1,62 @@
+---
+// "Implementation Process": who made the game, as a drawn advertisement (Tan, 28 Dec: the board "How it was written"
+// told more plainly, drawn like an ad; the team in his words: myself, the lead AI, the graphic designer (who used
+// Higgsfield), the builder, the lab assistant, the one responsible for Cloudflare, and sometimes Tilki's secretary,
+// which a later station explains; the course stays). The figures are drawn here: five small robots, each holding what
+// it works with, a person in a red hoodie, and a fox for the secretary (Tilki is Turkish for fox). Claude's drawing.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+// the five agents: where each stands, its colour, its name in one or two lines, a note under it, and what it holds
+const bots = [
+  { x: 262, c: '#FFD23C', name: ['the lead AI'], note: '', tool: 'M-13-12h26v26h-26zM-7-16h14v8h-14zM-7 0h14M-7 7h9' },                          // a clipboard
+  { x: 452, c: '#FF7FB0', name: ['the graphic', 'designer'], note: 'used Higgsfield', tool: 'M-14 14l14-14l6 6l-14 14h-6zM3-3l8-10l7 7l-10 8' },   // a brush
+  { x: 600, c: '#7BD389', name: ['the builder'], note: '', tool: 'M-13 13l15-15a9 9 0 1 1 6 6l-15 15zM8-10l6 6' },                              // a wrench
+  { x: 748, c: '#6FD3F2', name: ['the lab', 'assistant'], note: '', tool: 'M-14 14h28M-10 14v-9M-2 14v-20M6 14v-13M14 14v-25' },                 // a chart
+  { x: 896, c: '#F6EAD0', name: ['the one for', 'Cloudflare'], note: '', tool: 'M-12 10a8 8 0 0 1 1-16a11 11 0 0 1 21 3a7 7 0 0 1-1 13z' },      // a cloud
+];
+---
+<Board w={w} at={at} top={top} look="pb process" power={0.9}>
+  <div class="in">
+    <h3>Implementation Process</h3>
+    <p class="say">I did not type this code by hand. The team was myself and five AI agents:</p>
+    <svg class="team" viewBox="0 0 1000 262" role="img" aria-label="The team, drawn: a person in a red hoodie, then five small robots. The lead AI holds a clipboard, the graphic designer a brush, the builder a wrench, the lab assistant a chart, and the one for Cloudflare a cloud.">
+      <filter id="wob-team"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="3.2" /></filter>
+      <g filter="url(#wob-team)" transform="translate(50 -8) scale(.9)" stroke="#12203F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- who answers to whom: myself, the lead AI, the four it gives work to -->
+        <path d="M140 118h66m-16-11l16 11l-16 11" fill="none" stroke="#F6EAD0" />
+        <path d="M318 118h52M392 40h-22v156h22" fill="none" stroke="#F6EAD0" />
+        <!-- myself: a head, hair, a red hoodie -->
+        <path d="M44 196c0-44 20-64 46-64s46 20 46 64z" fill="#D94545" />
+        <path d="M70 136c6 12 34 12 40 0" fill="none" />
+        <circle cx="90" cy="92" r="33" fill="#F3D9B8" />
+        <path d="M57 90c-2-30 20-42 38-40c18 0 32 14 28 38c-8-14-22-20-38-18c-10 2-20 8-28 20z" fill="#2A2233" />
+        <circle cx="79" cy="98" r="3.4" fill="#12203F" stroke="none" /><circle cx="103" cy="98" r="3.4" fill="#12203F" stroke="none" />
+        <path d="M82 111q8 6 16 0" fill="none" stroke-width="4" />
+        {bots.map(b => (
+          <g transform={`translate(${b.x} 0)`}>
+            <path d="M0 52V34" fill="none" /><circle cx="0" cy="29" r="6" fill={b.c} />
+            <rect x="-42" y="52" width="84" height="64" rx="17" fill={b.c} />
+            <circle cx="-17" cy="82" r="7.5" fill="#12203F" stroke="none" /><circle cx="17" cy="82" r="7.5" fill="#12203F" stroke="none" />
+            <circle cx="-14.5" cy="79.5" r="2.4" fill="#fff" stroke="none" /><circle cx="19.5" cy="79.5" r="2.4" fill="#fff" stroke="none" />
+            <path d="M-9 100h18" fill="none" stroke-width="4" />
+            <path d="M-8 116h16v10h-16z" fill="#12203F" />
+            <rect x="-34" y="126" width="68" height="70" rx="12" fill="#F6EAD0" />
+            <path d="M-34 142h-13v26M34 142h13v26" fill="none" />
+            <g transform="translate(0 161)" fill="none" stroke-width="4"><path d={b.tool} /></g>
+          </g>
+        ))}
+      </g>
+      <g class="names">
+        <text x="131" y="204">myself</text>
+        {bots.map(b => b.name.map((line, i) => <text x={50 + b.x * 0.9} y={204 + i * 25}>{line}</text>))}
+        {bots.filter(b => b.note).map(b => <text class="note" x={50 + b.x * 0.9} y={204 + b.name.length * 25 - 5}>({b.note})</text>)}
+      </g>
+    </svg>
+    <p class="also">
+      <svg viewBox="0 0 64 56" aria-hidden="true"><g stroke="#12203F" stroke-width="4" stroke-linejoin="round"><path d="M8 6l14 12h20L56 6l2 22L32 52L6 28z" fill="#FF8A3D" /><path d="M20 32l12 18l12-18l-12 6z" fill="#FFF6E0" /><circle cx="22" cy="28" r="2.6" fill="#12203F" stroke="none" /><circle cx="42" cy="28" r="2.6" fill="#12203F" stroke="none" /></g></svg>
+      <span>Sometimes we also talked to <b>Tilki's secretary</b>. <i>(More on that down the road.)</i></span>
+    </p>
+    <p class="course">The patterns come from <a href="https://catalog.bilkent.edu.tr/course/c62417.html">CTIS 417, Software Design Patterns</a>.</p>
+  </div>
+</Board>

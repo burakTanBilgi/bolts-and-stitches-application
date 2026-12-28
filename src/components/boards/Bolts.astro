@@ -1,0 +1,19 @@
+---
+// The game's own billboard at station 1 (Tan, 28 Dec: more beautiful, the title as it is in the game, and his two
+// sentences as the text). Everything on it is the game's own art: the wall and the title banner of its menu and its rat,
+// as they are in the live game (tools/art.py brings them). The paper is drawn like the menu's notes: cream, blue ink.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+---
+<Board w={w} at={at} top={top} look="pb bolts" power={0.9}>
+  <div class="in">
+    <h3><img data-src="/img/banner.webp" width="704" height="136" alt="Bolts &amp; Stitches" /></h3>
+    <div class="sheet">
+      <p class="lead">A phone game where you repair robots.</p>
+      <p>I made it to see that I could and also practice how to use the data I gather from it.</p>
+    </div>
+    <img class="rat" data-src="/img/game_rat.webp" width="360" height="361" alt="The game's rat: big ears, green goggles pushed up, a green scarf." />
+  </div>
+  <slot name="on" slot="on" />
+</Board>
