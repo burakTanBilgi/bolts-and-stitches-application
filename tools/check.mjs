@@ -87,6 +87,10 @@ try {
   for (let i = 1; i <= 48; i++) { await run(`window.scrollTo({top:${tall}*${i}/48,behavior:'instant'})`); await sleep(260); xs.push((await state()).x); }
   await sleep(2600);
   const end = await state();
+  // The lamp flickers by design now and then: two dips of 70 ms (to 0.72 and 0.84) with full light between and after.
+  // One reading can fall into a dip (it did once, at 1366 x 768 on 28 Dec: "lamp 0.72"). So the lamp is read four times,
+  // 120 ms apart, and its brightest reading counts: the dips cannot cover all four.
+  for (let i = 0; i < 3; i++) { await sleep(120); end.lamp = Math.max(end.lamp, (await state()).lamp); }
   const length = await run(`Math.max(...[...document.querySelectorAll('.spot')].map(s=>+s.dataset.from+parseFloat(s.style.getPropertyValue('--span'))))`);
   say(xs.every((x, i) => i === 0 || x >= xs[i - 1] - 1e-6), 'the train never goes backwards while scrolling down');
   say(end.x > length - 1.6, 'the ride reaches the end of the line', `at ${end.x.toFixed(2)} of ${length.toFixed(2)} window widths`);
