@@ -12,7 +12,8 @@
    a turn of the wheel, a touch, the scroll bar, another key.
    The hedgehog at the window is part of the car's drawing and hides what is low behind its head. A stop that would put
    a screen's caption there is moved a little to the side, as long as everything still fits.
-   Before the line there are two stops: the street, and the car just after the way down.
+   Before the line there is one stop, the street. The car just after the way down is no stop: it is dark there, and a
+   press that ended in the dark was confusing (Tan, 28 Dec). The first press rides from the street to the first board.
 
    The keys only move the scroll. The ride follows it as it follows the wheel (ride.ts). */
 import { view, scrollFor, onPlace, LID, DESCENT } from './ride';
@@ -88,10 +89,10 @@ function clear(things: Thing[], x: number): number {
   return good.length ? good[0] : x;
 }
 
-/* the stops known now, in line order: the street, the car, then the things, each with the neighbours that fit beside it */
+/* the stops known now, in line order: the street, then the things, each with the neighbours that fit beside it */
 function stops(street: number): number[] {
   const all = [...known.values()].filter(t => t.at > SAME).sort((a, b) => a.at - b.at);
-  const out = [street, 0];
+  const out = [street];
   for (let i = 0; i < all.length;) {
     let j = i, first = i;
     while (j + 1 < all.length && together(all.slice(i, j + 2)).fit) j++;               // the new things that fit together

@@ -9,14 +9,16 @@ import Ticket from '../Ticket.astro';
 import Collected from '../boards/Collected.astro';
 import Changed from '../boards/Changed.astro';
 ---
-<Station name="Station 2: the lab" accent="#1FA39A" stop={2.9} line={2} cars="bab">
+<Station name="Station 2: the lab" short="The Lab" accent="#1FA39A" stop={2.9} line={2} cars="bab">
 
-  <Spot span={2.9} id="lab">
+  <!-- The name plate hangs inside the station, a little after its start: until 28 Dec it hung 24cqw before the start,
+       where the tunnel wall covers the far wall, and could not be read (Tan). The spot is 0.2 longer for it. -->
+  <Spot span={3.1} id="lab">
     <Fragment slot="far">
-      <Sign at={-137} top={24} name="The Lab" sub="how the game is played, read from data" />
-      <Collected w="64cqw" at={-92} top={12} />
-      <Changed w="64cqw" at={-20} top={12} />
-      <Ticket text="Strong analytical skills to make data-driven decisions" at={50} top={30} />
+      <Sign at={-118} top={24} name="The Lab" sub="how the game is played, read from data" />
+      <Collected w="64cqw" at={-86} top={12} />
+      <Changed w="64cqw" at={-14} top={12} />
+      <Ticket text="Strong analytical skills to make data-driven decisions" at={56} top={30} />
     </Fragment>
   </Spot>
 

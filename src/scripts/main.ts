@@ -4,9 +4,11 @@ import { layLine, startRide } from './ride';
 import { startLight } from './light';
 import { startLife } from './life';
 import { startKeys } from './keys';
+import { startMap } from './map';
 
 layLine();
 startLight();
 startRide();
 startLife();
 startKeys();
+startMap();

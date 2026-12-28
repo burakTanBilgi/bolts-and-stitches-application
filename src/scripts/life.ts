@@ -8,7 +8,7 @@
      tried    the cap mug stops asking to be tried once it has been touched */
 import { view } from './ride';
 
-const ROLL_MS = 3200;
+const ROLL_MS = 3200;                                    // a poster's turn on a reel, unless the reel says its own (data-ms)
 const PAGE_MS = 130, PAGE_EVERY_MS = 11000, TAP_MS = 190, TAP_EVERY_MS = 4700;
 const BLINK = { ms: 140, from: 1700, to: 7200, twice: 0.18 };   // a face without a rhythm of its own blinks like this
 
@@ -26,7 +26,7 @@ function rollers() {
       }
       turn += 1;
       reel.style.setProperty('--turn', String(turn));
-    }, ROLL_MS), k * 900);
+    }, Number(reel.dataset.ms) || ROLL_MS), k * 900);
   });
 }
 

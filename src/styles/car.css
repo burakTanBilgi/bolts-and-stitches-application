@@ -25,6 +25,27 @@
 /* everything goes dark with the lamp: we land in the dark and the light comes on as the ride begins */
 .dark{position:absolute;inset:0;background:#05070F;opacity:calc(1 - var(--lamp));pointer-events:none}
 
+/* The route map over the window, the page's scroll bar (map.ts). It lies on the map in the drawing. Its sizes are the
+   drawing's pixels (each svg's viewBox is that part of the drawing). .under lies under the car's shade and glow, so it
+   takes the lamp's light as the drawn map does; .over (the names) lies over them and stays readable in a tunnel. */
+.routemap{position:absolute;left:14.89%;top:7.81%;width:43.93%;height:7.29%}
+.routemap svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.routemap .over{z-index:1;pointer-events:none}
+.routemap .track{fill:none;stroke:transparent;stroke-width:36;pointer-events:stroke;cursor:pointer}
+.routemap .band{fill:none;stroke:var(--c,var(--red));stroke-width:25;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;
+  mix-blend-mode:multiply;opacity:.5;transition:opacity .3s}                           /* a highlighter over the drawn line: the line and its stops show through */
+.routemap .band:hover{opacity:.78}
+.routemap .band.on{opacity:.95}                                                         /* the station we are in */
+.routemap text{font:800 21px/1 var(--font);letter-spacing:.01em}
+.routemap .patch{fill:#95A7B5;stroke:#95A7B5;stroke-width:7;stroke-linejoin:round;pointer-events:none}
+.routemap a{pointer-events:auto;cursor:pointer;outline:none}
+.routemap .name{fill:var(--ink)}
+.routemap a:hover .name,.routemap a:focus-visible .name{text-decoration:underline}
+.routemap a.on .name{fill:#FFF6DC;stroke:var(--ink);stroke-width:8px;stroke-linejoin:round;paint-order:stroke}   /* its name lit */
+.routemap .here{pointer-events:none}
+.routemap .here rect{fill:var(--yellow);stroke:var(--ink);stroke-width:4}
+.routemap .here .pane{fill:var(--ink)}
+
 /* The moving parts of the car. Each is a piece cut out of the drawing and laid back on its own place.
    Straps sway when the train stands and swing when it rides. The pigeon moves in held steps, like cut paper. */
 .part{position:absolute;height:auto;max-width:none;pointer-events:none}

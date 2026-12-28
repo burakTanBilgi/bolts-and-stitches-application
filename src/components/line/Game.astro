@@ -23,7 +23,7 @@ const screens = [
   { src: '/img/bb_scores.webp', alt: 'The score boards' },
 ];
 ---
-<Station name="Station 1: Bolts & Stitches, the game" accent="#D94545" stop={16.8} line={1} cars="aba">
+<Station name="Station 1: Bolts & Stitches, the game" short="Bolts & Stitches" accent="#D94545" stop={16.8} line={1} cars="aba">
 
   <Spot span={1.8} id="game">
     <Fragment slot="far">
@@ -45,7 +45,7 @@ const screens = [
     </Fragment>
     <Fragment slot="mid">
       <Kiosk at={-38} kind="video" src="/vid/play.mp4" title="A recording of the game being played, at double speed" cap="Played, twice as fast" />
-      <Kiosk at={-15} kind="reel" posters={concepts} cap="Started implementation on Nov 17" look="wide" tint="#FFE2B0" />
+      <Kiosk at={-15} kind="reel" posters={concepts} every={1280} cap="Started implementation on Nov 17" look="wide" tint="#FFE2B0" />
     </Fragment>
   </Spot>
 

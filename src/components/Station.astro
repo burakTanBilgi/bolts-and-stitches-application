@@ -5,11 +5,12 @@
 // line:   which line this is, 1 to 4: the other train carries its stripe in the line's colour.
 // cars:   who rides in the train's three cars: 'a' (a fox, a rabbit, a badger) or 'b' (an owl, a raccoon, a goat) for each,
 //         so no two stations see the same train pass (Tan, 19:49).
-interface Props { accent: string; stop: number; name: string; line: 1 | 2 | 3 | 4; cars: string }
-const { accent, stop, name, line, cars } = Astro.props;
+// short:  the station's name on the route map over the car's window (map.ts).
+interface Props { accent: string; stop: number; name: string; short: string; line: 1 | 2 | 3 | 4; cars: string }
+const { accent, stop, name, short, line, cars } = Astro.props;
 const train = [...cars].map((who, i) => `--c${i + 1}:url(/img/train_${who}${line}.webp)`).join(';');
 ---
-<section class="station off" style={`--accent:${accent}`} aria-label={name}>
+<section class="station off" style={`--accent:${accent}`} aria-label={name} data-map={short}>
   <div class="back layer" aria-hidden="true"></div>
   <div class="rail layer" style={`--stop:${stop};${train}`} aria-hidden="true"><div class="train"></div></div>
   <div class="deck layer" aria-hidden="true"></div>

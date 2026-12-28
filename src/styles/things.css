@@ -99,14 +99,16 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .win{position:absolute;left:7%;top:9.3%;right:11.7%;bottom:18.1%;overflow:hidden;background:#F3EBDD;cursor:zoom-in}
 .win::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(rgba(22,27,46,.5) 0 1.6%,transparent 4% 96%,rgba(22,27,46,.5) 98.4%),linear-gradient(115deg,rgba(255,255,255,.2) 0 14%,transparent 14%)}
-.reel{display:flex;flex-direction:column;height:calc(var(--n,1) * 100%);transform:translateY(calc(var(--turn,0) * -100% / var(--n,1)));transition:transform 1.2s cubic-bezier(.55,0,.2,1)}
+.reel{display:flex;flex-direction:column;height:calc(var(--n,1) * 100%);transform:translateY(calc(var(--turn,0) * -100% / var(--n,1)));transition:transform var(--slide,1.2s) cubic-bezier(.55,0,.2,1)}
 .reel.jump{transition:none}
 .reel > *{flex:1 1 0;min-height:0;width:100%;object-fit:contain}
-/* a poster with a word on it (the concept pictures: used in the game, or not) */
+/* a poster with a tag on it (the concept pictures: used in the game, used but changed later, or not used) */
 .reel > figure{position:relative;margin:0}
 .reel > figure > img{display:block;width:100%;height:100%;object-fit:contain}
 .reel figcaption{position:absolute;left:4%;top:2.4%;padding:.25em .6em .3em;border-radius:.3em;font:800 max(calc(11 * var(--u)),3.1cqh)/1 var(--font);rotate:-3deg;box-shadow:.12em .18em 0 rgba(4,6,16,.55)}
-.reel figcaption.yes{background:#FFD23C;color:#161B2E}
+.reel figcaption{max-width:74%;text-wrap:balance}                                     /* the long tag takes two lines */
+.reel figcaption.used{background:#FFD23C;color:#161B2E}
+.reel figcaption.changed{background:#FF9F45;color:#161B2E;line-height:1.08}
 .reel figcaption.no{background:#F5E8C8;color:#161B2E}
 /* a reel that never stops: long papers run upward fast (the privacy notices) */
 .reel.run{height:auto;transform:none;transition:none;animation:run var(--secs,40s) linear infinite}

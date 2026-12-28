@@ -230,7 +230,7 @@ try {
     const bad=all.filter(t=>!t.dataset.whole).map(t=>(t.closest('.spot').id||'?')+': '+(t.className||t.tagName).toString().slice(0,24));
     off.forEach(e=>e.classList.add('off'));return JSON.stringify({n:all.length,bad})})()`));
   say(unseen.n > 30 && unseen.bad.length === 0, `each of the ${unseen.n} things on the line was whole in the window at one of the stops`, unseen.bad.slice(0, 8).join(' | '));
-  const bare = stops.slice(1, -1).filter(s => s[2] === 0);               // the first stop is the car before the line, the last the end of the scroll
+  const bare = stops.slice(0, -1).filter(s => s[2] === 0);               // the first press too: it must not end in the dark car before the line (Tan, 28 Dec); the last stop is the end of the scroll
   say(bare.length === 0, 'no press of the right arrow ends on a bare wall', bare.map(s => 'x ' + s[1].toFixed(2)).join(', '));
   await press('ArrowLeft', 37);
   const back = await settle();
@@ -246,6 +246,48 @@ try {
   await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: Math.round(W / 2), y: Math.round(H / 2), deltaX: 0, deltaY: 400 });
   const held = await settle();
   say(!!held && held[1] > empty && held[1] < empty + 2.2, 'after a turn of the wheel, a key ride through an empty stretch does not go on by itself', held ? `from ${empty.toFixed(2)}: the train came to rest at ${held[1].toFixed(2)}` : '');
+
+  // 7c. every station's name plate can be read: whole in the window and with nothing lying over it. (The lab's hung
+  //     before the station's start until 28 Dec, behind the tunnel wall: its box was in the window, the plate was not.)
+  const plates = await run(`[...document.querySelectorAll('.station .sign')].map(s=>s.closest('.spot').id)`);
+  const hidden = [];
+  for (const id of plates) {
+    await centre(`#${id} .sign`, '#' + id);
+    const saw = JSON.parse(await run(`(()=>{const e=document.querySelector('#${id} .sign'),r=e.getBoundingClientRect(),g=document.getElementById('glass').getBoundingClientRect();
+      const inside=r.left>=Math.max(0,g.left)&&r.right<=Math.min(innerWidth,g.right);
+      const free=[0.05,0.5,0.95].every(k=>{const top=document.elementFromPoint(r.left+r.width*k,r.top+r.height/2);return !!top&&(top===e||e.contains(top))});
+      return JSON.stringify({inside,free,name:e.querySelector('b').textContent})})()`));
+    if (!saw.inside || !saw.free) hidden.push(`${saw.name}: ${saw.inside ? 'something lies over it' : 'not whole in the window'}`);
+  }
+  say(plates.length === 3 && hidden.length === 0, `the ${plates.length} stations' name plates can be read, nothing lies over them`, hidden.join(' | '));
+
+  // 7d. the route map over the window is the scroll bar (Tan, 28 Dec): no scroll bar; the map names the stations, lights
+  //     the one we are in, its small train moves on with the ride, and a click on it rides there.
+  const stations = JSON.parse(await run(`JSON.stringify([...document.querySelectorAll('.station')].map(s=>({name:s.dataset.map,from:+s.style.getPropertyValue('--from'),len:+s.style.getPropertyValue('--len')})))`));
+  const bar = JSON.parse(await run(`JSON.stringify({names:[...document.querySelectorAll('#routemap .name')].map(t=>t.textContent),bar:getComputedStyle(document.documentElement).scrollbarWidth})`));
+  say(bar.bar === 'none' && bar.names.join('|') === stations.map(s => s.name).join('|') && stations.length === 3, 'no scroll bar, and the route map names the three stations', `scrollbar-width ${bar.bar}; ${bar.names.join(', ')}`);
+  const mapNow = `JSON.stringify({lit:[...document.querySelectorAll('#routemap a.on .name')].map(t=>t.textContent),train:+/translate\\(([\\d.]+)/.exec(document.querySelector('#routemap .here').getAttribute('transform'))[1]})`;
+  const seenOn = [];
+  for (const place of [{ name: '', at: 1 }, ...stations.map(s => ({ name: s.name, at: s.from + s.len / 2 - 0.5 })), { name: '', at: length - 1.2 }]) {
+    await goto('#x=' + place.at.toFixed(3), 1500);
+    seenOn.push({ ...place, ...JSON.parse(await run(mapNow)) });
+  }
+  const wrongLit = seenOn.filter(p => p.lit.join('|') !== p.name), onward = seenOn.every((p, i) => !i || p.train > seenOn[i - 1].train + 5);
+  say(wrongLit.length === 0 && onward, 'the route map lights the station we are in, none in a tunnel, and its train moves on with the ride',
+    wrongLit.length ? wrongLit.map(p => `at ${p.at.toFixed(1)} lit "${p.lit.join(', ')}", should be "${p.name}"`).join(' | ') : 'the train at ' + seenOn.map(p => Math.round(p.train)).join(', '));
+  await goto('#x=1', 1500);
+  const second = stations[1], mapTap = await clickOn('#routemap a:nth-of-type(2) .name');
+  if (!mapTap.ok && mapTap.why === 'not on screen') say(true, 'a click on the route map: NOT TRIED, the map is above this window (the ceiling is cut at this window shape)');
+  else {
+    const there = mapTap.ok ? await settle() : null;
+    say(mapTap.ok && !!there && Math.abs(there[1] - second.from) < 0.05, `a click on "${second.name}" on the route map rides to that station's start`, mapTap.ok ? `start ${second.from.toFixed(2)}, the train came to rest at ${there[1].toFixed(2)}` : mapTap.why);
+    // a click on the drawn line itself, in the tunnel between the first two stations: the ride goes to that place
+    const part = (stations[0].from + stations[0].len + second.from) / 2 / length;
+    const spot = JSON.parse(await run(`(()=>{const t=document.querySelector('#routemap .track'),p=t.getPointAtLength(t.getTotalLength()*${part}).matrixTransform(t.getScreenCTM());return JSON.stringify({x:p.x,y:p.y})})()`));
+    for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: spot.x, y: spot.y, button: 'left', clickCount: 1 });
+    const went = await settle(), want = part * length - 0.5;
+    say(!!went && Math.abs(went[1] - want) < 0.15, 'a click on the route map\'s line rides to that place', went ? `asked for ${want.toFixed(2)}, the train came to rest at ${went[1].toFixed(2)}` : '');
+  }
 
   // 8. a small window gets the note, not a broken ride
   await send('Emulation.setDeviceMetricsOverride', { width: 420, height: 860, deviceScaleFactor: 2, mobile: true });

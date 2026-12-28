@@ -20,6 +20,8 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 html{overflow-anchor:none}                 /* the picture is drawn from the scroll position: the browser must not shift it on its own */
+html{scrollbar-width:none}                 /* no scroll bar (Tan, 28 Dec): the route map over the car's window shows where we are (map.ts) */
+html::-webkit-scrollbar{display:none}
 body{background:#05070F;color:var(--ink);font:400 17px/1.5 var(--font);overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
