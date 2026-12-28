@@ -190,15 +190,16 @@ try {
 
   // 7b. the arrow keys (Tan, 28 Dec): the right arrow rides from the street to the end of the line, always forward, one
   //     thing or group of things at a time; every thing set on the line has been whole in the window at one of the
-  //     stops (a thing: a board, a screen, sprayed words, a note; what is wider than the window is left out); the left
-  //     arrow goes back to a stop passed before.
+  //     stops (a thing: a board, a screen, sprayed words, a note; what is wider than the window is left out); no press
+  //     ends on a bare wall; the left arrow goes back to a stop passed before; after a turn of the wheel a ride through
+  //     an empty stretch does not go on by itself.
   const press = async (key, code) => { for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: code }); };
   /* Waits until the ride has come to rest after a key: nothing has moved for 0.8 s, and at least 1.3 s have passed. (A
      large window draws slowly here: at 1920 x 1080 the scroll had sometimes not begun a third of a second after the key,
      and a shorter wait took that for the end of the line.) */
   const settle = async () => {
     let last = null, still = 0;
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 120; i++) {                 // a press in a long empty stretch rides on to the next thing: up to 5 windows
       await sleep(160);
       const now = JSON.parse(await run(`JSON.stringify([Math.round(scrollY),+document.getElementById('world').style.getPropertyValue('--x')])`));
       still = last && Math.abs(now[0] - last[0]) < 1 && Math.abs(now[1] - last[1]) < 0.002 ? still + 1 : 0;
@@ -207,16 +208,19 @@ try {
     }
     return last;
   };
-  const mark = `(()=>{const g=document.getElementById('glass').getBoundingClientRect(),a=Math.max(0,g.left)-1,b=Math.min(innerWidth,g.right)+1;
-    document.querySelectorAll('.spot:not(.off) > .layer > *:not([aria-hidden="true"])').forEach(t=>{const r=t.getBoundingClientRect();if(r.width&&r.left>=a&&r.right<=b)t.dataset.whole='1'})})()`;
+  /* marks the things that are whole in the window now, and gives the number of things of which a good part can be seen */
+  const mark = `(()=>{const g=document.getElementById('glass').getBoundingClientRect(),a=Math.max(0,g.left)-1,b=Math.min(innerWidth,g.right)+1;let shown=0;
+    document.querySelectorAll('.spot:not(.off) > .layer > *:not([aria-hidden="true"])').forEach(t=>{const r=t.getBoundingClientRect();if(!r.width)return;
+      if(r.left>=a&&r.right<=b)t.dataset.whole='1';
+      if(Math.min(r.right,b)-Math.max(r.left,a)>=0.6*Math.min(r.width,b-a))shown++});return shown})()`;
   await run(`window.scrollTo({top:0,behavior:'instant'})`); await sleep(3000);
   const stops = [];
   for (let i = 0; i < 90; i++) {
     await press('ArrowRight', 39);
     const at = await settle();
-    await run(mark);
+    const shown = await run(mark);
     if (stops.length && at[0] <= stops[stops.length - 1][0]) break;       // no further: the end
-    stops.push(at);
+    stops.push([...at, shown]);
   }
   const rideEnd = (await state()).x;
   say(stops.length > 12 && stops.length < 90 && rideEnd > length - 1.6, 'the right arrow key rides from the street to the end of the line', `${stops.length} stops, the last at ${rideEnd.toFixed(2)} of ${length.toFixed(2)}`);
@@ -226,10 +230,22 @@ try {
     const bad=all.filter(t=>!t.dataset.whole).map(t=>(t.closest('.spot').id||'?')+': '+(t.className||t.tagName).toString().slice(0,24));
     off.forEach(e=>e.classList.add('off'));return JSON.stringify({n:all.length,bad})})()`));
   say(unseen.n > 30 && unseen.bad.length === 0, `each of the ${unseen.n} things on the line was whole in the window at one of the stops`, unseen.bad.slice(0, 8).join(' | '));
+  const bare = stops.slice(1, -1).filter(s => s[2] === 0);               // the first stop is the car before the line, the last the end of the scroll
+  say(bare.length === 0, 'no press of the right arrow ends on a bare wall', bare.map(s => 'x ' + s[1].toFixed(2)).join(', '));
   await press('ArrowLeft', 37);
   const back = await settle();
   const last = stops[stops.length - 1], came = !!back && stops.slice(0, -1).some(s => Math.abs(s[0] - back[0]) < 3);      // an empty stretch is ridden in steps on the way out: those are not stops to come back to
   say(came && back[0] < last[0], 'the left arrow key goes back to a stop passed before', back ? `from scroll ${last[0]} back to ${back[0]}` : '');
+  // the wheel during a ride through an empty stretch: station 3's platform end has nothing for more than 3 windows.
+  // (A resize makes the keys forget the stops they know, so that the press has to look for the next thing as it rides.)
+  const empty = +(await run(`document.getElementById('works-end').dataset.from`)) + 0.6;
+  await goto('#x=' + empty.toFixed(3));
+  await run(`window.dispatchEvent(new Event('resize'))`); await sleep(700);
+  await press('ArrowRight', 39);
+  await sleep(450);
+  await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: Math.round(W / 2), y: Math.round(H / 2), deltaX: 0, deltaY: 400 });
+  const held = await settle();
+  say(!!held && held[1] > empty && held[1] < empty + 2.2, 'after a turn of the wheel, a key ride through an empty stretch does not go on by itself', held ? `from ${empty.toFixed(2)}: the train came to rest at ${held[1].toFixed(2)}` : '');
 
   // 8. a small window gets the note, not a broken ride
   await send('Emulation.setDeviceMetricsOverride', { width: 420, height: 860, deviceScaleFactor: 2, mobile: true });

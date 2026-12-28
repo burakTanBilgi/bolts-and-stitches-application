@@ -143,7 +143,7 @@ Playfair Display on the project advertisements. All are under the SIL Open Font 
 
 ```sh
 npm run build
-node tools/check.mjs              # 26 checks in headless Chromium at 1440 x 900; W and H change the window
+node tools/check.mjs              # 30 checks in headless Chromium at 1440 x 900; W and H change the window
 node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
 node tools/firefox.mjs name 2.5 7 # the same in Firefox; prints script errors
 node tools/weight.mjs             # what a visit downloads, on landing and over the whole ride
