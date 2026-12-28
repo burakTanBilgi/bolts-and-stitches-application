@@ -77,6 +77,30 @@ try {
   const start = await state();
   say(start.x === 0 && start.lamp < 0.05, 'starts at the head of the line with the car lamp off', `x ${start.x}, lamp ${start.lamp}`);
 
+  // 1a. the street lies over the whole car. On 28 Dec the route map's names came out on top of it (a z-index inside the car
+  // counted against the street's), so each name's middle is asked for the thing on top there: it has to be the street's.
+  const shining = JSON.parse(await run(`JSON.stringify([...document.querySelectorAll('#routemap .name')].map(n=>{const r=n.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    if(!(x>0&&x<innerWidth&&y>0&&y<innerHeight))return null;const t=document.elementFromPoint(x,y);return t&&t.closest('#top')?null:n.textContent}).filter(Boolean))`));
+  say(shining.length === 0, 'on the street nothing of the car shows through', shining.length ? 'on top of the street: ' + shining.join(', ') : '');
+
+  // 1c. the street advises full screen, above "Scroll down" (Tan, 28 Dec): a real click on its button turns full screen on,
+  // then the advice is not shown; after leaving full screen it is back
+  const adviceNow = `(()=>{const f=document.querySelector('.how .full'),s=document.querySelector('.how .scroll'),r=f.getBoundingClientRect();
+    return JSON.stringify({text:f.textContent.replace(/\\s+/g,' ').trim(),shown:getComputedStyle(f).visibility==='visible',above:r.bottom<=s.getBoundingClientRect().top,
+      inside:r.left>=0&&r.right<=innerWidth&&r.top>=0,full:document.fullscreenElement===document.documentElement})})()`;
+  const adviceSaid = JSON.parse(await run(adviceNow));
+  const fullPress = await clickOn('#gofull');
+  await sleep(700);
+  const fullOn = JSON.parse(await run(adviceNow));
+  await run(`document.fullscreenElement?document.exitFullscreen().then(()=>1):0`);
+  await sleep(900);
+  const fullLeft = JSON.parse(await run(adviceNow));
+  say(adviceSaid.shown && adviceSaid.above && adviceSaid.inside && /full screen/i.test(adviceSaid.text) && /F11/.test(adviceSaid.text)
+      && fullPress.ok && fullOn.full && !fullOn.shown && !fullLeft.full && fullLeft.shown,
+    'the street advises full screen above "Scroll down"; its button turns full screen on, and the advice goes while it is on',
+    `"${adviceSaid.text}"; ` + (!fullPress.ok ? 'the button: ' + fullPress.why : `full screen after the click: ${fullOn.full}, advice shown then: ${fullOn.shown}, shown again after leaving: ${fullLeft.shown}`)
+      + (adviceSaid.above && adviceSaid.inside ? '' : `, above "Scroll down": ${adviceSaid.above}, whole in the window: ${adviceSaid.inside}`));
+
   // 1b. on landing only the street, the car and the head of the line are fetched: nothing of what lies further on
   const early = asked.filter(p => /^\/(film|vid)\/|\/img\/(windsurf|train_|work_|ad_|sit_|laptop)|capmug\.js|\.woff2$/.test(p));
   say(early.length === 0, 'on landing nothing of the far line is fetched', `${asked.length} files` + (early.length ? ', among them ' + early.slice(0, 5).join(' ') : ''));

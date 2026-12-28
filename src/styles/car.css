@@ -3,7 +3,9 @@
    screen as it can while the reader on the seat by the door stays in view. What is left over is off the screen on the left.
    On a tall screen it stops growing at 140vw, so the part of the window in view never gets too narrow.
    On a wide, short screen the drawing is taller than the screen: then the ceiling and the floor go, never the window. */
-.car{--lamp:1;position:absolute;inset:0;background:var(--cobalt-deep);overflow:hidden}
+/* isolation: the car is one sealed layer under the street. Without it a z-index inside the car (the route map's names)
+   is counted against the street's and comes out on top of it: on 28 Dec the three station names lay over the name tag. */
+.car{--lamp:1;position:absolute;inset:0;background:var(--cobalt-deep);overflow:hidden;isolation:isolate}
 .scene{--sw:min(max(110vw,200vh),140vw);--out:0;
   position:absolute;right:calc(var(--sw) * -.06);bottom:min(calc(var(--sw) * -.012),calc(100vh - var(--sw) * .4714));
   width:var(--sw);aspect-ratio:2720/1536;background:#0B0F1E;container-type:size}

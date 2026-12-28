@@ -5,6 +5,7 @@ import { startLight } from './light';
 import { startLife } from './life';
 import { startKeys } from './keys';
 import { startMap } from './map';
+import { startFull } from './full';
 
 layLine();
 startLight();
@@ -12,3 +13,4 @@ startRide();
 startLife();
 startKeys();
 startMap();
+startFull();

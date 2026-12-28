@@ -6,8 +6,8 @@ The page is a ride in a metro car, seen flat from the side. The window is the sc
 lit, and every piece of text is a thing that could really be there (a billboard, a sticker, graffiti, a departures
 board). Scrolling moves the train; the right and down arrow keys ride on to the next thing, left and up go back.
 There is no scroll bar: the route map over the car's window shows where the train is and which station it is in, and
-a click on it rides there. (The map is in view when the window is about as tall as a full screen; a lower window cuts the
-car's ceiling off, and the map with it.)
+a click on it rides there. The map is in view when the window is about as tall as a full screen; a lower window cuts the
+car's ceiling off, and the map with it. So the street advises full screen first, with a button and the key.
 
 Live: https://bolts-and-stitches-application.malpractice.workers.dev
 
@@ -67,6 +67,7 @@ src/
     life.ts                small moving things: ad boxes rolling, the reader turning a page, films
     keys.ts                the arrow keys: ride on to the next thing, or back
     map.ts                 the route map over the window as the scroll bar: stations, a small train, clicks
+    full.ts                the street's advice to go full screen: its button, the key's name, gone while full screen is on
   styles/                  base, car, street, line (layers and placement), things (everything in a spot)
 tools/
   art.py                   cuts the drawings into the files in public/img
@@ -148,7 +149,7 @@ Playfair Display on the project advertisements. All are under the SIL Open Font 
 
 ```sh
 npm run build
-node tools/check.mjs              # 35 checks in headless Chromium at 1440 x 900; W and H change the window
+node tools/check.mjs              # 37 checks in headless Chromium at 1440 x 900; W and H change the window
 node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
 node tools/firefox.mjs name 2.5 7 # the same in Firefox; prints script errors
 node tools/weight.mjs             # what a visit downloads, on landing and over the whole ride

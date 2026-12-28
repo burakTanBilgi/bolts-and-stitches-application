@@ -124,6 +124,7 @@ function draw(y: number, speed: number) {
   strip.style.setProperty('--z', (t * t * t).toFixed(4));
   top.classList.toggle('gone', t > 0.999);      // not >= 1: the sum of the two legs can be a hair under 1 in floating point
   top.classList.toggle('deep', t > 0.3);        // on the way down the street takes no clicks: its enlarged rim lies over the car
+  top.classList.toggle('going', y > LID / 6);   // the words painted beside the manhole have faded: the button in them is out of reach
   place(toX(y), speed);
 }
 

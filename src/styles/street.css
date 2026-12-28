@@ -45,7 +45,18 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}
 .how .scroll path{animation:down 1.5s ease-in-out infinite}
 .how .scroll path:nth-child(2){animation-delay:.18s}
 .how .scroll path:nth-child(3){animation-delay:.36s}
-.how .keys{margin-top:.75em;font:500 clamp(14px,1.45vw,19px)/1.6 var(--font);color:rgba(246,236,214,.86);text-shadow:0 1px 0 rgba(12,10,22,.7),0 0 10px rgba(12,10,22,.5)}
+.how .keys,.how .full{font:500 clamp(14px,1.45vw,19px)/1.6 var(--font);color:rgba(246,236,214,.86);text-shadow:0 1px 0 rgba(12,10,22,.7),0 0 10px rgba(12,10,22,.5)}
+.how .keys{margin-top:.75em}
+/* the advice to go full screen hangs above "Scroll down" without moving it; its button looks like the key caps, with the
+   full-screen corners on it, and is the one thing in these words that takes a click (Tan, 28 Dec) */
+.how .full{position:absolute;left:0;right:0;bottom:100%;margin-bottom:.85em}
+.how .full button{display:inline-flex;align-items:center;gap:.36em;padding:0 .5em;margin:0 .1em;border:1.5px solid rgba(246,236,214,.7);border-bottom-width:3px;border-radius:.34em;
+  font:700 .92em/1.45 var(--font);font-style:normal;color:#F6ECD6;background:rgba(18,16,30,.38);cursor:pointer;pointer-events:auto;vertical-align:baseline;transition:color .15s,border-color .15s}
+.how .full button svg{width:.82em;height:.82em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.how .full button:hover,.how .full button:focus-visible{color:#FFD23C;border-color:#FFD23C}
+.how .full button:focus-visible{outline:2px solid #FFD23C;outline-offset:3px}
+.how .full button:active{translate:0 1px;border-bottom-width:2px}
+.isfull .how .full,.top.going .how .full button{visibility:hidden}
 .how kbd{display:inline-block;min-width:1.55em;padding:0 .3em;margin:0 .06em;border:1.5px solid rgba(246,236,214,.7);border-bottom-width:3px;border-radius:.34em;
   font:700 .92em/1.45 var(--font);font-style:normal;text-align:center;color:#F6ECD6;background:rgba(18,16,30,.38)}
 @keyframes down{0%,100%{opacity:.25}35%{opacity:1}70%{opacity:.25}}
