@@ -75,7 +75,7 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .ticket .pips i.on{background:var(--acc)}
 .ticket .pips b{margin-left:.5cqh;font:800 max(calc(9.5 * var(--u)),2.3cqh)/1 var(--font);color:var(--acc)}
 .ticket .pips::after{content:"";flex:1;height:max(1px,.3cqh);margin-right:3.4cqh;background:rgba(246,234,208,.5)}
-.bb > .ticket{position:absolute;right:-3.4cqh;top:calc(100% - 2cqh);z-index:4}   /* stuck over the board's lower right corner (the lower left is where a passenger's head can be) */
+.bb > .ticket{position:absolute;right:calc(-1cqh * var(--out,3.4));top:calc(100% - 1cqh * var(--up,2));z-index:4}   /* stuck over the board's lower right corner (the lower left is where a passenger's head can be); up, out: how far it sits up on the board and out past its side, for a board that hangs low over a platform */
 
 /* ---------- a floor-standing screen ---------- */
 /* The totem is an ink drawing (kiosk.webp, tools/art.py) with its screen cut out; what it shows lies under it.

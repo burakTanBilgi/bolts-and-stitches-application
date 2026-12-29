@@ -8,14 +8,16 @@
 // at, top: only for a sticker that sits on a wall by itself (line.css); there it has a small light of its own,
 // a sticker on a board is lit by the board's lamps. long: where it sits instead when its line is a long one
 // (the sticker is then wider and taller, and may not fit where a short one does).
+// up, out: only for a sticker on a board (things.css): how far up on the board and out past its right side, in cqh.
 import { studioAt, shownAt, whole, type Proof } from '../content/studios';
-interface Props { proof: Proof; tilt?: string; at?: number; top?: number; long?: { at: number; top: number } }
-const { proof, tilt = '-3deg', at, top, long } = Astro.props;
+interface Props { proof: Proof; tilt?: string; at?: number; top?: number; long?: { at: number; top: number }; up?: number; out?: number }
+const { proof, tilt = '-3deg', at, top, long, up, out } = Astro.props;
+const onBoard = (up === undefined ? '' : `;--up:${up}`) + (out === undefined ? '' : `;--out:${out}`);
 const place = (isLong: boolean) => at === undefined ? '' : isLong && long ? `;--at:${long.at};--top:${long.top}` : `;--at:${at};--top:${top ?? 20}`;
 const { lines, count, of } = shownAt(studioAt(Astro.params), proof);
 ---
 {lines.map(l => (
-  <aside class:list={['ticket', l.more && 'long']} style={`--tilt:${tilt}${place(!!l.more)}`} aria-label={`The job post asks for: ${whole(l)}. Shown here${l.again ? ' too' : ''}. ${count} of ${of} so far.`}
+  <aside class:list={['ticket', l.more && 'long']} style={`--tilt:${tilt}${place(!!l.more)}${onBoard}`} aria-label={`The job post asks for: ${whole(l)}. Shown here${l.again ? ' too' : ''}. ${count} of ${of} so far.`}
     data-light={at === undefined ? undefined : 'glow'} data-power={at === undefined ? undefined : 0.9}>
     <span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="edge" d="M17 56l22 22L88 16" /><path class="mark" d="M17 56l22 22L88 16" /></svg></span>
     <div class="say">
