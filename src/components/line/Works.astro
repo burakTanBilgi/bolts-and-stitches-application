@@ -14,6 +14,7 @@ import Doxa from '../works/Doxa.astro';
 import Hakoniwa from '../works/Hakoniwa.astro';
 import Sky from '../works/Sky.astro';
 import Soon from '../boards/Soon.astro';
+import Cut from '../boards/Cut.astro';
 import Next from '../boards/Next.astro';
 const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
 const W = 'min(60cqw,120cqh)';     // a board's width: most of a window, and never taller than the wall has room for
@@ -21,7 +22,7 @@ const TOP = 11.5;
 // The boards hang 70 apart along the wall (hundredths of a window), across three spots. The other train stands past the
 // last board, with a stretch of free wall between them where the bench is: so no board is ever behind the train.
 ---
-<Station name="Station 3: other work" short="Other Work" accent="#7B5CD6" stop={10.5} line={3} cars="abb">
+<Station name="Station 3: other work" short="Other Work" accent="#7B5CD6" stop={11.8} line={3} cars="abb">
 
   <Spot span={3.1} id="works">
     <Fragment slot="far">
@@ -44,6 +45,12 @@ const TOP = 11.5;
   <Spot span={1.3} id="soon">
     <Fragment slot="far">
       <Soon w={W} at={-34} top={TOP} />
+    </Fragment>
+  </Spot>
+
+  <Spot span={1.3} id="cut">
+    <Fragment slot="far">
+      <Cut w={W} at={-34} top={TOP} />
     </Fragment>
   </Spot>
 

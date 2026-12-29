@@ -61,9 +61,9 @@ const screens = [
     </Fragment>
   </Spot>
 
-  <Spot span={3.1} id="code">
+  <Spot span={2.8} id="code">
     <Fragment slot="far">
-      <figure class="diagram" style="--at:-114;--top:19;--w:62cqw" role="img" aria-label="How the game's code is laid out. A finger's touch goes to the room, the hub that runs one patient. The room asks the rules what a move does. Patients come from plain text level files: hand-made lessons and random emergency-room patients. The room opens the pages (clinic, belt, shop, mail, scores) and the pop-ups, saves progress in state, and on the web sends play data through net to the lab. The bots play all of it before every change.">
+      <figure class="diagram" style="--at:-99;--top:19;--w:62cqw" role="img" aria-label="How the game's code is laid out. A finger's touch goes to the room, the hub that runs one patient. The room asks the rules what a move does. Patients come from plain text level files: hand-made lessons and random emergency-room patients. The room opens the pages (clinic, belt, shop, mail, scores) and the pop-ups, saves progress in state, and on the web sends play data through net to the lab. The bots play all of it before every change.">
         <svg viewBox="0 0 1300 432" aria-hidden="true">
           <rect class="box" x="20" y="44" width="214" height="86" rx="24" transform="rotate(-2 127 87)"/><text x="72" y="100">finger</text>
           <rect class="box" x="20" y="252" width="296" height="130" rx="26" transform="rotate(1.5 168 317)"/><text x="50" y="304">levels</text><text class="t2" x="50" y="334">plain text files:</text><text class="t2" x="50" y="360">hand-made + random</text>
@@ -83,10 +83,10 @@ const screens = [
         </svg>
         <figcaption>the code, by what each part does</figcaption>
       </figure>
-      <Process w="54cqw" at={-36} top={12} />
+      <Process w="54cqw" at={-21} top={12} />
     </Fragment>
     <Fragment slot="mid">
-      <Kiosk at={34} kind="slide" look="rules" cap="The rules we held to">
+      <Kiosk at={49} kind="slide" look="rules" cap="The rules we held to">
         <h4>UNIX-like rules</h4>
         <ol>
           <li><b>Small parts</b><span>each does one thing</span></li>
@@ -94,20 +94,6 @@ const screens = [
           <li><b>Easy to unplug</b><span>nothing that cannot be replaced</span></li>
         </ol>
       </Kiosk>
-      <div class="kiosk" style="--at:64">
-        <div class="scr code" data-light="screen" data-power="0.4" data-tint="#9FE08C">
-          <h4>One pattern, as it is in the game</h4>
-          <p>Observer. The rules only say <i>what happened</i>. The room decides what to show.</p>
-<pre><i># rules/operation.gd</i>
-<b>signal</b> jolted
-jolted.<b>emit</b>()
-
-<i># room/surgery.gd</i>
-op.jolted.<b>connect</b>(
-  <b>func</b>(): shake = 1.0)</pre>
-        </div>
-        <p class="cap">Observer</p>
-      </div>
     </Fragment>
   </Spot>
 

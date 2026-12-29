@@ -41,8 +41,8 @@ const proven = (place: Proof) => shownAt(studio, place).lines.map(l => whole(l))
   <h3>How the code is laid out</h3>
   <p>A finger's touch goes to room/, the hub that runs one patient at a time. The room asks rules/ what a move does. Patients come from levels: plain text files, hand-made and random. The room hands over to pages/ (clinic, belt, shop, mail, scores), to state/ (progress, saves) and to net/ (web only: play data to the lab). bots/ play all of it.</p>
   <h3>Implementation Process</h3>
-  <p>I did not type this code by hand. The team was myself and five AI agents: the lead AI, the graphic designer (used Higgsfield), the builder, the lab assistant, and the one for Cloudflare. Sometimes we also talked to Tilki's secretary. (More on that down the road.) The patterns come from <a href="https://catalog.bilkent.edu.tr/course/c62417.html">CTIS 417, Software Design Patterns</a>.</p>
-  <p>The rules we held to, UNIX-like: small parts, each does one thing; plain text in and out: every patient is a text file; easy to unplug: nothing that cannot be replaced. One pattern as it is in the game, Observer: the rules only say what happened (rules/operation.gd emits the signal "jolted"), the room decides what to show (room/surgery.gd connects to it and shakes the screen).</p>
+  <p>I did not type this code by hand. The team was myself and five AI agents: the lead AI, the graphic designer (used Higgsfield), the builder, the lab assistant, and the one for Cloudflare. Sometimes we also talked to Tilki's secretary. (More on that down the road.) The code's patterns come from <a href="https://catalog.bilkent.edu.tr/course/c62417.html">CTIS 417, Software Design Patterns</a>.</p>
+  <p>The rules we held to, UNIX-like: small parts, each does one thing; plain text in and out: every patient is a text file; easy to unplug: nothing that cannot be replaced.</p>
   <h3>Bottle caps are the money</h3>
   <p>Caps are worth 1, 2, 3, 5, 8, 13, 21. On the page there is a mug to try: press a cap to drop it in the mug, press Shuffle to shake it. The caps fall as they do in the game, and the same seed always gives the same mug. (For the web, but the same system.)</p>
   <h3>Patients grow with the player</h3>
@@ -93,8 +93,9 @@ const proven = (place: Proof) => shownAt(studio, place).lines.map(l => whole(l))
     <li>Yıldızlar Projesi: a star-map and poster studio in p5.js, made because a friend wanted a star map. Its advertisement shows a real star map around Orion, drawn from the project's own star catalogue. <a href={gh('yildizlarProjesi')}>Yıldızlar Projesi on GitHub</a>.</li>
   </ul>
   <h3>Coming soon</h3>
-  <p>I wanted to do more. Wanted before applying, not ready, said plainly: lesson 8 (the flashlight); lesson 9 (rust and the spray); the forecast page (designed, not built); score boards with other players; an A/B test (designed, not run); sound and music (with two musician friends).</p>
+  <p>I wanted to do more. Wanted before applying, not ready, said plainly: lesson 8 (the flashlight); lesson 9 (rust and the spray); score boards with other players; an A/B test (designed, not run); sound and music (with two musician friends).</p>
   <p>And after that: the rat goes on Instagram and TikTok. Accounts for the game, run by the rat. Still by invitation: the link comes in a DM. A plan, not started.</p>
+  <p>Service change: three stops closed. Decided 29 Dec, not built yet. The changeable belt: in the game today, being taken out. Belt breaks: in the game today, being taken out. The forecast page: designed, never built. In their place: what you buy in the shop will stay with you.</p>
   <p>Next stop: the Play Store. A planned extension of the line, three stops. A test version: 12 testers, 14 days; Google's rule for new developers. The lab reads it: where new players quit, who comes back. Then the Play Store, open to everyone. A plan, not started.</p>
 
   <p>End of the line. Burak Tan Bilgi. Thank you for riding along.</p>

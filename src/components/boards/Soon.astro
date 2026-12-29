@@ -4,12 +4,13 @@
 // talk of code, say the Instagram and TikTok idea; on a billboard, good to look at). Its first line is Tan's sprayed
 // sentence from the tunnel that led to the old station. The accounts idea is Tan's own (3 Dec): run by the rat, still
 // by invitation, the link by direct message. It is a plan: nothing has been opened or posted.
+// The forecast page stood in the list until 29 Dec: Tan gave it up with the changeable belt (see Cut.astro).
 import Board from '../Board.astro';
 interface Props { at: number; top: number; w: string }
 const { at, top, w } = Astro.props;
 const late = [
-  ['Lesson 8', 'the flashlight'], ['Lesson 9', 'rust and the spray'], ['The forecast page', 'designed, not built'],
-  ['Score boards with other players', ''], ['An A/B test', 'designed, not run'], ['Sound and music', 'with two musician friends'],
+  ['Lesson 8', 'the flashlight'], ['Lesson 9', 'rust and the spray'], ['Score boards with other players', ''],
+  ['An A/B test', 'designed, not run'], ['Sound and music', 'with two musician friends'],
 ];
 ---
 <Board w={w} at={at} top={top} look="pb soon" power={0.9} tint="#FFD79A">

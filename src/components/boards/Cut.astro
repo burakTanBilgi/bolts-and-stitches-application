@@ -1,0 +1,18 @@
+---
+// "Three stops closed": the features given up, as a transit service notice beside the planned extension (Tan, 29 Dec:
+// "if we abandon the changeable belt. if we make what you buy static then we solve many of our problems. well after
+// this no more forecasts or belt breaks of course. We could also write this down as the features we abandoned").
+// The three names are his (set as stop names, without "the"). What stands instead ("what you buy stays with you") is his decision in Claude's words.
+// The state of each is from the game on that day: the belt and its breaks are in the live game (the breaks from
+// lesson 5 on) and are not taken out yet; the forecast page was designed and never built. So the tag says the
+// decision's date and that nothing is built yet. When the game has changed, change the words here.
+import Notice from './Notice.astro';
+interface Props { at: number; top: number; w: string }
+---
+<Notice {...Astro.props} look="cut" tint="#FFE9C8" head="Service change" title="Three stops closed" tag="Decided 29 Dec, not built yet"
+  here={{ name: 'The shop', say: ['What you buy will stay with you.'] }}
+  stops={[
+    { name: 'Changeable belt', say: ['In the game today.', 'Being taken out.'] },
+    { name: 'Belt breaks', say: ['In the game today.', 'Being taken out.'] },
+    { name: 'Forecast page', say: ['Designed.', 'Never built.'] },
+  ]} />

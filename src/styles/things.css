@@ -240,12 +240,6 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .diagram .red{fill:var(--accent,var(--red))}
 .diagram figcaption{margin-top:1.4cqh;font:400 4.6cqh/1.1 Tag,var(--font);color:var(--accent,var(--red));letter-spacing:.03em;--edge:#FFF7E2;--o:.09em;text-shadow:calc(var(--o) * 1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * 0.00) calc(var(--o) * 1.00) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * 0.92) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * 0.71) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * 0.38) 0 var(--edge),calc(var(--o) * -1.00) calc(var(--o) * 0.00) 0 var(--edge),calc(var(--o) * -0.92) calc(var(--o) * -0.38) 0 var(--edge),calc(var(--o) * -0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * -0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * -0.00) calc(var(--o) * -1.00) 0 var(--edge),calc(var(--o) * 0.38) calc(var(--o) * -0.92) 0 var(--edge),calc(var(--o) * 0.71) calc(var(--o) * -0.71) 0 var(--edge),calc(var(--o) * 0.92) calc(var(--o) * -0.38) 0 var(--edge)}
 
-/* ---------- lines of code on a screen ---------- */
-.scr.code{cursor:default;display:flex;flex-direction:column;justify-content:center;gap:1.6cqh;padding:3cqh 2.2cqh;background:#0B1020}
-.scr.code h4{margin:0;font:800 var(--t-m)/1.15 var(--font);color:#fff}
-.scr.code p{margin:0;font:500 var(--t-s)/1.3 var(--font);color:#C6CFE4}
-.scr.code pre b{color:var(--yellow);font-weight:400}
-.scr.code pre i{color:#7C89A8;font-style:normal}
 
 /* ---------- the cap mug, playable (public/js/capmug.js): a board with the toy on it ---------- */
 /* The toy is made in px (494 x about 300). It is scaled with the window: --ghn is the window's height as a plain number (ride.ts). */
@@ -618,25 +612,35 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .pb.soon .phone{position:absolute;right:1.8cqw;bottom:1.6cqw;width:10.6cqw;height:19cqw;border-radius:1.6cqw;background:#12162C;border:.55cqw solid #1B1408;rotate:7deg;box-shadow:inset 0 0 0 .35cqw #2A3160}
 .pb.soon .then img{position:absolute;right:-2.4cqw;bottom:3.4cqw;width:16.5cqw;height:auto;rotate:7deg;filter:drop-shadow(-.4cqw .6cqw 0 rgba(0,0,0,.4))}
 
-/* the planned extension (boards/Next.astro): a transit notice in the line's own colour. Built line solid, planned line dashed. */
-.pb.ext{--ground:#2C2168;--type:#F6EBD2;--grain:.22}
+/* transit notices about the line itself (boards/Notice.astro): the planned extension (ext) and the closed stops (cut).
+   One layout; each look brings its colours: --tn-line the line and rings, --tn-soft small words, --tn-mark the tag.
+   (Own names: --line is the board frame's.) */
+.pb.tn .head{position:absolute;left:3.6cqw;top:3.2cqw;display:flex;align-items:center;gap:1.3cqw;font:700 2.7cqw/1 var(--font);color:var(--tn-soft)}
+.pb.tn .head b{display:grid;place-items:center;width:4.2cqw;height:4.2cqw;border-radius:50%;background:var(--type);color:var(--ground);font:900 2.8cqw/1 var(--font)}   /* the line's number, as on the trains */
+.pb.tn h3{position:absolute;left:3.5cqw;top:8.8cqw;font:900 6.9cqw/.92 var(--font);letter-spacing:-.032em;color:var(--type);white-space:nowrap}
+.pb.tn .plan{position:absolute;right:3.4cqw;top:3.1cqw;padding:.8cqw 1.4cqw .85cqw;border-radius:.5cqw;background:var(--tn-mark);color:var(--tn-mark-ink);font:800 2.5cqw/1 var(--font);rotate:2.5deg;white-space:nowrap;box-shadow:.3cqw .4cqw 0 rgba(0,0,0,.4)}
+.pb.tn .way{position:absolute;left:0;top:17.6cqw;width:100cqw;height:8cqw}
+.pb.tn .way path{fill:none;stroke:var(--tn-line);stroke-width:15}
+.pb.tn .way circle{fill:var(--ground);stroke:var(--tn-line);stroke-width:7}
+.pb.tn .way .at{fill:#FFD23C}                                                   /* where the train is today, in the route map's yellow */
+.pb.tn .stops{position:absolute;left:0;right:0;top:27.2cqw;margin:0;padding:0;list-style:none}
+.pb.tn .stops li{position:absolute;left:calc(var(--x) * 1cqw);top:0;width:26cqw;translate:-50% 0;text-align:center;font:800 3.05cqw/1.05 var(--font);letter-spacing:-.012em}
+.pb.tn .stops li::before{display:none}
+.pb.tn .stops li b{white-space:nowrap}
+.pb.tn .stops li small{display:block;margin-top:.6cqw;font:500 2.4cqw/1.2 var(--font);letter-spacing:0;color:var(--tn-soft)}
+.pb.tn .stops li small span{display:block;text-wrap:balance}
+.pb.tn .stops li.here{width:19cqw;left:3.6cqw;translate:none;text-align:left}
+/* planned: the line's own purple; built line solid, planned line dashed, planned stops dotted */
+.pb.ext{--ground:#2C2168;--type:#F6EBD2;--grain:.22;--tn-line:#F6EBD2;--tn-soft:#DCD2F4;--tn-mark:#FFD23C;--tn-mark-ink:#1B1408}
 .pb.ext .face{background:radial-gradient(80% 120% at 100% 100%,#4A36A6,transparent 62%),#2C2168}
-.pb.ext .head{position:absolute;left:3.6cqw;top:3.2cqw;display:flex;align-items:center;gap:1.3cqw;font:700 2.7cqw/1 var(--font);color:#D9CCFF}
-.pb.ext .head b{display:grid;place-items:center;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#F6EBD2;color:#2C2168;font:900 2.8cqw/1 var(--font)}   /* the line's number, as on the trains */
-.pb.ext h3{position:absolute;left:3.5cqw;top:8.8cqw;font:900 6.9cqw/.92 var(--font);letter-spacing:-.032em;color:#F6EBD2;white-space:nowrap}
-.pb.ext .plan{position:absolute;right:3.4cqw;top:3.1cqw;padding:.8cqw 1.4cqw .85cqw;border-radius:.5cqw;background:#FFD23C;color:#1B1408;font:800 2.5cqw/1 var(--font);rotate:2.5deg;white-space:nowrap;box-shadow:.3cqw .4cqw 0 rgba(0,0,0,.4)}
-.pb.ext .way{position:absolute;left:0;top:17.6cqw;width:100cqw;height:8cqw}
-.pb.ext .way path{fill:none;stroke:#F6EBD2;stroke-width:15}
 .pb.ext .way .will{stroke-dasharray:27 18}
-.pb.ext .way circle{fill:#2C2168;stroke:#F6EBD2;stroke-width:7}
-.pb.ext .way .at{fill:#FFD23C}                                                  /* where the train is today, in the route map's yellow */
 .pb.ext .way .stop{stroke-dasharray:10.5 7.2}
 .pb.ext .way .goal{fill:#FFD23C;stroke:none}
-.pb.ext .stops{position:absolute;left:0;right:0;top:27.2cqw;margin:0;padding:0;list-style:none}
-.pb.ext .stops li{position:absolute;left:calc(var(--x) * 1cqw);top:0;width:26cqw;translate:-50% 0;text-align:center;font:800 3.05cqw/1.05 var(--font);letter-spacing:-.012em}
-.pb.ext .stops li b{white-space:nowrap}
-.pb.ext .stops li::before{display:none}
-.pb.ext .stops li small{display:block;margin-top:.6cqw;font:500 2.4cqw/1.2 var(--font);letter-spacing:0;color:#DCD2F4}
-.pb.ext .stops li small span{display:block;text-wrap:balance}
-.pb.ext .stops li.here{width:19cqw;left:3.6cqw;translate:none;text-align:left;color:#D9CCFF}
+.pb.ext .stops li.here{color:#D9CCFF}
 .pb.ext .stops li.here small{color:#B9AEDE}
+/* closed: a printed service notice on cream paper; the line past the standing stop greyed, the stops crossed in red, their names struck */
+.pb.cut{--ground:#EDE4CF;--type:#1F2230;--grain:.26;--tn-line:#1F2230;--tn-soft:#55586A;--tn-mark:#D94545;--tn-mark-ink:#FFF6E8}
+.pb.cut .way .will{stroke:#BDB29C}
+.pb.cut .way .shut circle{stroke:#D94545}
+.pb.cut .way .shut path{stroke:#D94545;stroke-width:6.5;stroke-linecap:round}
+.pb.cut .stops li:not(.here) b{text-decoration:line-through;text-decoration-color:rgba(217,69,69,.9);text-decoration-thickness:.2cqw}
