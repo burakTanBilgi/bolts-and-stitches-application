@@ -6,16 +6,19 @@
 // The four are his (set as stop names, without "the"). What stands instead ("what you buy will stay with you for
 // good") is his decision in Claude's words. The state of each is from the game on that day: the belt, its breaks
 // (from lesson 5 on) and tool wear are in the live game and are not taken out yet; the forecast page was designed
-// and never built. So the tag says the decision's date and that nothing is built yet. When the game has changed,
+// and never built. So the tag said the decision's date and that nothing was built yet. When the game has changed,
 // change the words here.
+// Changed 29 Dec, late: v0.43.0 went live that evening on Tan's word. The belt, its breaks and tool wear are switched
+// off in the live game (one switch; their code is not deleted yet). So: "Decided and closed on 29 Dec", and each of
+// the three "Was in the game. Closed 29 Dec."
 import Notice from './Notice.astro';
 interface Props { at: number; top: number; w: string }
 ---
-<Notice {...Astro.props} look="cut" tint="#FFE9C8" head="Service change" title="Four stops closed" tag="Decided 29 Dec, not built yet"
-  here={{ name: 'The shop', say: ['What you buy will stay with you for good.'] }}
+<Notice {...Astro.props} look="cut" tint="#FFE9C8" head="Service change" title="Four stops closed" tag="Decided and closed on 29 Dec"
+  here={{ name: 'The shop', say: ['What you buy stays with you for good.'] }}
   stops={[
-    { name: ['Changeable', 'belt'], say: ['In the game.', 'Being taken out.'] },
-    { name: ['Belt', 'breaks'], say: ['In the game.', 'Being taken out.'] },
-    { name: ['Tool', 'wear'], say: ['In the game.', 'Being taken out.'] },
+    { name: ['Changeable', 'belt'], say: ['Was in the game.', 'Closed 29 Dec.'] },
+    { name: ['Belt', 'breaks'], say: ['Was in the game.', 'Closed 29 Dec.'] },
+    { name: ['Tool', 'wear'], say: ['Was in the game.', 'Closed 29 Dec.'] },
     { name: ['Forecast', 'page'], say: ['Designed.', 'Never built.'] },
   ]} />
