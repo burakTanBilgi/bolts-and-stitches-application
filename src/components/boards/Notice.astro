@@ -1,34 +1,36 @@
 ---
 // A transit notice about the line itself: a head with the line's number, a title, a tag, and the line drawn with one
-// stop that stands (here) and three more after it. The three are either planned (the line dashed, the stops dotted)
-// or closed (the line greyed, the stops crossed, their names struck through). Used by Next.astro and Cut.astro, which
+// stop that stands (here) and three or four more after it. Those are either planned (the line dashed, the stops
+// dotted, the last one the goal) or closed (the line greyed, the stops crossed, their names struck through). Used by Next.astro and Cut.astro, which
 // hold the words. look: 'ext' (planned) or 'cut' (closed); the colours are in things.css.
 import Board from '../Board.astro';
-export interface Stop { name: string; say: string[] }   // say: one sentence to a line
-interface Props { at: number; top: number; w: string; look: 'ext' | 'cut'; tint: string; head: string; title: string; tag: string; here: Stop; stops: [Stop, Stop, Stop] }
+export interface Stop { name: string | string[]; say: string[] }   // name: its lines when it is set on more than one; say: one sentence to a line
+interface Props { at: number; top: number; w: string; look: 'ext' | 'cut'; tint: string; head: string; title: string; tag: string; here: Stop; stops: Stop[] }
 const { at, top, w, look, tint, head, title, tag, here, stops } = Astro.props;
 // where the stops stand along the board: the drawing in thousandths of its width, the words in hundredths
-const X = [355, 610, 865];
+const X = stops.length === 4 ? [330, 510, 690, 870] : [355, 610, 865];
+const end = X[X.length - 1];
+const lines = (n: string | string[]) => (Array.isArray(n) ? n : [n]);
 ---
-<Board w={w} at={at} top={top} look={`pb tn ${look}`} power={0.9} tint={tint}>
+<Board w={w} at={at} top={top} look={`pb tn ${look}${stops.length === 4 ? ' n4' : ''}`} power={0.9} tint={tint}>
   <div class="in">
     <p class="head"><b>3</b>{head}</p>
     <h3>{title}</h3>
     <p class="plan">{tag}</p>
     <svg class="way" viewBox="0 0 1000 80" aria-hidden="true">
       <path class="is" d="M-20 40H110" />
-      <path class="will" d="M110 40H865" />
+      <path class="will" d={`M110 40H${end}`} />
       <circle class="at" cx="110" cy="40" r="19" />
       {look === 'ext'
         ? <Fragment>
-            <circle class="stop" cx={X[0]} cy="40" r="18" /><circle class="stop" cx={X[1]} cy="40" r="18" />
-            <circle class="stop" cx={X[2]} cy="40" r="26" /><circle class="goal" cx={X[2]} cy="40" r="11" />
+            {X.slice(0, -1).map(x => <circle class="stop" cx={x} cy="40" r="18" />)}
+            <circle class="stop" cx={end} cy="40" r="26" /><circle class="goal" cx={end} cy="40" r="11" />
           </Fragment>
         : X.map(x => <g class="shut" transform={`translate(${x} 40)`}><circle r="19" /><path d="M-8 -8L8 8M8 -8L-8 8" /></g>)}
     </svg>
     <ol class="stops">
-      <li class="here" style="--x:11"><b>{here.name}</b><small>{here.say.map(t => <span>{t} </span>)}</small></li>
-      {stops.map((s, i) => <li style={`--x:${X[i] / 10}`}><b>{s.name}</b><small>{s.say.map(t => <span>{t} </span>)}</small></li>)}
+      <li class="here" style="--x:11"><b>{lines(here.name).join(' ')}</b><small>{here.say.map(t => <span>{t} </span>)}</small></li>
+      {stops.map((s, i) => <li style={`--x:${X[i] / 10}`}><b>{lines(s.name).map((l, k) => <Fragment>{k > 0 && <br />}{l}{k < lines(s.name).length - 1 && ' '}</Fragment>)}</b><small>{s.say.map(t => <span>{t} </span>)}</small></li>)}
     </ol>
   </div>
 </Board>

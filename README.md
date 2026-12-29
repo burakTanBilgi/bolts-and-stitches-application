@@ -25,7 +25,7 @@ logo belong to their owners; they are shown only to say who the page is written 
 | Tunnel | Earlier work as three advertisements (two internships, one team project), a game jam, and the university courses |
 | Station 2 | The lab on two billboards: what the game writes down and what it does not; what was changed in the game from that data |
 | Tunnel | The summers: a windsurf instructor |
-| Station 3 | Other projects, each on an advertisement in its own look, with links to the public ones; then "coming soon": what is not done yet, and what comes next; then two transit notices about the line itself: three stops closed (features given up) and a planned extension (a test version, the lab reading it, the Play Store) |
+| Station 3 | Other projects, each on an advertisement in its own look, with links to the public ones; then "coming soon": what is not done yet, and what comes next; then two transit notices about the line itself: four stops closed (features given up) and a planned extension (a test version, the lab reading it, the Play Store) |
 | Tunnel | End of the line |
 
 The same content is in the page once more as plain text in reading order (`src/components/Plain.astro`). It is hidden

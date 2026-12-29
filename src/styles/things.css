@@ -630,6 +630,12 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .pb.tn .stops li small{display:block;margin-top:.6cqw;font:500 2.4cqw/1.2 var(--font);letter-spacing:0;color:var(--tn-soft)}
 .pb.tn .stops li small span{display:block;text-wrap:balance}
 .pb.tn .stops li.here{width:19cqw;left:3.6cqw;translate:none;text-align:left}
+/* four stops after the standing one: narrower columns, the names on two lines */
+.pb.tn.n4 .stops li{width:18cqw}
+.pb.tn.n4 .stops li b{white-space:normal}
+.pb.tn.n4 .stops li.here{width:17cqw}
+.pb.tn.n4 .stops li:not(.here) small{font-size:2.2cqw}
+.pb.tn.n4 .stops li:not(.here) small span{white-space:nowrap}
 /* planned: the line's own purple; built line solid, planned line dashed, planned stops dotted */
 .pb.ext{--ground:#2C2168;--type:#F6EBD2;--grain:.22;--tn-line:#F6EBD2;--tn-soft:#DCD2F4;--tn-mark:#FFD23C;--tn-mark-ink:#1B1408}
 .pb.ext .face{background:radial-gradient(80% 120% at 100% 100%,#4A36A6,transparent 62%),#2C2168}
