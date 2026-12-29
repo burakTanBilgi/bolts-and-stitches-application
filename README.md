@@ -1,6 +1,7 @@
 # Application page
 
-Burak Tan Bilgi's application page for the Product Specialist role at Dream Games.
+Burak Tan Bilgi's application page for a Product Specialist role. It is one page for every studio it is sent to: the
+address says which studio it greets and whose job post it answers (see "One page per studio").
 
 The page is a ride in a metro car, seen flat from the side. The window is the screen: tunnels are dark, stations are
 lit, and every piece of text is a thing that could really be there (a billboard, a sticker, graffiti, a departures
@@ -11,20 +12,20 @@ car's ceiling off, and the map with it. So the street advises full screen first,
 
 Live: https://bolts-and-stitches-application.malpractice.workers.dev
 
-This is a personal page. It is not made or endorsed by Dream Games. The Dream Games and VC Ally logos belong to their
-owners; they are shown only to say who the page is written to and who gave an award.
+This is a personal page. It is not made or endorsed by any studio it is written to. The studios' logos and the VC Ally
+logo belong to their owners; they are shown only to say who the page is written to and who gave an award.
 
 ## What is on the line
 
 | Stretch | What it shows |
 | --- | --- |
 | Street | A greeting, then a manhole down into the metro |
-| Tunnel | The job post's four requirements on one billboard; each gets its tick further on, where the ride shows it |
-| Station 1 | The game made for this application, Bolts & Stitches: what is in it today, its concept art, how the code is laid out, who built it and by which rules, the cap mug to try, generated patients and test bots, hardware, privacy notices |
+| Tunnel | The job post's requirements on one billboard; each gets its tick further on, where the ride shows it |
+| Station 1 | The game, Bolts & Stitches: what is in it today, its concept art, how the code is laid out, who built it and by which rules, the cap mug to try, generated patients and test bots, hardware, privacy notices |
 | Tunnel | Earlier work as three advertisements (two internships, one team project), a game jam, and the university courses |
 | Station 2 | The lab on two billboards: what the game writes down and what it does not; what was changed in the game from that data |
 | Tunnel | The summers: a windsurf instructor |
-| Station 3 | Other projects, each on an advertisement in its own look, with links to the public ones; then "coming soon": what is not done yet, and what comes next |
+| Station 3 | Other projects, each on an advertisement in its own look, with links to the public ones; then "coming soon": what is not done yet, and what comes next; then a transit notice for a planned extension of the line: a test version, the lab reading it, the Play Store |
 | Tunnel | End of the line |
 
 The same content is in the page once more as plain text in reading order (`src/components/Plain.astro`). It is hidden
@@ -38,7 +39,8 @@ npm run dev      # http://localhost:4321
 npm run build    # static files in dist/
 ```
 
-Node 22. The site is static: Astro builds one HTML page, Cloudflare serves the files. There is no server code.
+Node 22. The site is static: Astro builds one HTML page for each studio, Cloudflare serves the files. There is no
+server code.
 
 Useful addresses while working: `?still` turns off the glide and the lamp's flicker, `#x=12.5` jumps to a place on the
 line (in window widths), `#caps` jumps to a spot by its id.
@@ -47,8 +49,9 @@ line (in window widths), `#caps` jumps to a spot by its id.
 
 ```
 src/
-  pages/index.astro        the page: the street, the car, and the list of sections that is the line
+  pages/index.astro        the page at /, and [studio].astro: the same page at /slug/ for every other studio
   components/
+    Page.astro             the page: the street, the car, and the list of sections that is the line
     Car.astro              the car drawing, its window, the passengers
     Station.astro          a lit stretch: tiled wall, platform, the other track
     Tunnel.astro           a dark stretch: the tunnel wall
@@ -60,7 +63,8 @@ src/
     boards/                billboards with a look of their own (the requirements, the game, the team, the lab's two, ...), one file each
     works/                 the seven project advertisements at station 3, one file each
   content/                 facts.ts: every number and list the page shows, with where it comes from; concepts.ts: the concept
-                           pictures on a screen, each tagged used, used but changed later, or not used; notices.ts: the privacy notices in the ad box
+                           pictures on a screen, each tagged used, used but changed later, or not used; notices.ts: the privacy notices in the ad box;
+                           studios.json and studios.ts: who the page is written to, and what changes with the studio
   scripts/
     ride.ts                scroll -> where the train is; the spring that makes it glide
     light.ts               the car's lamp and the light map (canvas) that darkens tunnels and lets lamps and screens glow
@@ -80,6 +84,8 @@ tools/
   train.mjs                watches the other train through its whole cycle from many places in every station: it must
                            never be seen standing away from its stop, or jumping
   weight.mjs               adds up what a visit downloads: on landing, and by the end of the whole ride
+  studios.mjs              reads the built pages: each studio's page has its own logo and its own job post's lines, and
+                           names no other studio (no browser)
   serve.mjs                the small web server these tools use: one folder, to this machine only
 ```
 
@@ -93,13 +99,28 @@ its things line up as designed.
 A thing is placed by two numbers: `--at`, its left edge in hundredths of the window's width from the spot's middle,
 and `--top`. The rule is in `styles/line.css`.
 
-To add to the ride: write a component in `components/line/`, add it to the list in `pages/index.astro`.
+To add to the ride: write a component in `components/line/`, add it to the list in `components/Page.astro`.
 
 Only what is near is there. Every section and spot starts switched off: not laid out, and nothing of it fetched. The
 ride (`scripts/ride.ts`) switches a spot on about one and a third window widths before it can be seen, and off again
 behind the train. Pictures, films and videos inside a spot carry their address in `data-src` and are fetched at that
 moment. On landing the page fetches 23 files, 2.0 MB; the whole ride fetches 15 MB, nearly half of it the game's
 opening film (`node tools/weight.mjs`, 1440 x 900, sizes on disk, 28 December).
+
+### One page per studio
+
+The studios are a list in `content/studios.json`: the address (`/` for the first, `/slug/` for the others), the name
+and the role, the studio's own logo, and the requirement lines of its job post in the post's own words. Each line
+says at which places of the ride it is shown as proven (the game's station, the team project, the lab, the summers
+of teaching). From that the page takes the greeting on the street, the fine print, the requirements billboard, the
+stickers along the ride and their count, and what it says about itself to programs. Nothing else changes: the ride is
+the same for everyone. A page never names another studio; `tools/studios.mjs` checks that.
+
+To add a studio: add an entry and its logo file, build, run `node tools/studios.mjs`.
+
+A studio's page lives one folder down, so every address on the page starts at the site's root (`/img/...`, never
+`img/...`). A toy that brings its own script gets `data-base="/"` for the pictures it loads. `tools/studios.mjs`
+checks this too.
 
 ### Light
 
@@ -149,7 +170,9 @@ Playfair Display on the project advertisements. All are under the SIL Open Font 
 
 ```sh
 npm run build
-node tools/check.mjs              # 37 checks in headless Chromium at 1440 x 900; W and H change the window
+node tools/studios.mjs            # every studio's page against content/studios.json (reads the files, no browser)
+node tools/check.mjs              # 37 checks in headless Chromium at 1440 x 900; W and H change the window,
+                                  # PAGE the studio's page (PAGE=/paxie/); shots, firefox and weight take PAGE too
 node tools/shots.mjs name 2.5 7   # stills of places on the line, into .shots/
 node tools/firefox.mjs name 2.5 7 # the same in Firefox; prints script errors
 node tools/weight.mjs             # what a visit downloads, on landing and over the whole ride

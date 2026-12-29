@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "",
+    "name": "Dream Games",
+    "role": "Product Specialist",
+    "first": true,
+    "logo": { "src": "/img/dreamgames.webp", "w": 640, "h": 170 },
+    "asked": [
+      { "line": "Passion for games and game development", "at": ["game"] },
+      { "line": "Appreciation and understanding of teamwork", "at": ["team"] },
+      { "line": "Strong analytical skills to make data-driven decisions", "at": ["lab"] },
+      { "line": "Excellent communication skills", "at": ["people"] }
+    ]
+  },
+  {
+    "slug": "paxie",
+    "name": "Paxie Games",
+    "role": "Product Specialist",
+    "post": "https://paxiegames.com/product-specialist/",
+    "logo": { "src": "/img/studios/paxie.png", "w": 528, "h": 216, "ground": "#CE3838", "em": 1.5 },
+    "asked": [
+      { "line": "Strong analytical skills to make data-driven decisions", "at": ["lab"] },
+      { "line": "Excellent communication and collaboration skills,", "more": "with the ability to work effectively across cross-functional teams", "at": ["team", "people"] },
+      { "line": "Passion for mobile gaming and game development", "at": ["game"] }
+    ]
+  }
+]

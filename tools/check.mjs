@@ -1,7 +1,8 @@
 // check.mjs: opens the built page (dist/) in headless Chromium as a visitor would (with glide and motion) and tries it:
 // rides the whole line by scroll and by the arrow keys, clicks what can be clicked, looks at a small window. Prints one line for each check, PASS or FAIL
 // with what it saw, and leaves with code 1 if anything failed. Run `npm run build` first.
-//   node tools/check.mjs            W, H in the environment set the window (default 1440 x 900)
+//   node tools/check.mjs            W, H in the environment set the window (default 1440 x 900);
+//                                   PAGE the studio's page to try (default /, e.g. PAGE=/paxie/)
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,6 +10,7 @@ import { serve } from './serve.mjs';
 
 const W = +process.env.W || 1440, H = +process.env.H || 900, PORT = 4398, CDP = 9345;
 const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist'), out = join(root, '.shots');
+const PAGE = process.env.PAGE || '/';                        // which studio's page: / or /paxie/ (src/content/studios.json)
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 mkdirSync(out, { recursive: true });
@@ -70,7 +72,7 @@ try {
   });
   await send('Page.enable'); await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
-  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}${PAGE}` });
   await sleep(3000);
 
   // 1. the page starts dark on the street
@@ -319,7 +321,7 @@ try {
 
   // 8. a small window gets the note, not a broken ride
   await send('Emulation.setDeviceMetricsOverride', { width: 420, height: 860, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}${PAGE}` });
   await sleep(2500);
   const small = JSON.parse(await run(`JSON.stringify({note:getComputedStyle(document.querySelector('.small')).display,ride:Math.round(document.getElementById('ride').getBoundingClientRect().height),text:document.querySelector('.small').innerText.trim().slice(0,44)})`));
   say(small.note !== 'none' && small.ride === 0, 'a phone-sized window shows the note and folds the ride away', `note ${small.note}, ride ${small.ride} px high: "${small.text}"`);

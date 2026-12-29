@@ -51,7 +51,7 @@ try {
 
   await send('Page.enable'); await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
-  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}${process.env.PAGE || '/'}` });
   await sleep(6000);
   const landing = new Map(asked);
   console.log(`window ${W} x ${H}`);

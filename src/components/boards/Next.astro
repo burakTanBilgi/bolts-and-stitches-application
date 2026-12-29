@@ -1,0 +1,38 @@
+---
+// "Next stop: the Play Store": what comes after the application, as a transit notice for a planned extension of the
+// line (Tan, 29 Dec: finish the game, put it on the Play Store, make a test version, tell people to play it, gather
+// what is learned; "add this in our style to the cover letter"). The line that is built is drawn solid and ends at
+// this station; the planned part is dashed, with its three stops in order. The test's size and length are Google's
+// rule for a new personal developer account (a closed test, at least 12 testers, 14 days in a row). What the lab
+// reads is Claude's short wording of "gather info". It is a plan: nothing of it has started, and the board says so.
+import Board from '../Board.astro';
+interface Props { at: number; top: number; w: string }
+const { at, top, w } = Astro.props;
+// x: where a stop stands along the board, in hundredths of its width (the drawing below uses the same places)
+// say: one sentence to a line
+const built = { x: 11, name: 'Other Work', say: ['The line ends here today.'] };
+const planned = [
+  { x: 35.5, name: 'Test version', say: ['12 testers, 14 days.', "Google's rule for new developers."] },
+  { x: 61, name: 'The lab reads it', say: ['Where new players quit.', 'Who comes back.'] },
+  { x: 86.5, name: 'Play Store', say: ['Open to everyone.'] },
+];
+---
+<Board w={w} at={at} top={top} look="pb ext" power={0.9} tint="#E9DCFF">
+  <div class="in">
+    <p class="head"><b>3</b>Planned extension</p>
+    <h3>Next stop: the Play Store</h3>
+    <p class="plan">A plan, not started</p>
+    <svg class="way" viewBox="0 0 1000 80" aria-hidden="true">
+      <path class="is" d="M-20 40H110" />
+      <path class="will" d="M110 40H865" />
+      <circle class="at" cx="110" cy="40" r="19" />
+      <circle class="stop" cx="355" cy="40" r="18" />
+      <circle class="stop" cx="610" cy="40" r="18" />
+      <circle class="stop end" cx="865" cy="40" r="26" /><circle class="goal" cx="865" cy="40" r="11" />
+    </svg>
+    <ol class="stops">
+      <li class="here" style={`--x:${built.x}`}><b>{built.name}</b><small>{built.say.map(t => <span>{t} </span>)}</small></li>
+      {planned.map(s => <li style={`--x:${s.x}`}><b>{s.name}</b><small>{s.say.map(t => <span>{t} </span>)}</small></li>)}
+    </ol>
+  </div>
+</Board>

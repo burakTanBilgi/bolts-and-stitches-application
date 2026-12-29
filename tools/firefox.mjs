@@ -45,7 +45,7 @@ try {
   const context = (await send('browsingContext.getTree')).contexts[0].context;
   const run = async js => (await send('script.evaluate', { expression: js, target: { context }, awaitPromise: true })).result.value;
   await send('browsingContext.setViewport', { context, viewport: { width: W, height: H } });
-  await send('browsingContext.navigate', { context, url: `http://127.0.0.1:${PORT}/?still`, wait: 'complete' });
+  await send('browsingContext.navigate', { context, url: `http://127.0.0.1:${PORT}${process.env.PAGE || '/'}?still`, wait: 'complete' });
   await sleep(3000);
   console.log('Firefox ' + await run('navigator.userAgent.split("Firefox/")[1]') + ', window ' + await run('innerWidth+" x "+innerHeight'));
   let n = 0;

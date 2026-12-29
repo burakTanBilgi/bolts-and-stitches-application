@@ -67,6 +67,9 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .ticket .say{grid-row:1;align-self:center;min-width:0}
 .ticket small{display:inline-block;padding:.3cqh 1cqh .4cqh;border:max(1px,.3cqh) solid rgba(246,234,208,.75);font:italic 600 max(calc(9.5 * var(--u)),2.3cqh)/1.1 var(--font);color:var(--pap)}
 .ticket p{margin:1cqh 0 0;font:900 max(calc(12.5 * var(--u)),3.5cqh)/1.06 var(--font);letter-spacing:-.012em;text-wrap:balance;color:var(--pap)}
+/* a long line of a job post: the sticker is wider, and the rest of the line is set smaller under its first part */
+.ticket.long{width:76cqh}
+.ticket p span{display:block;margin-top:.6cqh;font-weight:600;font-size:.72em;line-height:1.16;letter-spacing:0}
 .ticket .pips{grid-column:1 / -1;grid-row:2;display:flex;align-items:center;gap:1cqh}
 .ticket .pips i{flex:none;width:2.1cqh;height:2.1cqh;border-radius:50%;border:max(1.5px,.4cqh) solid var(--acc);box-sizing:border-box}
 .ticket .pips i.on{background:var(--acc)}
@@ -471,6 +474,9 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .pb.asked .lines{position:absolute;left:4.2cqw;right:4.2cqw;top:16.6cqw;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.3cqw 2.2cqw}
 .pb.asked .lines li{display:grid;grid-template-columns:7cqw minmax(0,1fr);align-items:center;gap:1.7cqw;height:7cqw;padding:0;margin:0;border:.2cqw solid rgba(246,234,208,.5)}
 .pb.asked .lines li::before{display:none}
+.pb.asked .lines{grid-auto-flow:dense}                                  /* short lines pair up around a long one */
+.pb.asked .lines li.wide{grid-column:1 / -1}
+.pb.asked .lines b span{display:block;margin-top:.25cqw;font-weight:600;font-size:.8em;letter-spacing:0;opacity:.92}   /* the rest of a long line */
 .pb.asked .box{position:relative;align-self:stretch;border-right:.2cqw solid rgba(246,234,208,.5);background:var(--acc);clip-path:polygon(0 30%,34% 12%,46% 26%,100% 0,100% 100%,0 100%)}
 .pb.asked .box svg{position:absolute;z-index:1;left:8%;top:6%;width:84%;height:84%;overflow:visible;fill:none;stroke:var(--ground);stroke-width:9;stroke-dasharray:1 15;stroke-linecap:round}   /* where the tick will be: dotted, not yet made */
 .pb.asked .box::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--ground) 0 44%,transparent 47%) 0 0/.62cqw .62cqw;opacity:.5;      /* print dots, coarser towards the lower left */
@@ -611,3 +617,26 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .pb.soon .then .plan{position:absolute;z-index:2;left:2.2cqw;bottom:1.8cqw;width:auto;padding:.6cqw 1.1cqw .65cqw;border-radius:.5cqw;background:#1B1408;color:#FFD79A;font:800 2.1cqw/1 var(--font);rotate:-3deg;white-space:nowrap}
 .pb.soon .phone{position:absolute;right:1.8cqw;bottom:1.6cqw;width:10.6cqw;height:19cqw;border-radius:1.6cqw;background:#12162C;border:.55cqw solid #1B1408;rotate:7deg;box-shadow:inset 0 0 0 .35cqw #2A3160}
 .pb.soon .then img{position:absolute;right:-2.4cqw;bottom:3.4cqw;width:16.5cqw;height:auto;rotate:7deg;filter:drop-shadow(-.4cqw .6cqw 0 rgba(0,0,0,.4))}
+
+/* the planned extension (boards/Next.astro): a transit notice in the line's own colour. Built line solid, planned line dashed. */
+.pb.ext{--ground:#2C2168;--type:#F6EBD2;--grain:.22}
+.pb.ext .face{background:radial-gradient(80% 120% at 100% 100%,#4A36A6,transparent 62%),#2C2168}
+.pb.ext .head{position:absolute;left:3.6cqw;top:3.2cqw;display:flex;align-items:center;gap:1.3cqw;font:700 2.7cqw/1 var(--font);color:#D9CCFF}
+.pb.ext .head b{display:grid;place-items:center;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#F6EBD2;color:#2C2168;font:900 2.8cqw/1 var(--font)}   /* the line's number, as on the trains */
+.pb.ext h3{position:absolute;left:3.5cqw;top:8.8cqw;font:900 6.9cqw/.92 var(--font);letter-spacing:-.032em;color:#F6EBD2;white-space:nowrap}
+.pb.ext .plan{position:absolute;right:3.4cqw;top:3.1cqw;padding:.8cqw 1.4cqw .85cqw;border-radius:.5cqw;background:#FFD23C;color:#1B1408;font:800 2.5cqw/1 var(--font);rotate:2.5deg;white-space:nowrap;box-shadow:.3cqw .4cqw 0 rgba(0,0,0,.4)}
+.pb.ext .way{position:absolute;left:0;top:17.6cqw;width:100cqw;height:8cqw}
+.pb.ext .way path{fill:none;stroke:#F6EBD2;stroke-width:15}
+.pb.ext .way .will{stroke-dasharray:27 18}
+.pb.ext .way circle{fill:#2C2168;stroke:#F6EBD2;stroke-width:7}
+.pb.ext .way .at{fill:#FFD23C}                                                  /* where the train is today, in the route map's yellow */
+.pb.ext .way .stop{stroke-dasharray:10.5 7.2}
+.pb.ext .way .goal{fill:#FFD23C;stroke:none}
+.pb.ext .stops{position:absolute;left:0;right:0;top:27.2cqw;margin:0;padding:0;list-style:none}
+.pb.ext .stops li{position:absolute;left:calc(var(--x) * 1cqw);top:0;width:26cqw;translate:-50% 0;text-align:center;font:800 3.05cqw/1.05 var(--font);letter-spacing:-.012em}
+.pb.ext .stops li b{white-space:nowrap}
+.pb.ext .stops li::before{display:none}
+.pb.ext .stops li small{display:block;margin-top:.6cqw;font:500 2.4cqw/1.2 var(--font);letter-spacing:0;color:#DCD2F4}
+.pb.ext .stops li small span{display:block;text-wrap:balance}
+.pb.ext .stops li.here{width:19cqw;left:3.6cqw;translate:none;text-align:left;color:#D9CCFF}
+.pb.ext .stops li.here small{color:#B9AEDE}

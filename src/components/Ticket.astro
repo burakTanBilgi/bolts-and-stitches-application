@@ -1,23 +1,27 @@
 ---
-// One line of the job post, as a sticker stuck where the page shows its proof. The words are Dream Games' own.
+// One line of the job post, as a sticker stuck where the page shows its proof. The words are the studio's own.
 // It is the same sticker every time (Tan: one format, so it is known the moment it is seen): a dark printed card,
-// one colour, a tick breaking out of its frame, and a row of dots below that counts along the ride
-// (content/facts.ts: asked; the lines shown up to here are filled).
+// one colour, a tick breaking out of its frame, and a row of dots below that counts along the ride.
+// proof: the place on the ride this sticker stands at. Which line it carries depends on who the page is written to
+// (content/studios.ts): the studio's line that is shown at this place. A studio with no line here gets no sticker;
+// a line that was already ticked earlier on the ride is shown again and the dots stay as they are.
 // at, top: only for a sticker that sits on a wall by itself (line.css); there it has a small light of its own,
-// a sticker on a board is lit by the board's lamps.
-import { asked } from '../content/facts';
-interface Props { text: string; tilt?: string; at?: number; top?: number }
-const { text, tilt = '-3deg', at, top } = Astro.props;
-const place = at === undefined ? '' : `;--at:${at};--top:${top ?? 20}`;
-const n = asked.indexOf(text) + 1;
-if (!n) throw new Error(`Ticket: "${text}" is not one of the job post's lines in content/facts.ts`);
+// a sticker on a board is lit by the board's lamps. long: where it sits instead when its line is a long one
+// (the sticker is then wider and taller, and may not fit where a short one does).
+import { studioAt, shownAt, whole, type Proof } from '../content/studios';
+interface Props { proof: Proof; tilt?: string; at?: number; top?: number; long?: { at: number; top: number } }
+const { proof, tilt = '-3deg', at, top, long } = Astro.props;
+const place = (isLong: boolean) => at === undefined ? '' : isLong && long ? `;--at:${long.at};--top:${long.top}` : `;--at:${at};--top:${top ?? 20}`;
+const { lines, count, of } = shownAt(studioAt(Astro.params), proof);
 ---
-<aside class="ticket" style={`--tilt:${tilt}${place}`} aria-label={`The job post asks for: ${text}. Shown here. ${n} of ${asked.length} so far.`}
-  data-light={at === undefined ? undefined : 'glow'} data-power={at === undefined ? undefined : 0.9}>
-  <span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="edge" d="M17 56l22 22L88 16" /><path class="mark" d="M17 56l22 22L88 16" /></svg></span>
-  <div class="say">
-    <small>The job post asks for</small>
-    <p>{text}</p>
-  </div>
-  <span class="pips" aria-hidden="true">{asked.map((_, i) => <i class={i < n ? 'on' : ''}></i>)}<b>{n} of {asked.length}</b></span>
-</aside>
+{lines.map(l => (
+  <aside class:list={['ticket', l.more && 'long']} style={`--tilt:${tilt}${place(!!l.more)}`} aria-label={`The job post asks for: ${whole(l)}. Shown here${l.again ? ' too' : ''}. ${count} of ${of} so far.`}
+    data-light={at === undefined ? undefined : 'glow'} data-power={at === undefined ? undefined : 0.9}>
+    <span class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="edge" d="M17 56l22 22L88 16" /><path class="mark" d="M17 56l22 22L88 16" /></svg></span>
+    <div class="say">
+      <small>The job post asks for</small>
+      <p>{l.line}{l.more && <span> {l.more}</span>}</p>
+    </div>
+    <span class="pips" aria-hidden="true">{Array.from({ length: of }, (_, i) => <i class={i < count ? 'on' : ''}></i>)}<b>{count} of {of}</b></span>
+  </aside>
+))}

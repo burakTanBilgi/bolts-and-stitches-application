@@ -5,6 +5,10 @@
 import Tunnel from '../Tunnel.astro';
 import Spot from '../Spot.astro';
 import Asked from '../boards/Asked.astro';
+import { studioAt } from '../../content/studios';
+// The work was made for the first studio's application (Tan's words on the plate). To another studio the same work
+// is shown for the same role, so the plate says that (Claude's wording, 29 Dec).
+const plate = studioAt(Astro.params).first ? 'What I did for your application' : 'What I did for this role';
 ---
 <Tunnel>
   <Spot span={1.2} />
@@ -14,7 +18,7 @@ import Asked from '../boards/Asked.astro';
   <Spot span={1.4} id="start">
     <Fragment slot="near">
       <figure class="bb one plate" style="--w:58cqw;--at:-29;--top:17" data-light="lamp" data-power="0.95" data-tint="#FFE2B0">
-        <div class="face"><p><i>What I did for your application</i></p></div>
+        <div class="face"><p><i>{plate}</i></p></div>
       </figure>
     </Fragment>
   </Spot>

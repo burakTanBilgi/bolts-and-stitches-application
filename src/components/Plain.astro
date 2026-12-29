@@ -5,25 +5,29 @@
 // and nothing here is addressed to the reader's software.
 // Keep it in step with the sections in components/line/: the numbers come from content/facts.ts, the sentences are
 // repeated here by hand.
-import { lab, courses, asked } from '../content/facts';
+import { lab, courses } from '../content/facts';
+import { studioAt, shownAt, whole, type Proof } from '../content/studios';
 import { concepts } from '../content/concepts';
 const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
+const studio = studioAt(Astro.params);
+// the job post's lines that are shown as proven at one place of the ride (the stickers, in words)
+const proven = (place: Proof) => shownAt(studio, place).lines.map(l => whole(l));
 ---
 <article class="plain" id="plain" aria-label="This page as plain text">
-  <h1>Burak Tan Bilgi: application page for the Product Specialist role at Dream Games</h1>
-  <p>This is a personal page that goes with a job application. It is written to Dream Games. It is not made or endorsed by Dream Games. On screen it is a ride in a metro car: the window shows tunnels and three stations. Scrolling moves the train; the right and down arrow keys go to the next thing, the left and up arrow keys go back. The same content follows as plain text.</p>
-  <p>Hello Dream Games, this is my cover letter.</p>
+  <h1>Burak Tan Bilgi: application page for the {studio.role} role at {studio.name}</h1>
+  <p>This is a personal page that goes with a job application. It is written to {studio.name}. It is not made or endorsed by {studio.name}. On screen it is a ride in a metro car: the window shows tunnels and three stations. Scrolling moves the train; the right and down arrow keys go to the next thing, the left and up arrow keys go back. The same content follows as plain text.</p>
+  <p>Hello {studio.name}, this is my cover letter.</p>
 
   <h2>Your role's requirements</h2>
-  <p>Product Specialist, in the job post's own words:</p>
-  <ul>{asked.map(line => <li>{line}</li>)}</ul>
+  <p>{studio.role}, in the job post's own words:</p>
+  <ul>{studio.asked.map(a => <li>{whole(a)}</li>)}</ul>
   <p>Each one gets its tick where the ride shows it.</p>
 
-  <p>What I did for your application:</p>
+  <p>{studio.first ? 'What I did for your application:' : 'What I did for this role:'}</p>
 
   <h2>Station 1: the game, Bolts &amp; Stitches</h2>
   <p>Bolts &amp; Stitches: a phone game where you repair robots. I made it to see that I could and also practice how to use the data I gather from it.</p>
-  <p>The job post asks for: {asked[0]}. Shown at this station.</p>
+  {proven('game').map(l => <p>The job post asks for: {l}. Shown at this station.</p>)}
   <h3>In the game today</h3>
   <ul>
     <li>A solid core mechanic: open a robot, fix it, close it up.</li>
@@ -57,7 +61,7 @@ const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
     <li>BELSİS, Software Engineer intern, Ankara, January to May 2025. BELSİS Net v2: with the team, I renewed 20-year-old legacy websites (Kendo UI for the screens, Jira for the work). Left unfinished: an AI-assisted map app for the Edremit district, started with a teammate.</li>
     <li>CustomERP, Bilkent CTIS senior project, 2025 to 2026. Five people, one product, one year. My part: the AI gateway and the planning. This is where I learned to work with people. An award from VC Ally, May 2026. Accepted into the CTIS Startup Studio, one of 7 senior projects that year.</li>
   </ul>
-  <p>The job post asks for: {asked[1]}. Shown with CustomERP.</p>
+  {proven('team').map(l => <p>The job post asks for: {l}. Shown with CustomERP.</p>)}
   <p>Bilkent University, CTIS, 2022 to June 2026. Courses:</p>
   <ul>{[...courses.data, ...courses.build].map(c => <li>{c.code}: <a href={c.href}>{c.name}</a> ({c.why})</li>)}</ul>
 
@@ -72,11 +76,11 @@ const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
   </ul>
   <p>{lab.players} players, most of them friends: enough to see where to look, not enough to prove anything.</p>
   <p>Big changes have been made in the game since. As of the date of this application, it has not been played by people again yet.</p>
-  <p>The job post asks for: {asked[2]}. Shown at this station.</p>
+  {proven('lab').map(l => <p>The job post asks for: {l}. Shown at this station.</p>)}
 
   <h2>What I've been doing since I graduated?</h2>
   <p>I had a summer job I worked at for 7 summers. Windsurf instructor, Yalıkavak Sailing Club: teaching, safety, working with people, every summer.</p>
-  <p>The job post asks for: {asked[3]}. Shown here.</p>
+  {proven('people').map(l => <p>The job post asks for: {l}. Shown here.</p>)}
 
   <h2>Station 3: other work</h2>
   <ul>
@@ -91,6 +95,7 @@ const gh = (r: string) => `https://github.com/burakTanBilgi/${r}`;
   <h3>Coming soon</h3>
   <p>I wanted to do more. Wanted before applying, not ready, said plainly: lesson 8 (the flashlight); lesson 9 (rust and the spray); the forecast page (designed, not built); score boards with other players; an A/B test (designed, not run); sound and music (with two musician friends).</p>
   <p>And after that: the rat goes on Instagram and TikTok. Accounts for the game, run by the rat. Still by invitation: the link comes in a DM. A plan, not started.</p>
+  <p>Next stop: the Play Store. A planned extension of the line, three stops. A test version: 12 testers, 14 days; Google's rule for new developers. The lab reads it: where new players quit, who comes back. Then the Play Store, open to everyone. A plan, not started.</p>
 
   <p>End of the line. Burak Tan Bilgi. Thank you for riding along.</p>
 </article>

@@ -76,7 +76,7 @@ try {
   ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && waiting.has(m.id)) { (m.error ? waiting.get(m.id).fail : waiting.get(m.id).ok)(m.error || m.result); waiting.delete(m.id); } });
   await send('Page.enable'); await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
-  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/` });
+  await send('Page.navigate', { url: `http://127.0.0.1:${PORT}${process.env.PAGE || '/'}` });
   await sleep(2500);
   const rep = JSON.parse(await run(PROBE));
   console.log(`window ${W}x${H}: glass ${rep.gw}x${rep.gh} (ratio ${(rep.gw / rep.gh).toFixed(2)})`);
