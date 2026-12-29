@@ -167,7 +167,11 @@ try {
   const life = JSON.parse(await run(`JSON.stringify({frames:[...window.__seen.frames],blinks:window.__seen.blinks})`));
   say(life.frames.length >= 2, 'the fish moves (a page turns or a foot taps)', life.frames.map(f => f.split('/').pop()).join(' '));
   const gaps = life.blinks.map(b => b.slice(1).map((t, i) => t - b[i]));
-  say(life.blinks.length >= 8 && life.blinks.every(b => b.length >= 2) && gaps.every(g => new Set(g.map(v => Math.round(v / 200))).size > 1 || g.length === 1),
+  // "changing": a lid's gaps are not a metronome's, they spread by 40 ms or more. (Until 29 Dec the rule was "not all in
+  // the same fifth of a second". A slow blinker gives only two gaps in 24 s, drawn from five seconds of room, and now
+  // and then both fall in one fifth: 8769 and 8828 ms failed a page that had not changed.)
+  const steady = g => g.length >= 2 && Math.max(...g) - Math.min(...g) < 40;
+  say(life.blinks.length >= 8 && life.blinks.every(b => b.length >= 2) && !gaps.some(steady),
     'the two passengers and the three awake on the benches blink, at changing intervals', gaps.map(g => g.join(', ') + ' ms').join(' | '));
 
   // 6b1. every character has a blinking rhythm of its own (Tan, 19:49: at different intervals): no two faces share one
