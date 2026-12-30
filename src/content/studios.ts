@@ -11,7 +11,8 @@
    em: its height on the post-it, in letters), first (the studio this work was first made for), and asked: the job
    post's lines in its own words and its own order. more: the rest of a long line, set smaller. at: the places on the
    ride where the line is shown as proven; it gets its tick at the first, a later place shows it again. A place shows
-   one line at most: two stickers would sit on each other. */
+   one line at most: two stickers would sit on each other. githubNote: the CV this studio got had no GitHub link, so
+   the street carries a second post-it that says sorry and gives it (Tan, 30 Dec: Agave and Paxie). */
 import data from './studios.json';
 
 /* The places where a line can be shown as proven, in the order the ride reaches them:
@@ -20,7 +21,7 @@ export const proofs = ['game', 'team', 'lab', 'people'] as const;
 export type Proof = typeof proofs[number];
 export interface Asked { line: string; more?: string; at: Proof[] }
 export interface Studio {
-  slug: string; name: string; role: string; site?: string; post?: string; first?: boolean;
+  slug: string; name: string; role: string; site?: string; post?: string; first?: boolean; githubNote?: boolean;
   logo?: { src: string; w: number; h: number; ground?: string; em?: number };
   asked: Asked[];
 }
@@ -61,6 +62,10 @@ export function boardOf(s: Studio) {
   const wide = s.asked.filter(a => a.more).length, short = s.asked.length - wide;
   return { rows: wide + Math.ceil(short / 2), tight: s.asked.some(a => !a.more && a.line.length > 46) };
 }
+
+/* The second post-it, for a studio whose CV had no GitHub link (Tan's words, 30 Dec). Street.astro and Plain.astro. */
+export const GITHUB = 'https://github.com/burakTanBilgi';
+export const sorry = 'I am sorry, I forgot to put my GitHub link on my resume. I will just add it here:';
 
 /* A line with its smaller rest, as one sentence. */
 export const whole = (a: Asked) => a.more ? `${a.line} ${a.more}` : a.line;

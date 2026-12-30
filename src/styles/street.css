@@ -17,6 +17,15 @@
 .postit p{margin:0;text-indent:1.6em}
 .papers .postit{align-self:start;justify-self:start;font-size:clamp(24px,3.1vw,40px);line-height:1.3;text-align:left;font-weight:600;padding:26px 34px 30px 28px}   /* three short lines, large */
 .papers .postit p{text-indent:0;white-space:nowrap}
+/* the post-its stand in one column beside the name tag; the second (Street.astro: a studio whose CV had no GitHub link)
+   is the same paper, with smaller type, tilted the other way, tucked under the first */
+.papers .notes{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.6vw,22px)}
+.papers .postit.note{margin-top:0;margin-left:clamp(10px,2vw,28px);max-width:22em;font-size:clamp(13px,1.4vw,18px);line-height:1.35;rotate:-2.2deg;padding:20px 24px 22px 22px}
+.papers .postit.note::before{left:38%;rotate:4deg}
+.papers .postit.note p{white-space:normal}
+.papers .postit.note p + p{margin-top:.45em}
+.papers .postit.note a{color:inherit;text-decoration:none}
+.papers .fineprint{grid-column:1;grid-row:2}
 .hello::after,.postit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse 44% 38% at 0 100%,rgba(70,86,140,.55) 0 62%,rgba(70,86,140,.26) 63% 80%,transparent 81%),radial-gradient(ellipse 32% 28% at 100% 0,rgba(70,86,140,.48) 0 60%,rgba(70,86,140,.22) 61% 82%,transparent 83%),radial-gradient(circle 11px at 24% 26%,rgba(70,86,140,.5) 0 70%,transparent 72%),radial-gradient(circle 8px at 83% 60%,rgba(70,86,140,.5) 0 70%,transparent 72%)}
 mark{color:inherit;padding:0 .18em;border-radius:.35em .12em;background:rgba(255,236,70,.9)}
 mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}

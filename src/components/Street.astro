@@ -5,12 +5,15 @@
 // In place of the studio's name stands its own logo, on a small label (Tan). Which studio, the address says
 // (content/studios.ts; Tan, 29 Dec: one link per studio). A logo made for a dark ground gets a label in that ground's colour.
 // At / the page is written to nobody (Tan, 30 Dec): the post-it says hello with no logo, the fine print names no one.
+// A studio whose CV had no GitHub link gets a second post-it under the first, the same paper: Tan's apology and the
+// link (Tan, 30 Dec: "say that i am sorry i forgot to put my github link on the resume i will just add it here. in a
+// separate postit in the same aesthetic"). The post-its stand in one column beside the name tag, the fine print under it.
 // The plate on the lid with the mouse is the cue to scroll (Tan, 22 Dec). Beside the manhole the same is said in words,
 // painted on the paving: "Scroll down" with arrows that run downward, and under it, soft and in italics, that the arrow
 // keys ride from one thing to the next (Tan, 28 Dec: the cue was not clear enough; keys.ts does the riding).
 // Above them, in the same soft italics, the advice to go full screen, with a button and the key (Tan, 28 Dec, after the
 // scroll bar went: the route map that replaces it is cut off in a window lower than a full screen; full.ts does it).
-import { studioAt } from '../content/studios';
+import { studioAt, GITHUB, sorry } from '../content/studios';
 const studio = studioAt(Astro.params);
 const { logo } = studio;
 const label = logo && ([logo.ground && `--ground:${logo.ground}`, logo.em && `--tall:${logo.em}em`].filter(Boolean).join(';') || undefined);
@@ -18,13 +21,16 @@ const fine = studio.name ? `My own application page, written to ${studio.name}. 
 ---
 <div class="top" id="top">
   <div class="street" aria-hidden="true"></div>
-  <div class="papers">
+  <div class:list={['papers', studio.githubNote && 'with-note']}>
     <div class="hello">
       <div class="hello-top"><b>HELLO</b><span>my name is</span></div>
       <div class="hello-field"><h1 class="tagname">Burak Tan Bilgi</h1></div>
     </div>
-    <div class="postit">
-      <p>Hello{logo && <Fragment> <span class="dg" style={label}><img src={logo.src} alt={studio.name} /></span></Fragment>}<br />this is my<br /><mark class="g"><i>cover letter</i></mark></p>
+    <div class="notes">
+      <div class="postit">
+        <p>Hello{logo && <Fragment> <span class="dg" style={label}><img src={logo.src} alt={studio.name} /></span></Fragment>}<br />this is my<br /><mark class="g"><i>cover letter</i></mark></p>
+      </div>
+      {studio.githubNote && <div class="postit note"><p>{sorry}</p><p><mark class="b"><a href={GITHUB}>{GITHUB.replace('https://', '')}</a></mark></p></div>}
     </div>
     <p class="fineprint"><span>{fine}</span></p>
   </div>

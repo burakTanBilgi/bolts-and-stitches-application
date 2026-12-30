@@ -67,6 +67,11 @@ for (const s of studios) {
   const logo = src ? join(dist, src) : '';
   say(src === s.logo.src && alt === s.name && existsSync(logo) && statSync(logo).size > 500 && /^Hello\b/.test(text(postit)) && /cover letter/.test(text(postit)),
     `${who}: the post-it greets with the studio's own logo`, `logo ${src || 'none'}, read out as "${alt ?? ''}", post-it "${text(postit)}"`);
+  // the second post-it: only for a studio whose CV had no GitHub link (studios.json: githubNote)
+  const note = text(blocks(html, '<div class="postit note"', '</div>')[0] || '');
+  const gave = /<a href="https:\/\/github\.com\/burakTanBilgi">/.test(blocks(html, '<div class="postit note"', '</div>')[0] || '');
+  say(s.githubNote ? note.startsWith('I am sorry, I forgot to put my GitHub link on my resume.') && gave && /A second note: I am sorry/.test(html) : note === '' && !/A second note/.test(html),
+    `${who}: ${s.githubNote ? 'the second post-it says sorry and gives the GitHub link' : 'there is no second post-it'}`, note);
   const fine = text(blocks(html, '<p class="fineprint"', '</p>')[0] || '');
   say(fine.split(s.name).length === 3, `${who}: the fine print says who the page is written to, and that it is not theirs`, fine);
 
