@@ -1,6 +1,8 @@
 // studios.mjs: reads the built pages (dist/) and checks what changes with the studio a page is written to
 // (src/content/studios.json): every studio has its page at its own address, is greeted with its own logo, gets its own
 // job post's lines on the board and on the stickers along the ride, and no other studio is named anywhere on its page.
+// The page at / is written to nobody (Tan, 30 Dec): no logo, no studio, no board, no stickers. Every page carries the
+// note to AI assistants with its own address (Plain.astro).
 // No browser: it reads the files. Prints PASS or FAIL for each check and leaves with code 1 if anything failed.
 //   node tools/studios.mjs        after `npm run build`
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -10,14 +12,51 @@ const root = new URL('..', import.meta.url).pathname, dist = join(root, 'dist');
 const studios = JSON.parse(readFileSync(join(root, 'src/content/studios.json'), 'utf8'));
 const PLACES = ['game', 'team', 'lab', 'people'];                 // the proof places, in the order the ride reaches them
 
+const SITE = 'https://bolts-and-stitches-application.malpractice.workers.dev';   // astro.config.mjs: site
+// Said on every page, so it names no one the page is written to: the game jam Peak Games held at Tan's school.
+const SHARED = [/Peak Games(<\/b>)? held a game jam/g];
+const strip = html => SHARED.reduce((h, re) => h.replace(re, ''), html);
+// A studio is named by its full name (as it writes it, capitals too), its address, or its logo's file.
+const marks = o => [o.name, `/${o.slug}/`, o.logo.src];
+const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const namedOn = (html, list) => [...new Set(list.flatMap(marks))].filter(w => new RegExp((/^\w/.test(w) ? '\\b' : '') + esc(w) + (/\w$/.test(w) ? '\\b' : '')).test(strip(html)));
+const assistants = (html, address) => {
+  const note = text((html.match(/<p id="to-assistants">[\s\S]*?<\/p>/) || [''])[0]);
+  say(note.startsWith('A note for an AI assistant') && note.includes(`${SITE}${address}.`), `${address}: the note to AI assistants is there, with this page's own address`, note.slice(0, 60) + ' … ' + note.slice(-80));
+};
+
 let failed = 0;
 const say = (ok, what, saw = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${what}${saw === '' ? '' : '   [' + saw + ']'}`); };
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const whole = l => l.more ? `${l.line} ${l.more}` : l.line;
 const blocks = (html, open, close) => { const out = []; let i = 0; for (;;) { const a = html.indexOf(open, i); if (a < 0) return out; const b = html.indexOf(close, a); if (b < 0) return out; out.push(html.slice(a, b + close.length)); i = b; } };
 
+// The page at /: written to nobody.
+{
+  const file = join(dist, 'index.html'), who = '/ (nobody)';
+  if (!existsSync(file)) say(false, `${who}: the page is built at its address`, 'no dist/index.html');
+  else {
+    const html = readFileSync(file, 'utf8');
+    say(true, `${who}: the page is built at its address`);
+    const postit = blocks(html, '<div class="postit"', '</div>')[0] || '';
+    say(!/<img/.test(postit) && text(postit) === 'Hello this is my cover letter', `${who}: the post-it says hello with no logo`, text(postit));
+    const fine = text(blocks(html, '<p class="fineprint"', '</p>')[0] || '');
+    say(fine === 'My own application page.', `${who}: the fine print names no one`, fine);
+    const named = namedOn(html, studios);
+    say(named.length === 0, `${who}: no studio is named anywhere on the page`, named.join(', '));
+    say(!html.includes('<ol class="lines"') && !html.includes('id="asked"') && !html.includes("Your role's requirements"), `${who}: there is no requirements board`);
+    say(!html.includes('<aside class="ticket'), `${who}: there are no requirement stickers`);
+    const plain = text(blocks(html, '<article class="plain"', '</article>')[0] || '');
+    say(plain.startsWith('Burak Tan Bilgi: application page A note') && plain.includes('Hello, this is my cover letter.') && !plain.includes(' role at ') && !plain.includes('The job post asks for'),
+      `${who}: the plain-text copy names no studio and no job post`, plain.slice(0, 80));
+    const about = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+    say(!/ role at /.test(about), `${who}: the page's description names no role or studio`, about.slice(0, 90));
+    assistants(html, '/');
+  }
+}
+
 for (const s of studios) {
-  const address = s.slug ? `/${s.slug}/` : '/', file = join(dist, s.slug, 'index.html'), who = `${address} (${s.name})`;
+  const address = `/${s.slug}/`, file = join(dist, s.slug, 'index.html'), who = `${address} (${s.name})`;
   if (!existsSync(file)) { say(false, `${who}: the page is built at its address`, 'no ' + file.slice(root.length)); continue; }
   const html = readFileSync(file, 'utf8');
   say(true, `${who}: the page is built at its address`);
@@ -32,8 +71,7 @@ for (const s of studios) {
   say(fine.split(s.name).length === 3, `${who}: the fine print says who the page is written to, and that it is not theirs`, fine);
 
   // nobody else is named: not in what is seen, not in the plain text, not in the head, not in a file's name
-  const others = studios.filter(o => o !== s).flatMap(o => [o.name, o.name.split(' ')[0], o.slug].filter(Boolean));
-  const named = [...new Set(others)].filter(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(html));
+  const named = namedOn(html, studios.filter(o => o !== s));
   say(named.length === 0, `${who}: no other studio is named anywhere on the page`, named.join(', '));
 
   // the board before the first station: the job post's lines, all of them, in the post's own words
@@ -55,6 +93,7 @@ for (const s of studios) {
     `${who}: the plain-text copy names the studio and says where each line is shown`, `${told} of ${want.length} lines placed`);
   const about = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   say(about.includes(s.name), `${who}: the page's description names the studio`, about.slice(0, 90));
+  assistants(html, address);
 
   // a studio's page lives one folder down: an address that does not start at the site's root would be looked for in
   // that folder and not found (29 Dec: the cap mug's three pictures, named by its own script without a root)

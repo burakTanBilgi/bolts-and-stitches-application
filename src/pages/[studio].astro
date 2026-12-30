@@ -1,8 +1,8 @@
 ---
-// One page for every other studio in content/studios.json, at /its-slug/. The same page: components/Page.astro reads
+// One page for every studio in content/studios.json, at /its-slug/. The same page: components/Page.astro reads
 // from the address who it is written to.
 import Page from '../components/Page.astro';
 import { studios } from '../content/studios';
-export const getStaticPaths = () => studios.filter(s => s.slug).map(s => ({ params: { studio: s.slug } }));
+export const getStaticPaths = () => studios.map(s => ({ params: { studio: s.slug } }));
 ---
 <Page />

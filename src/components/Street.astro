@@ -4,6 +4,7 @@
 // The post-it's words are Tan's (22 Dec): "hello dream this is my cover letter", cover letter in italics, no punctuation.
 // In place of the studio's name stands its own logo, on a small label (Tan). Which studio, the address says
 // (content/studios.ts; Tan, 29 Dec: one link per studio). A logo made for a dark ground gets a label in that ground's colour.
+// At / the page is written to nobody (Tan, 30 Dec): the post-it says hello with no logo, the fine print names no one.
 // The plate on the lid with the mouse is the cue to scroll (Tan, 22 Dec). Beside the manhole the same is said in words,
 // painted on the paving: "Scroll down" with arrows that run downward, and under it, soft and in italics, that the arrow
 // keys ride from one thing to the next (Tan, 28 Dec: the cue was not clear enough; keys.ts does the riding).
@@ -12,7 +13,8 @@
 import { studioAt } from '../content/studios';
 const studio = studioAt(Astro.params);
 const { logo } = studio;
-const label = [logo.ground && `--ground:${logo.ground}`, logo.em && `--tall:${logo.em}em`].filter(Boolean).join(';') || undefined;
+const label = logo && ([logo.ground && `--ground:${logo.ground}`, logo.em && `--tall:${logo.em}em`].filter(Boolean).join(';') || undefined);
+const fine = studio.name ? `My own application page, written to ${studio.name}. It is not made or endorsed by ${studio.name}.` : 'My own application page.';
 ---
 <div class="top" id="top">
   <div class="street" aria-hidden="true"></div>
@@ -22,9 +24,9 @@ const label = [logo.ground && `--ground:${logo.ground}`, logo.em && `--tall:${lo
       <div class="hello-field"><h1 class="tagname">Burak Tan Bilgi</h1></div>
     </div>
     <div class="postit">
-      <p>Hello <span class="dg" style={label}><img src={logo.src} alt={studio.name} /></span><br />this is my<br /><mark class="g"><i>cover letter</i></mark></p>
+      <p>Hello{logo && <Fragment> <span class="dg" style={label}><img src={logo.src} alt={studio.name} /></span></Fragment>}<br />this is my<br /><mark class="g"><i>cover letter</i></mark></p>
     </div>
-    <p class="fineprint"><span>My own application page, written to {studio.name}. It is not made or endorsed by {studio.name}.</span></p>
+    <p class="fineprint"><span>{fine}</span></p>
   </div>
   <div class="how">
     <p class="full"><i>Best in full screen: press <span id="fullby"><button type="button" id="gofull"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" /></svg>Full screen</button> or </span><kbd id="fullkey">F11</kbd></i></p>

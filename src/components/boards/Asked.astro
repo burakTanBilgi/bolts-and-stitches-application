@@ -5,13 +5,15 @@
 // each line gets its tick on the sticker where the ride shows its proof (Claude's choice: nothing is ticked before it is shown).
 // The lines are those of the studio the page is written to (content/studios.ts), in its post's own order. A long line
 // takes the whole width, its rest set smaller; with an odd number of lines the short ones pair up above or below it.
+// The board is made for two rows; a post that needs three gets a taller board, and short lines too long for two
+// lines of the type are all set smaller (content/studios.ts: boardOf; Claude, 30 Dec, for the studios after Paxie).
 import Board from '../Board.astro';
-import { studioAt } from '../../content/studios';
+import { studioAt, boardOf } from '../../content/studios';
 interface Props { at: number; top: number; w: string }
 const { at, top, w } = Astro.props;
-const { asked, role } = studioAt(Astro.params);
+const studio = studioAt(Astro.params), { asked, role } = studio, { rows, tight } = boardOf(studio);
 ---
-<Board w={w} at={at} top={top} look="pb asked" power={0.95}>
+<Board w={w} at={at} top={top} look={['pb asked', rows > 2 && 'rows3', tight && 'tight'].filter(Boolean).join(' ')} power={0.95}>
   <div class="in">
     <h3>Your role's requirements</h3>
     <p class="from"><i>{role}, in the job post's own words</i></p>

@@ -5,16 +5,21 @@
 import Tunnel from '../Tunnel.astro';
 import Spot from '../Spot.astro';
 import Asked from '../boards/Asked.astro';
-import { studioAt } from '../../content/studios';
+import { studioAt, boardOf } from '../../content/studios';
 // The work was made for the first studio's application (Tan's words on the plate). To another studio the same work
-// is shown for the same role, so the plate says that (Claude's wording, 29 Dec).
-const plate = studioAt(Astro.params).first ? 'What I did for your application' : 'What I did for this role';
+// is shown for the same role, so the plate says that (Claude's wording, 29 Dec). At /, written to nobody, there is no
+// job post: no board, and the plate says only what it is (Claude's wording, 30 Dec).
+const studio = studioAt(Astro.params);
+const plate = studio.first ? 'What I did for your application' : studio.name ? 'What I did for this role' : 'What I did';
+// A board of three rows (boards/Asked.astro) hangs higher, so that its foot stays where a two-row board's is: clear of
+// the passenger's head below the window.
+const high = boardOf(studio).rows > 2;
 ---
 <Tunnel>
   <Spot span={1.2} />
-  <Spot span={1.3} id="asked">
-    <Fragment slot="near"><Asked w="64cqw" at={-32} top={14} /></Fragment>
-  </Spot>
+  {studio.asked.length > 0 && <Spot span={1.3} id="asked">
+    <Fragment slot="near"><Asked w="64cqw" at={-32} top={high ? 7 : 14} /></Fragment>
+  </Spot>}
   <Spot span={1.4} id="start">
     <Fragment slot="near">
       <figure class="bb one plate" style="--w:58cqw;--at:-29;--top:17" data-light="lamp" data-power="0.95" data-tint="#FFE2B0">

@@ -24,20 +24,22 @@ import { studioAt } from '../content/studios';
 
 const studio = studioAt(Astro.params);
 // The game was made for the first studio's application. To the others the same work is shown for the same role.
-const made = studio.first ? 'a game made for the application' : 'a game I made for this role';
+// At / the page is written to nobody (content/studios.ts): it names no studio and no role.
+const made = studio.first ? 'a game made for the application' : studio.name ? 'a game I made for this role' : 'a game I made';
+const goes = studio.name ? `an application for the ${studio.role} role at ${studio.name}` : 'my job applications';
 
 // The same facts once more for programs that read pages (search engines, assistants): who wrote the page and what it is about.
 const about = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', '@id': '#page', name: 'Burak Tan Bilgi, application page', inLanguage: 'en',
-      description: `A personal page that goes with an application for the ${studio.role} role at ${studio.name}: ${made}, a lab that reads how it is played, earlier work and what is not done yet. Not made or endorsed by ${studio.name}.`,
+      description: `A personal page that goes with ${goes}: ${made}, a lab that reads how it is played, earlier work and what is not done yet.${studio.name ? ` Not made or endorsed by ${studio.name}.` : ''}`,
       author: { '@id': '#me' }, about: [{ '@id': '#game' }] },
     { '@type': 'Person', '@id': '#me', name: 'Burak Tan Bilgi', url: 'https://github.com/burakTanBilgi',
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bilkent University', department: 'CTIS' },
       knowsAbout: ['game development', 'Godot', 'product analytics', 'software design patterns'] },
     { '@type': 'VideoGame', '@id': '#game', name: 'Bolts & Stitches', author: { '@id': '#me' }, gamePlatform: ['Android', 'Web browser'],
-      description: 'A phone and web game where you repair robot patients. Made with Godot 4.5.1.', softwareVersion: 'v0.40.3 (live)',
+      description: 'A phone and web game where you repair robot patients. Made with Godot 4.5.1.', softwareVersion: 'v0.43.0 (live)',
       dateCreated: '2026-11-17' },
   ],
 };
@@ -52,7 +54,7 @@ const about = {
     <link rel="preload" href="/fonts/Figtree.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/img/car.webp" as="image" />
     <link rel="stylesheet" href="/css/capmug.css" />
-    <meta name="description" content={`Burak Tan Bilgi's application page for the ${studio.role} role at ${studio.name}: ${made}, a lab that reads how it is played, earlier work, and what is not done yet.`} />
+    <meta name="description" content={`Burak Tan Bilgi's application page${studio.name ? ` for the ${studio.role} role at ${studio.name}` : ''}: ${made}, a lab that reads how it is played, earlier work, and what is not done yet.`} />
     <script type="application/ld+json" set:html={JSON.stringify(about)} />
   </head>
   <body>

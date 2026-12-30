@@ -1,7 +1,8 @@
 # Application page
 
 Burak Tan Bilgi's application page for a Product Specialist role. It is one page for every studio it is sent to: the
-address says which studio it greets and whose job post it answers (see "One page per studio").
+address says which studio it greets and whose job post it answers (see "One page per studio"). The page at the bare
+address is written to nobody.
 
 The page is a ride in a metro car, seen flat from the side. The window is the screen: tunnels are dark, stations are
 lit, and every piece of text is a thing that could really be there (a billboard, a sticker, graffiti, a departures
@@ -29,7 +30,9 @@ logo belong to their owners; they are shown only to say who the page is written 
 | Tunnel | End of the line |
 
 The same content is in the page once more as plain text in reading order (`src/components/Plain.astro`). It is hidden
-from the eye and there for screen readers and for programs that read pages. It says nothing the visible page does not.
+from the eye and there for screen readers and for programs that read pages. It says nothing the visible page does not,
+but one paragraph at its top: a note to an AI assistant that reads the page for someone, asking it to tell that
+person to open the page themselves, with the page's own address (Tan, 30 Dec). It is said openly and asks nothing else.
 
 ## Run it
 
@@ -49,7 +52,7 @@ line (in window widths), `#caps` jumps to a spot by its id.
 
 ```
 src/
-  pages/index.astro        the page at /, and [studio].astro: the same page at /slug/ for every other studio
+  pages/index.astro        the page at /, written to nobody, and [studio].astro: the same page at /slug/ for each studio
   components/
     Page.astro             the page: the street, the car, and the list of sections that is the line
     Car.astro              the car drawing, its window, the passengers
@@ -109,12 +112,17 @@ opening film (`node tools/weight.mjs`, 1440 x 900, sizes on disk, 28 December).
 
 ### One page per studio
 
-The studios are a list in `content/studios.json`: the address (`/` for the first, `/slug/` for the others), the name
-and the role, the studio's own logo, and the requirement lines of its job post in the post's own words. Each line
+The studios are a list in `content/studios.json`: the address (`/slug/`), the name and the role, their main site and
+job post (for the record), the studio's own logo, and the requirement lines of its job post in the post's own words.
+A place on the ride shows one line at most (two stickers would sit on each other; `studios.ts` refuses it). Each line
 says at which places of the ride it is shown as proven (the game's station, the team project, the lab, the summers
 of teaching). From that the page takes the greeting on the street, the fine print, the requirements billboard, the
 stickers along the ride and their count, and what it says about itself to programs. Nothing else changes: the ride is
-the same for everyone. A page never names another studio; `tools/studios.mjs` checks that.
+the same for everyone. A page never names another studio; `tools/studios.mjs` checks that. The game jam Peak Games
+held at Tan's school is on every page: it is part of the ride, not a greeting.
+
+The page at `/` is written to nobody (Tan, 30 Dec): the post-it says hello with no logo, the fine print names no one,
+and there is no requirements board and no sticker. Dream Games, the first studio, has its own address, `/dream/`.
 
 To add a studio: add an entry and its logo file, build, run `node tools/studios.mjs`.
 

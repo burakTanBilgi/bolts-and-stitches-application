@@ -481,6 +481,8 @@ mark.p{background:#FFA9B4}mark.g{background:#9FE08C}mark.b{background:#93D2F2}ma
 .pb.asked .pips{order:2;display:flex;align-items:center;gap:.7cqw}
 .pb.asked .pips i{width:1.5cqw;height:1.5cqw;border-radius:50%;border:.3cqw solid var(--acc);box-sizing:border-box}
 .pb.asked .pips b{margin-left:.5cqw;font:800 2.2cqw/1 var(--font);color:var(--acc)}
+.pb.asked.rows3 .face{aspect-ratio:100/47.3}                           /* a third row: one row (7cqw) and its gap (1.3cqw) taller */
+.pb.asked.tight .lines li:not(.wide) b{font-size:2.25cqw}               /* short lines too long for two lines of the usual type */
 
 /* ---------- the game's own billboard at station 1 ----------
    The game's menu, as an advertisement: its wall, its title banner hanging on it, a note in the menu's cream paper and

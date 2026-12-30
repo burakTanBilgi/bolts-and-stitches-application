@@ -1,6 +1,6 @@
 [
   {
-    "slug": "",
+    "slug": "dream",
     "name": "Dream Games",
     "role": "Product Specialist",
     "first": true,
@@ -22,6 +22,72 @@
       { "line": "Strong analytical skills to make data-driven decisions", "at": ["lab"] },
       { "line": "Excellent communication and collaboration skills,", "more": "with the ability to work effectively across cross-functional teams", "at": ["team", "people"] },
       { "line": "Passion for mobile gaming and game development", "at": ["game"] }
+    ]
+  },
+  {
+    "slug": "agave",
+    "name": "Agave Games",
+    "role": "Product Specialist (New Grad)",
+    "site": "https://agavegames.com",
+    "post": "https://jobs.ashbyhq.com/agavegames/0d7f895c-9b8e-4c1f-9cf9-172adf097b13",
+    "logo": { "src": "/img/studios/agave.png", "w": 748, "h": 216 },
+    "asked": [
+      { "line": "Strong interest in mobile games and how they are built", "at": ["game"] },
+      { "line": "An analytical mindset with curiosity for working with data", "at": ["lab"] },
+      { "line": "Clear communication and problem-solving skills", "at": ["people"] },
+      { "line": "Collaborative mindset and ability to work across teams", "at": ["team"] }
+    ]
+  },
+  {
+    "slug": "peak",
+    "name": "Peak",
+    "role": "Product Specialist, Games (New Grad)",
+    "site": "https://peak.com",
+    "post": "https://jobs.lever.co/peakgames/c624a94e-a6d7-41e0-81ff-c699b1447324",
+    "logo": { "src": "/img/studios/peak.png", "w": 432, "h": 216, "em": 1.5 },
+    "asked": [
+      { "line": "Work collaboratively with software engineers, artists", "more": "and cross-functional teams to build, launch, and analyze our products", "at": ["team"] },
+      { "line": "Analyze and interpret data and make meaningful conclusions", "more": "to provide insights on game features", "at": ["lab"] },
+      { "line": "An interest in mobile casual games", "at": ["game"] }
+    ]
+  },
+  {
+    "slug": "goodjob",
+    "name": "Good Job Games",
+    "role": "Product Specialist",
+    "site": "https://www.goodjobgames.com",
+    "post": "https://jobs.ashbyhq.com/good-job-games/745b5eab-9c6e-4fd2-989b-5f44d5b286a2",
+    "logo": { "src": "/img/studios/goodjob.png", "w": 738, "h": 216, "em": 1.15 },
+    "asked": [
+      { "line": "Excellent communication skills", "at": ["team", "people"] },
+      { "line": "Being data-driven and results-oriented", "at": ["lab"] },
+      { "line": "Strong enthusiasm for gaming and a genuine commitment", "more": "to deliver outstanding player experiences", "at": ["game"] }
+    ]
+  },
+  {
+    "slug": "circle",
+    "name": "Circle Games",
+    "role": "Product Specialist",
+    "site": "https://circle.gs",
+    "post": "https://jobs.ashbyhq.com/circlegames/db88b5b4-9ebf-40d5-bdbd-bc487e958a93",
+    "logo": { "src": "/img/studios/circle.png", "w": 737, "h": 216 },
+    "asked": [
+      { "line": "Strong analytical skills with the ability to interpret data", "more": "and generate actionable insights", "at": ["lab"] },
+      { "line": "Creative mindset with a passion", "more": "for designing engaging player experiences", "at": ["game"] },
+      { "line": "Excellent communication and teamwork skills", "at": ["team", "people"] }
+    ]
+  },
+  {
+    "slug": "vertigo",
+    "name": "Vertigo Games",
+    "role": "Product Specialist - New Grad",
+    "site": "https://vertigogames.co",
+    "post": "https://apply.workable.com/j/8F9D37DAAF",
+    "logo": { "src": "/img/studios/vertigo.png", "w": 787, "h": 216 },
+    "asked": [
+      { "line": "Work collaboratively with developers and artists", "more": "to ensure successful updates", "at": ["team"] },
+      { "line": "Excellent analytical and logical capabilities", "at": ["lab"] },
+      { "line": "Excellent attention to detail", "more": "and a strong desire to iterate and improve", "at": ["game"] }
     ]
   }
 ]
